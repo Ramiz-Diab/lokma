@@ -34,6 +34,9 @@ run_file supabase/tests/30_housekeeping_test.sql 2>&1 | sed 's/^.*NOTICE:  //'
 echo "== privacy tests"
 run_file supabase/tests/40_privacy_test.sql 2>&1 | sed 's/^.*NOTICE:  //'
 
+echo "== ai quota tests"
+run_file supabase/tests/50_ai_quota_test.sql 2>&1 | sed 's/^.*NOTICE:  //'
+
 echo "== concurrency test: 30 parallel buyers, 5 portions"
 docker exec -i "$NAME" psql -q -o /dev/null -v ON_ERROR_STOP=1 -U postgres -d postgres < supabase/tests/20_concurrency_setup.sql
 pids=()

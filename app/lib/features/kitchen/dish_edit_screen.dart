@@ -12,6 +12,9 @@ import '../../data/kitchen_repository.dart';
 import '../../data/labels.dart';
 import '../../data/models.dart';
 import '../../l10n/app_localizations.dart';
+import '../../core/providers.dart';
+import '../../data/ai.dart';
+import '../ai/ai_widgets.dart';
 import 'kitchen_providers.dart';
 
 /// Parses "45", "45.5", "٤٥" into agorot. Returns null if outside 1..1000 ₪.
@@ -56,6 +59,67 @@ class _DishEditScreenState extends ConsumerState<DishEditScreen> {
       c.dispose();
     }
     super.dispose();
+  }
+
+  AiDraft? _draft;
+  bool _drafting = false;
+
+  /// AI writes a description, suggests a price range, tags and likely allergens.
+  /// Allergens are pre-selected as suggestions only: the confirmation box stays
+  /// unchecked so the cook must review them herself.
+  Future<void> _aiDraft() async {
+    final l = AppLocalizations.of(context);
+    if (_name.text.trim().length < 2) {
+      showSnack(context, l.aiDraftNeedName);
+      return;
+    }
+    setState(() => _drafting = true);
+    try {
+      final d = await ref
+          .read(aiRepositoryProvider)
+          .draft(
+            _name.text.trim(),
+            _ingredients.text.trim(),
+            ref.read(localeProvider).languageCode,
+          );
+      if (!mounted) return;
+      var replace = true;
+      if (_desc.text.trim().isNotEmpty) {
+        replace =
+            await showDialog<bool>(
+              context: context,
+              builder: (c) => AlertDialog(
+                content: Text(l.replaceDescription),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.pop(c, false),
+                    child: Text(l.cancel),
+                  ),
+                  FilledButton(
+                    onPressed: () => Navigator.pop(c, true),
+                    child: Text(l.replace),
+                  ),
+                ],
+              ),
+            ) ??
+            false;
+      }
+      setState(() {
+        _draft = d;
+        if (replace) _desc.text = d.description;
+        if (_price.text.trim().isEmpty) {
+          _price.text = formatShekels(d.suggestedAgorot).replaceAll(' ₪', '');
+        }
+        _tags = {..._tags, ...d.tags};
+        _allergens = {..._allergens, ...d.allergens};
+        _confirmed = false;
+      });
+      if (mounted) showSnack(context, l.aiDraftDone);
+    } catch (e) {
+      if (mounted) showSnack(context, friendlyError(e, l));
+    } finally {
+      if (mounted) setState(() => _drafting = false);
+    }
   }
 
   /// Any change to what's in the dish requires a fresh allergen confirmation.
@@ -243,13 +307,37 @@ class _DishEditScreenState extends ConsumerState<DishEditScreen> {
               decoration: _dec(l.dishIngredients, hint: l.dishIngredientsHint),
             ),
             const SizedBox(height: 8),
-            Tooltip(
-              message: l.comingSoon,
-              child: OutlinedButton(
-                onPressed: null, // M6: Gemini writes the description + suggests a price.
-                child: Text('${l.aiWriteForMe} · ${l.comingSoon}'),
+            SizedBox(
+              height: 48,
+              child: FilledButton(
+                key: const Key('aiDraftButton'),
+                style: FilledButton.styleFrom(
+                  backgroundColor: LokmaColors.aiPurple,
+                ),
+                onPressed: _drafting ? null : _aiDraft,
+                child: Text(_drafting ? l.aiDrafting : l.aiWriteForMe),
               ),
             ),
+            if (_draft != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  [
+                    l.suggestedPrice(
+                      formatShekels(_draft!.priceLowAgorot),
+                      formatShekels(_draft!.priceHighAgorot),
+                    ),
+                    if (_draft!.marketMedianAgorot != null)
+                      l.marketPrice(formatShekels(_draft!.marketMedianAgorot!)),
+                    if (_draft!.allergens.isNotEmpty) l.aiAllergenNote,
+                  ].join('\n'),
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: LokmaColors.aiPurple,
+                    height: 1.5,
+                  ),
+                ),
+              ),
             const SizedBox(height: 12),
             TextFormField(
               controller: _desc,

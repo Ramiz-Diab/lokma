@@ -10,6 +10,7 @@ import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../data/models.dart';
 import '../../l10n/app_localizations.dart';
+import '../ai/forecast_view.dart';
 import 'kitchen_orders_view.dart';
 import 'kitchen_providers.dart';
 
@@ -37,13 +38,14 @@ class _KitchenTabState extends ConsumerState<KitchenTab> {
       data: (kitchen) => kitchen == null
           ? const _NoKitchen()
           : DefaultTabController(
-              length: 2,
+              length: 3,
               child: Column(
                 children: [
                   TabBar(
                     tabs: [
                       Tab(text: l.kitchenOrdersTab),
                       Tab(text: l.kitchenMenuTab),
+                      Tab(text: '✨ ${l.forecastTab}'),
                     ],
                   ),
                   Expanded(
@@ -51,6 +53,7 @@ class _KitchenTabState extends ConsumerState<KitchenTab> {
                       children: [
                         const KitchenOrdersView(),
                         _buildKitchen(context, l, kitchen),
+                        const ForecastView(),
                       ],
                     ),
                   ),

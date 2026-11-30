@@ -1275,6 +1275,270 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'شو حكوا الزباين'**
   String get recentReviews;
+
+  /// No description provided for @askLokma.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسأل لُقمة'**
+  String get askLokma;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثلاً: بدي إشي خفيف وصحي بأقل من 40 شيكل'**
+  String get searchHint;
+
+  /// No description provided for @searchThinking.
+  ///
+  /// In ar, this message translates to:
+  /// **'لُقمة عم تدوّرلك بين المطابخ...'**
+  String get searchThinking;
+
+  /// No description provided for @understoodTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'فهمت إنك بدك:'**
+  String get understoodTitle;
+
+  /// No description provided for @understoodNothing.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما لقطت تفاصيل محددة، فهاي الأطباق المتوفّرة.'**
+  String get understoodNothing;
+
+  /// No description provided for @foundN.
+  ///
+  /// In ar, this message translates to:
+  /// **'لقيتلك {n} أطباق'**
+  String foundN(int n);
+
+  /// No description provided for @noResults.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما لقيت إشي بهالمواصفات 😕 جرّب ترفع الميزانية أو تشيل شرط.'**
+  String get noResults;
+
+  /// No description provided for @basicSearch.
+  ///
+  /// In ar, this message translates to:
+  /// **'بحث سريع'**
+  String get basicSearch;
+
+  /// No description provided for @searchExamples.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب زي ما بتحكي مع صاحبك'**
+  String get searchExamples;
+
+  /// No description provided for @exLight.
+  ///
+  /// In ar, this message translates to:
+  /// **'خفيف وصحي بأقل من 40 شيكل'**
+  String get exLight;
+
+  /// No description provided for @exHearty.
+  ///
+  /// In ar, this message translates to:
+  /// **'إشي بلدي مشبع'**
+  String get exHearty;
+
+  /// No description provided for @exSweet.
+  ///
+  /// In ar, this message translates to:
+  /// **'حلو بدون مكسرات'**
+  String get exSweet;
+
+  /// No description provided for @exVeg.
+  ///
+  /// In ar, this message translates to:
+  /// **'نباتي بدون غلوتين'**
+  String get exVeg;
+
+  /// No description provided for @rPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'✓ {price} ضمن ميزانيتك'**
+  String rPrice(String price);
+
+  /// No description provided for @rWithout.
+  ///
+  /// In ar, this message translates to:
+  /// **'✓ بدون {what}'**
+  String rWithout(String what);
+
+  /// No description provided for @rTaste.
+  ///
+  /// In ar, this message translates to:
+  /// **'لأنك بتحب: {what}'**
+  String rTaste(String what);
+
+  /// No description provided for @rKitchenAgain.
+  ///
+  /// In ar, this message translates to:
+  /// **'من مطبخ طلبت منه قبل'**
+  String get rKitchenAgain;
+
+  /// No description provided for @rTopRated.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقييمه عالي ⭐'**
+  String get rTopRated;
+
+  /// No description provided for @maxPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'لحد {price}'**
+  String maxPrice(String price);
+
+  /// No description provided for @forYou.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقترح إلك'**
+  String get forYou;
+
+  /// No description provided for @explainDish.
+  ///
+  /// In ar, this message translates to:
+  /// **'اشرحلي هالطبق'**
+  String get explainDish;
+
+  /// No description provided for @explainTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'شرح الطبق'**
+  String get explainTitle;
+
+  /// No description provided for @explainDisclaimer.
+  ///
+  /// In ar, this message translates to:
+  /// **'الـAI بيساعد بالشرح، بس المعلومة المعتمدة عن الحساسية هي اللي أكّدها المطبخ.'**
+  String get explainDisclaimer;
+
+  /// No description provided for @explainFallback.
+  ///
+  /// In ar, this message translates to:
+  /// **'{dish} من {kitchen}. {ingredients}'**
+  String explainFallback(String dish, String kitchen, String ingredients);
+
+  /// No description provided for @explainIngredients.
+  ///
+  /// In ar, this message translates to:
+  /// **'المكوّنات: {list}.'**
+  String explainIngredients(String list);
+
+  /// No description provided for @aiDrafting.
+  ///
+  /// In ar, this message translates to:
+  /// **'عم بكتب...'**
+  String get aiDrafting;
+
+  /// No description provided for @aiDraftDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'✨ جهّزتلك وصف واقتراح. راجعيهم وعدّلي براحتك.'**
+  String get aiDraftDone;
+
+  /// No description provided for @aiDraftNeedName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتبي اسم الطبق أول'**
+  String get aiDraftNeedName;
+
+  /// No description provided for @suggestedPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر المقترح: {low}–{high}'**
+  String suggestedPrice(String low, String high);
+
+  /// No description provided for @marketPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'أطباق مشابهة بالمنطقة بتنباع بحوالي {price}'**
+  String marketPrice(String price);
+
+  /// No description provided for @aiAllergenNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'✨ الـAI اقترح مسببات حساسية. راجعيها وأكّديها بنفسك.'**
+  String get aiAllergenNote;
+
+  /// No description provided for @replaceDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدك أستبدل الوصف الموجود؟'**
+  String get replaceDescription;
+
+  /// No description provided for @replace.
+  ///
+  /// In ar, this message translates to:
+  /// **'استبدل'**
+  String get replace;
+
+  /// No description provided for @forecastTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'توقّعات'**
+  String get forecastTab;
+
+  /// No description provided for @forecastTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'شو تحضّري ليوم {day}؟'**
+  String forecastTitle(String day);
+
+  /// No description provided for @forecastEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسا ما في مبيعات كفاية للتوقّع. بعد كم يوم بيع رح تبين هون اقتراحات.'**
+  String get forecastEmpty;
+
+  /// No description provided for @cookN.
+  ///
+  /// In ar, this message translates to:
+  /// **'حضّري {n} صحون'**
+  String cookN(int n);
+
+  /// No description provided for @forecastBasisWeekday.
+  ///
+  /// In ar, this message translates to:
+  /// **'بنفس اليوم بالأسابيع الماضية بعتي بالمعدّل {n}'**
+  String forecastBasisWeekday(String n);
+
+  /// No description provided for @forecastBasisOverall.
+  ///
+  /// In ar, this message translates to:
+  /// **'بالمعدّل بتبيعي {n} باليوم'**
+  String forecastBasisOverall(String n);
+
+  /// No description provided for @leftoverAvg.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيضل بالمعدّل {n} صحن'**
+  String leftoverAvg(String n);
+
+  /// No description provided for @confidenceLow.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقدير أولي'**
+  String get confidenceLow;
+
+  /// No description provided for @applySuggestion.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعتمدي'**
+  String get applySuggestion;
+
+  /// No description provided for @applied.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم ✓'**
+  String get applied;
+
+  /// No description provided for @forecastHonest.
+  ///
+  /// In ar, this message translates to:
+  /// **'التوقّعات بتصير أدق كل ما يزيد عدد الطلبات.'**
+  String get forecastHonest;
 }
 
 class _AppLocalizationsDelegate

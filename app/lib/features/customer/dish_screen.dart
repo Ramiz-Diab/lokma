@@ -14,6 +14,7 @@ import '../../data/models.dart';
 import '../../data/orders.dart';
 import '../../l10n/app_localizations.dart';
 import '../../data/social.dart';
+import '../ai/explain_sheet.dart';
 import '../orders/chat_screen.dart' show socialRepositoryProvider;
 import '../orders/review_card.dart' show StarsRow;
 import 'customer_providers.dart';
@@ -219,6 +220,19 @@ class _DishScreenState extends ConsumerState<DishScreen> {
           ],
           const SizedBox(height: 16),
           _AllergenBox(dish: d),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            icon: const Text('✨'),
+            label: Text(l.explainDish),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: LokmaColors.aiPurple,
+            ),
+            onPressed: () => showModalBottomSheet(
+              context: context,
+              isScrollControlled: true,
+              builder: (_) => ExplainSheet(item: item),
+            ),
+          ),
           _RecentReviews(kitchenId: k.id),
           const SizedBox(height: 20),
           Text(

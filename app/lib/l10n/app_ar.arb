@@ -296,5 +296,156 @@
   "submitReview": "ابعت التقييم",
   "thanksForReview": "شكراً على تقييمك! 🌸",
   "yourReview": "تقييمك",
-  "recentReviews": "شو حكوا الزباين"
+  "recentReviews": "شو حكوا الزباين",
+  "askLokma": "اسأل لُقمة",
+  "searchHint": "مثلاً: بدي إشي خفيف وصحي بأقل من 40 شيكل",
+  "searchThinking": "لُقمة عم تدوّرلك بين المطابخ...",
+  "understoodTitle": "فهمت إنك بدك:",
+  "understoodNothing": "ما لقطت تفاصيل محددة، فهاي الأطباق المتوفّرة.",
+  "foundN": "لقيتلك {n} أطباق",
+  "noResults": "ما لقيت إشي بهالمواصفات 😕 جرّب ترفع الميزانية أو تشيل شرط.",
+  "basicSearch": "بحث سريع",
+  "searchExamples": "اكتب زي ما بتحكي مع صاحبك",
+  "exLight": "خفيف وصحي بأقل من 40 شيكل",
+  "exHearty": "إشي بلدي مشبع",
+  "exSweet": "حلو بدون مكسرات",
+  "exVeg": "نباتي بدون غلوتين",
+  "rPrice": "✓ {price} ضمن ميزانيتك",
+  "rWithout": "✓ بدون {what}",
+  "rTaste": "لأنك بتحب: {what}",
+  "rKitchenAgain": "من مطبخ طلبت منه قبل",
+  "rTopRated": "تقييمه عالي ⭐",
+  "maxPrice": "لحد {price}",
+  "forYou": "مقترح إلك",
+  "explainDish": "اشرحلي هالطبق",
+  "explainTitle": "شرح الطبق",
+  "explainDisclaimer": "الـAI بيساعد بالشرح، بس المعلومة المعتمدة عن الحساسية هي اللي أكّدها المطبخ.",
+  "explainFallback": "{dish} من {kitchen}. {ingredients}",
+  "explainIngredients": "المكوّنات: {list}.",
+  "aiDrafting": "عم بكتب...",
+  "aiDraftDone": "✨ جهّزتلك وصف واقتراح. راجعيهم وعدّلي براحتك.",
+  "aiDraftNeedName": "اكتبي اسم الطبق أول",
+  "suggestedPrice": "السعر المقترح: {low}–{high}",
+  "marketPrice": "أطباق مشابهة بالمنطقة بتنباع بحوالي {price}",
+  "aiAllergenNote": "✨ الـAI اقترح مسببات حساسية. راجعيها وأكّديها بنفسك.",
+  "replaceDescription": "بدك أستبدل الوصف الموجود؟",
+  "replace": "استبدل",
+  "forecastTab": "توقّعات",
+  "forecastTitle": "شو تحضّري ليوم {day}؟",
+  "forecastEmpty": "لسا ما في مبيعات كفاية للتوقّع. بعد كم يوم بيع رح تبين هون اقتراحات.",
+  "cookN": "حضّري {n} صحون",
+  "forecastBasisWeekday": "بنفس اليوم بالأسابيع الماضية بعتي بالمعدّل {n}",
+  "forecastBasisOverall": "بالمعدّل بتبيعي {n} باليوم",
+  "leftoverAvg": "بيضل بالمعدّل {n} صحن",
+  "confidenceLow": "تقدير أولي",
+  "applySuggestion": "اعتمدي",
+  "applied": "تم ✓",
+  "forecastHonest": "التوقّعات بتصير أدق كل ما يزيد عدد الطلبات.",
+  "@foundN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@rPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@rWithout": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "@rTaste": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "@maxPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@explainFallback": {
+    "placeholders": {
+      "dish": {
+        "type": "String"
+      },
+      "kitchen": {
+        "type": "String"
+      },
+      "ingredients": {
+        "type": "String"
+      }
+    }
+  },
+  "@explainIngredients": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "@suggestedPrice": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "@marketPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@forecastTitle": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "@cookN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@forecastBasisWeekday": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "@forecastBasisOverall": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "@leftoverAvg": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  }
 }

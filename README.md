@@ -21,7 +21,12 @@ npx supabase status -o env      # بيطبع API_URL وANON_KEY
 #    {"SUPABASE_URL": "http://127.0.0.1:54321", "SUPABASE_ANON_KEY": "<ANON_KEY>"}
 #    لتلفون أندرويد على المحاكي استخدم http://10.0.2.2:54321
 
-# 3) شغّل التطبيق
+# 3) شغّل دوال الـAI (بشباك تاني)
+#    مفتاح Gemini (اختياري): انسخ supabase/functions/.env.example لـ supabase/functions/.env وحط المفتاح.
+#    بدون مفتاح كل إشي بيشتغل بقواعد بسيطة (بحث سريع) بدل Gemini.
+npx supabase functions serve
+
+# 4) شغّل التطبيق
 cd app
 flutter run -d chrome --dart-define-from-file=env.json
 ```
@@ -35,8 +40,9 @@ flutter run -d chrome --dart-define-from-file=env.json
 
 ## الفحوصات
 ```bash
-bash scripts/test-db.sh         # قاعدة البيانات: الحماية ومنع البيع الزايد (Docker)
-cd app && flutter test          # التطبيق
+bash scripts/test-all.sh        # كل الفحوصات (بدها Supabase المحلي + functions serve شغّالين)
+bash scripts/test-db.sh         # قاعدة البيانات لحالها: الحماية ومنع البيع الزايد (Docker)
+cd app && flutter test          # فحوصات التطبيق لحالها
 ```
 
 ## القواعد اللي ما بتنكسر
@@ -44,4 +50,5 @@ cd app && flutter test          # التطبيق
 2. **ما بيضيع طلب:** كل تغيير حالة بيتسجّل، والطلب المكرّر ما بينحسب مرتين.
 3. **الحساسية:** الطبق ما بيبين قبل ما الطبّاخة تأكّد الحساسية.
 4. **الخصوصية:** العنوان الدقيق بيبين للزبون بس بعد ما المطبخ يقبل الطلب.
-5. **الأسرار:** مفتاح Gemini ومفتاح `service_role` بالسيرفر بس، وأبداً ما بيدخلوا بالتطبيق.
+5. **الـAI ما بيقرّر بالأمان:** استثناء الحساسية بالبحث، وحدود الأسعار، والقيم المسموحة، كلها بتنفحص بقواعد ثابتة فوق رد Gemini، والطبّاخة لازم تأكّد الحساسية.
+6. **الأسرار:** مفتاح Gemini ومفتاح `service_role` بالسيرفر بس، وأبداً ما بيدخلوا بالتطبيق.

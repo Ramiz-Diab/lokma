@@ -634,4 +634,169 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get recentReviews => 'شو حكوا الزباين';
+
+  @override
+  String get askLokma => 'اسأل لُقمة';
+
+  @override
+  String get searchHint => 'مثلاً: بدي إشي خفيف وصحي بأقل من 40 شيكل';
+
+  @override
+  String get searchThinking => 'لُقمة عم تدوّرلك بين المطابخ...';
+
+  @override
+  String get understoodTitle => 'فهمت إنك بدك:';
+
+  @override
+  String get understoodNothing =>
+      'ما لقطت تفاصيل محددة، فهاي الأطباق المتوفّرة.';
+
+  @override
+  String foundN(int n) {
+    return 'لقيتلك $n أطباق';
+  }
+
+  @override
+  String get noResults =>
+      'ما لقيت إشي بهالمواصفات 😕 جرّب ترفع الميزانية أو تشيل شرط.';
+
+  @override
+  String get basicSearch => 'بحث سريع';
+
+  @override
+  String get searchExamples => 'اكتب زي ما بتحكي مع صاحبك';
+
+  @override
+  String get exLight => 'خفيف وصحي بأقل من 40 شيكل';
+
+  @override
+  String get exHearty => 'إشي بلدي مشبع';
+
+  @override
+  String get exSweet => 'حلو بدون مكسرات';
+
+  @override
+  String get exVeg => 'نباتي بدون غلوتين';
+
+  @override
+  String rPrice(String price) {
+    return '✓ $price ضمن ميزانيتك';
+  }
+
+  @override
+  String rWithout(String what) {
+    return '✓ بدون $what';
+  }
+
+  @override
+  String rTaste(String what) {
+    return 'لأنك بتحب: $what';
+  }
+
+  @override
+  String get rKitchenAgain => 'من مطبخ طلبت منه قبل';
+
+  @override
+  String get rTopRated => 'تقييمه عالي ⭐';
+
+  @override
+  String maxPrice(String price) {
+    return 'لحد $price';
+  }
+
+  @override
+  String get forYou => 'مقترح إلك';
+
+  @override
+  String get explainDish => 'اشرحلي هالطبق';
+
+  @override
+  String get explainTitle => 'شرح الطبق';
+
+  @override
+  String get explainDisclaimer =>
+      'الـAI بيساعد بالشرح، بس المعلومة المعتمدة عن الحساسية هي اللي أكّدها المطبخ.';
+
+  @override
+  String explainFallback(String dish, String kitchen, String ingredients) {
+    return '$dish من $kitchen. $ingredients';
+  }
+
+  @override
+  String explainIngredients(String list) {
+    return 'المكوّنات: $list.';
+  }
+
+  @override
+  String get aiDrafting => 'عم بكتب...';
+
+  @override
+  String get aiDraftDone => '✨ جهّزتلك وصف واقتراح. راجعيهم وعدّلي براحتك.';
+
+  @override
+  String get aiDraftNeedName => 'اكتبي اسم الطبق أول';
+
+  @override
+  String suggestedPrice(String low, String high) {
+    return 'السعر المقترح: $low–$high';
+  }
+
+  @override
+  String marketPrice(String price) {
+    return 'أطباق مشابهة بالمنطقة بتنباع بحوالي $price';
+  }
+
+  @override
+  String get aiAllergenNote =>
+      '✨ الـAI اقترح مسببات حساسية. راجعيها وأكّديها بنفسك.';
+
+  @override
+  String get replaceDescription => 'بدك أستبدل الوصف الموجود؟';
+
+  @override
+  String get replace => 'استبدل';
+
+  @override
+  String get forecastTab => 'توقّعات';
+
+  @override
+  String forecastTitle(String day) {
+    return 'شو تحضّري ليوم $day؟';
+  }
+
+  @override
+  String get forecastEmpty =>
+      'لسا ما في مبيعات كفاية للتوقّع. بعد كم يوم بيع رح تبين هون اقتراحات.';
+
+  @override
+  String cookN(int n) {
+    return 'حضّري $n صحون';
+  }
+
+  @override
+  String forecastBasisWeekday(String n) {
+    return 'بنفس اليوم بالأسابيع الماضية بعتي بالمعدّل $n';
+  }
+
+  @override
+  String forecastBasisOverall(String n) {
+    return 'بالمعدّل بتبيعي $n باليوم';
+  }
+
+  @override
+  String leftoverAvg(String n) {
+    return 'بيضل بالمعدّل $n صحن';
+  }
+
+  @override
+  String get confidenceLow => 'تقدير أولي';
+
+  @override
+  String get applySuggestion => 'اعتمدي';
+
+  @override
+  String get applied => 'تم ✓';
+
+  @override
+  String get forecastHonest => 'التوقّعات بتصير أدق كل ما يزيد عدد الطلبات.';
 }

@@ -640,4 +640,170 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recentReviews => 'What customers say';
+
+  @override
+  String get askLokma => 'Ask Lokma';
+
+  @override
+  String get searchHint => 'e.g. something light and healthy under 40 shekels';
+
+  @override
+  String get searchThinking => 'Lokma is searching the kitchens...';
+
+  @override
+  String get understoodTitle => 'I understood you want:';
+
+  @override
+  String get understoodNothing =>
+      'No specific details found, so here\'s what\'s available.';
+
+  @override
+  String foundN(int n) {
+    return 'Found $n dishes';
+  }
+
+  @override
+  String get noResults =>
+      'Nothing matches 😕 Try a bigger budget or one condition less.';
+
+  @override
+  String get basicSearch => 'Quick search';
+
+  @override
+  String get searchExamples => 'Write it like you\'d tell a friend';
+
+  @override
+  String get exLight => 'light and healthy under 40 shekels';
+
+  @override
+  String get exHearty => 'something hearty and traditional';
+
+  @override
+  String get exSweet => 'sweet without nuts';
+
+  @override
+  String get exVeg => 'vegetarian, no gluten';
+
+  @override
+  String rPrice(String price) {
+    return '✓ $price within budget';
+  }
+
+  @override
+  String rWithout(String what) {
+    return '✓ no $what';
+  }
+
+  @override
+  String rTaste(String what) {
+    return 'Because you like: $what';
+  }
+
+  @override
+  String get rKitchenAgain => 'From a kitchen you ordered from';
+
+  @override
+  String get rTopRated => 'Top rated ⭐';
+
+  @override
+  String maxPrice(String price) {
+    return 'up to $price';
+  }
+
+  @override
+  String get forYou => 'For you';
+
+  @override
+  String get explainDish => 'Explain this dish';
+
+  @override
+  String get explainTitle => 'About this dish';
+
+  @override
+  String get explainDisclaimer =>
+      'AI helps explain, but the allergen info that counts is what the kitchen confirmed.';
+
+  @override
+  String explainFallback(String dish, String kitchen, String ingredients) {
+    return '$dish from $kitchen. $ingredients';
+  }
+
+  @override
+  String explainIngredients(String list) {
+    return 'Ingredients: $list.';
+  }
+
+  @override
+  String get aiDrafting => 'Writing...';
+
+  @override
+  String get aiDraftDone =>
+      '✨ Here\'s a description and suggestions. Review and edit freely.';
+
+  @override
+  String get aiDraftNeedName => 'Write the dish name first';
+
+  @override
+  String suggestedPrice(String low, String high) {
+    return 'Suggested price: $low–$high';
+  }
+
+  @override
+  String marketPrice(String price) {
+    return 'Similar dishes nearby sell for about $price';
+  }
+
+  @override
+  String get aiAllergenNote =>
+      '✨ AI suggested allergens. Review and confirm them yourself.';
+
+  @override
+  String get replaceDescription => 'Replace the current description?';
+
+  @override
+  String get replace => 'Replace';
+
+  @override
+  String get forecastTab => 'Forecast';
+
+  @override
+  String forecastTitle(String day) {
+    return 'What to cook for $day?';
+  }
+
+  @override
+  String get forecastEmpty =>
+      'Not enough sales yet. After a few days of selling, suggestions appear here.';
+
+  @override
+  String cookN(int n) {
+    return 'Cook $n portions';
+  }
+
+  @override
+  String forecastBasisWeekday(String n) {
+    return 'On this weekday you sold $n on average';
+  }
+
+  @override
+  String forecastBasisOverall(String n) {
+    return 'You sell $n a day on average';
+  }
+
+  @override
+  String leftoverAvg(String n) {
+    return '$n portions left over on average';
+  }
+
+  @override
+  String get confidenceLow => 'Early estimate';
+
+  @override
+  String get applySuggestion => 'Apply';
+
+  @override
+  String get applied => 'Done ✓';
+
+  @override
+  String get forecastHonest => 'Forecasts get better as more orders come in.';
 }

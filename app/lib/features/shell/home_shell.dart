@@ -6,6 +6,7 @@ import '../../core/providers.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
+import '../ai/for_you.dart';
 import '../customer/menu_section.dart';
 import '../customer/order_screens.dart';
 import '../kitchen/kitchen_tab.dart';
@@ -75,30 +76,51 @@ class _HomeTab extends ConsumerWidget {
         ),
         Text(l.tagline, style: const TextStyle(color: LokmaColors.muted)),
         const SizedBox(height: 16),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: LokmaColors.aiPurple.withValues(alpha: 0.5),
-              width: 1.5,
+        InkWell(
+          key: const Key('homeAiSearch'),
+          borderRadius: BorderRadius.circular(16),
+          onTap: () => context.push('/search'),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: LokmaColors.aiPurple.withValues(alpha: 0.5),
+                width: 1.5,
+              ),
+            ),
+            child: Row(
+              children: [
+                const Text('✨', style: TextStyle(fontSize: 18)),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    l.homeSearchHint,
+                    style: const TextStyle(color: LokmaColors.muted),
+                  ),
+                ),
+                const AiBadge(),
+              ],
             ),
           ),
-          child: Row(
-            children: [
-              const Text('✨', style: TextStyle(fontSize: 18)),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  l.homeSearchHint,
-                  style: const TextStyle(color: LokmaColors.muted),
-                ),
-              ),
-              const AiBadge(),
-            ],
-          ),
         ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 6,
+          children: [l.exLight, l.exHearty, l.exSweet]
+              .map(
+                (e) => ActionChip(
+                  label: Text(e, style: const TextStyle(fontSize: 12)),
+                  onPressed: () => context.push(
+                    Uri(path: '/search', queryParameters: {'q': e}).toString(),
+                  ),
+                ),
+              )
+              .toList(),
+        ),
+        const ForYouSection(),
         const SizedBox(height: 22),
         Text(
           l.todayMenu,
