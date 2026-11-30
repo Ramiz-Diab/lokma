@@ -16,7 +16,8 @@ function ok(cond, msg) {
 }
 
 function sql(q) {
-  return execSync(`docker exec -i ${DB_CONTAINER} psql -U postgres -At -c "${q.replace(/"/g, '\\"')}"`, {
+  const oneLine = q.replace(/\s+/g, ' ').replace(/"/g, '\\"');
+  return execSync(`docker exec -i ${DB_CONTAINER} psql -U postgres -At -c "${oneLine}"`, {
     encoding: 'utf8',
   }).trim();
 }
@@ -39,7 +40,12 @@ async function call(path, { token, method = 'GET', body, headers = {} } = {}) {
 }
 
 async function login(phone, code) {
-  const otp = await call('/auth/v1/otp', { method: 'POST', body: { phone } });
+  let otp;
+  for (let i = 0; i < 6; i++) {
+    otp = await call('/auth/v1/otp', { method: 'POST', body: { phone } });
+    if (otp.status !== 429) break;
+    await new Promise((r) => setTimeout(r, 2000)); // local SMS rate limit
+  }
   if (otp.status !== 200) throw new Error(`otp ${phone}: ${otp.status} ${JSON.stringify(otp.json)}`);
   const v = await call('/auth/v1/verify', { method: 'POST', body: { type: 'sms', phone, token: code } });
   if (v.status !== 200) throw new Error(`verify ${phone}: ${v.status} ${JSON.stringify(v.json)}`);
@@ -50,6 +56,10 @@ const rpc = (fn, token, params) => call(`/rest/v1/rpc/${fn}`, { token, method: '
 const rep = { Prefer: 'return=representation' };
 
 // Fresh start for repeatable runs.
+// Orders deliberately block account deletion (business records), so remove them first.
+sql(`with u as (select id from auth.users where phone in ('972500000001','972500000002','972500000009'))
+     delete from public.orders o where o.customer_id in (select id from u)
+        or o.kitchen_id in (select k.id from public.kitchens k where k.owner_id in (select id from u))`);
 sql(`delete from auth.users where phone in ('972500000001','972500000002','972500000009')`);
 
 const cook = await login('+972500000001', '111111');

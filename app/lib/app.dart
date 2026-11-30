@@ -6,6 +6,8 @@ import 'core/providers.dart';
 import 'core/theme.dart';
 import 'data/models.dart';
 import 'features/auth/login_screens.dart';
+import 'features/customer/dish_screen.dart';
+import 'features/customer/order_screens.dart';
 import 'features/kitchen/dish_edit_screen.dart';
 import 'features/kitchen/kitchen_setup_screen.dart';
 import 'features/profile/onboarding_screen.dart';
@@ -38,6 +40,19 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/kitchen/setup',
         builder: (_, _) => const KitchenSetupScreen(),
+      ),
+      GoRoute(
+        path: '/dish/:id',
+        builder: (_, state) => DishScreen(
+          dishId: state.pathParameters['id']!,
+          initialDayOffset:
+              int.tryParse(state.uri.queryParameters['day'] ?? '') ?? 0,
+        ),
+      ),
+      GoRoute(
+        path: '/order/:id',
+        builder: (_, state) =>
+            OrderScreen(orderId: state.pathParameters['id']!),
       ),
       GoRoute(
         path: '/kitchen/dish',

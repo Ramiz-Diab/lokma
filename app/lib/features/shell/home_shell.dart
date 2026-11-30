@@ -6,6 +6,8 @@ import '../../core/providers.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
+import '../customer/menu_section.dart';
+import '../customer/order_screens.dart';
 import '../kitchen/kitchen_tab.dart';
 
 /// Main app shell. Guests can browse; orders and the kitchen need sign-in.
@@ -24,7 +26,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     final l = AppLocalizations.of(context);
     final body = switch (_tab) {
       0 => const _HomeTab(),
-      1 => const _SignInGate(child: _Placeholder(icon: Icons.receipt_long)),
+      1 => const _SignInGate(child: MyOrdersTab()),
       2 => const _SignInGate(child: KitchenTab()),
       _ => const _AccountTab(),
     };
@@ -101,14 +103,9 @@ class _HomeTab extends ConsumerWidget {
           l.todayMenu,
           style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
         ),
-        const SizedBox(height: 40),
-        Center(
-          child: Text(
-            l.noDishesYet,
-            style: const TextStyle(color: LokmaColors.muted),
-          ),
-        ),
-        const SizedBox(height: 40),
+        const SizedBox(height: 8),
+        const MenuSection(),
+        const SizedBox(height: 16),
         Card(
           child: Padding(
             padding: const EdgeInsets.all(16),
@@ -166,26 +163,6 @@ class _SignInGate extends ConsumerWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _Placeholder extends StatelessWidget {
-  final IconData icon;
-  const _Placeholder({required this.icon});
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 48, color: LokmaColors.muted),
-          const SizedBox(height: 8),
-          Text(l.comingSoon, style: const TextStyle(color: LokmaColors.muted)),
-        ],
       ),
     );
   }

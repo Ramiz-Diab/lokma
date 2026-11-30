@@ -399,4 +399,145 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tag_spicy => 'Spicy';
+
+  @override
+  String get soldOut => 'Sold out';
+
+  @override
+  String onlyLeft(int n) {
+    return 'Only $n left!';
+  }
+
+  @override
+  String available(int n) {
+    return '$n available';
+  }
+
+  @override
+  String km(String n) {
+    return '$n km';
+  }
+
+  @override
+  String reviewsCount(int n) {
+    return '$n reviews';
+  }
+
+  @override
+  String get pickFromKitchen => 'Pick up from kitchen';
+
+  @override
+  String kitchenDelivers(String fee) {
+    return 'Kitchen delivers (+$fee)';
+  }
+
+  @override
+  String get noDeliveryPickupOnly => 'Pickup only (no delivery)';
+
+  @override
+  String get whenLabel => 'When?';
+
+  @override
+  String get howLabel => 'How?';
+
+  @override
+  String get quantity => 'Quantity';
+
+  @override
+  String get noteLabel => 'Note for the kitchen (optional)';
+
+  @override
+  String get noteHint => 'e.g. no onions';
+
+  @override
+  String get deliveryAddressLabel => 'Delivery address';
+
+  @override
+  String get payOnPickup => 'Pay cash or Bit on pickup';
+
+  @override
+  String orderCta(String total) {
+    return 'Order · $total';
+  }
+
+  @override
+  String get addressPrivacyNote =>
+      'The exact address is shown only after the kitchen accepts your order';
+
+  @override
+  String get ingredientsLabel => 'Ingredients';
+
+  @override
+  String allergensConfirmedBy(String cook) {
+    return 'Confirmed by $cook';
+  }
+
+  @override
+  String get noKnownAllergens => 'No known allergens according to the kitchen';
+
+  @override
+  String get allergyAdvice =>
+      'If you have a severe allergy, message the kitchen before ordering.';
+
+  @override
+  String get orderPlaced => 'Order sent ✓';
+
+  @override
+  String orderTitle(int n) {
+    return 'Order #$n';
+  }
+
+  @override
+  String get status_sent => 'Sent, waiting for the kitchen';
+
+  @override
+  String get status_accepted => 'Accepted by the kitchen';
+
+  @override
+  String get status_rejected => 'Declined by the kitchen';
+
+  @override
+  String get status_ready => 'Ready for pickup';
+
+  @override
+  String get status_picked_up => 'Picked up';
+
+  @override
+  String get status_cancelled => 'Cancelled';
+
+  @override
+  String get pickupAddress => 'Pickup address';
+
+  @override
+  String get cancelOrder => 'Cancel order';
+
+  @override
+  String get cancelOrderConfirm => 'Cancel this order?';
+
+  @override
+  String get yes => 'Yes';
+
+  @override
+  String get no => 'No';
+
+  @override
+  String get noOrdersYet => 'No orders yet 🍽️';
+
+  @override
+  String get orderRejectedInfo =>
+      'The kitchen declined this order. You were not charged.';
+
+  @override
+  String forDay(String day) {
+    return 'For $day';
+  }
+
+  @override
+  String get deliveryFeeLine => 'Delivery';
+
+  @override
+  String get totalLine => 'Total';
+
+  @override
+  String get kitchenMenu => 'Kitchen menu';
 }

@@ -148,5 +148,108 @@
   "tag_chicken": "جاج",
   "tag_fish": "سمك",
   "tag_traditional": "أكلة بلدية",
-  "tag_spicy": "حرّاق"
+  "tag_spicy": "حرّاق",
+  "soldOut": "خلص",
+  "onlyLeft": "ضل {n} بس!",
+  "available": "متوفّر {n}",
+  "km": "{n} كم",
+  "reviewsCount": "{n} تقييم",
+  "pickFromKitchen": "استلام من المطبخ",
+  "kitchenDelivers": "المطبخ بيوصّل (+{fee})",
+  "noDeliveryPickupOnly": "استلام بس (هالمطبخ ما بيوصّل)",
+  "whenLabel": "إمتى بدك ياه؟",
+  "howLabel": "كيف بتستلم؟",
+  "quantity": "الكمية",
+  "noteLabel": "ملاحظة للمطبخ (اختياري)",
+  "noteHint": "مثلاً: بدون بصل",
+  "deliveryAddressLabel": "عنوان التوصيل",
+  "payOnPickup": "الدفع كاش أو Bit وقت الاستلام",
+  "orderCta": "اطلب · {total}",
+  "addressPrivacyNote": "العنوان الدقيق بيبين بس بعد ما المطبخ يقبل طلبك",
+  "ingredientsLabel": "المكوّنات",
+  "allergensConfirmedBy": "أكّدتها {cook} بنفسها",
+  "noKnownAllergens": "ما فيه مسببات حساسية معروفة حسب المطبخ",
+  "allergyAdvice": "إذا عندك حساسية شديدة، احكي مع المطبخ قبل ما تطلب.",
+  "orderPlaced": "انبعت طلبك ✓",
+  "orderTitle": "طلب #{n}",
+  "status_sent": "انبعت، بستنّى المطبخ",
+  "status_accepted": "المطبخ قبل الطلب",
+  "status_rejected": "المطبخ اعتذر",
+  "status_ready": "جاهز للاستلام",
+  "status_picked_up": "تم الاستلام",
+  "status_cancelled": "انلغى",
+  "pickupAddress": "عنوان الاستلام",
+  "cancelOrder": "إلغاء الطلب",
+  "cancelOrderConfirm": "أكيد بدك تلغي الطلب؟",
+  "yes": "آه",
+  "no": "لأ",
+  "noOrdersYet": "لسا ما طلبت إشي 🍽️",
+  "orderRejectedInfo": "المطبخ اعتذر عن هالطلب. ما انخصم منك إشي.",
+  "forDay": "ليوم {day}",
+  "deliveryFeeLine": "توصيل",
+  "totalLine": "المجموع",
+  "kitchenMenu": "منيو المطبخ",
+  "@onlyLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@available": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@km": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "@reviewsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@kitchenDelivers": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "@orderCta": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "@allergensConfirmedBy": {
+    "placeholders": {
+      "cook": {
+        "type": "String"
+      }
+    }
+  },
+  "@orderTitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@forDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -396,4 +396,144 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tag_spicy => 'حرّاق';
+
+  @override
+  String get soldOut => 'خلص';
+
+  @override
+  String onlyLeft(int n) {
+    return 'ضل $n بس!';
+  }
+
+  @override
+  String available(int n) {
+    return 'متوفّر $n';
+  }
+
+  @override
+  String km(String n) {
+    return '$n كم';
+  }
+
+  @override
+  String reviewsCount(int n) {
+    return '$n تقييم';
+  }
+
+  @override
+  String get pickFromKitchen => 'استلام من المطبخ';
+
+  @override
+  String kitchenDelivers(String fee) {
+    return 'المطبخ بيوصّل (+$fee)';
+  }
+
+  @override
+  String get noDeliveryPickupOnly => 'استلام بس (هالمطبخ ما بيوصّل)';
+
+  @override
+  String get whenLabel => 'إمتى بدك ياه؟';
+
+  @override
+  String get howLabel => 'كيف بتستلم؟';
+
+  @override
+  String get quantity => 'الكمية';
+
+  @override
+  String get noteLabel => 'ملاحظة للمطبخ (اختياري)';
+
+  @override
+  String get noteHint => 'مثلاً: بدون بصل';
+
+  @override
+  String get deliveryAddressLabel => 'عنوان التوصيل';
+
+  @override
+  String get payOnPickup => 'الدفع كاش أو Bit وقت الاستلام';
+
+  @override
+  String orderCta(String total) {
+    return 'اطلب · $total';
+  }
+
+  @override
+  String get addressPrivacyNote =>
+      'العنوان الدقيق بيبين بس بعد ما المطبخ يقبل طلبك';
+
+  @override
+  String get ingredientsLabel => 'المكوّنات';
+
+  @override
+  String allergensConfirmedBy(String cook) {
+    return 'أكّدتها $cook بنفسها';
+  }
+
+  @override
+  String get noKnownAllergens => 'ما فيه مسببات حساسية معروفة حسب المطبخ';
+
+  @override
+  String get allergyAdvice =>
+      'إذا عندك حساسية شديدة، احكي مع المطبخ قبل ما تطلب.';
+
+  @override
+  String get orderPlaced => 'انبعت طلبك ✓';
+
+  @override
+  String orderTitle(int n) {
+    return 'طلب #$n';
+  }
+
+  @override
+  String get status_sent => 'انبعت، بستنّى المطبخ';
+
+  @override
+  String get status_accepted => 'المطبخ قبل الطلب';
+
+  @override
+  String get status_rejected => 'المطبخ اعتذر';
+
+  @override
+  String get status_ready => 'جاهز للاستلام';
+
+  @override
+  String get status_picked_up => 'تم الاستلام';
+
+  @override
+  String get status_cancelled => 'انلغى';
+
+  @override
+  String get pickupAddress => 'عنوان الاستلام';
+
+  @override
+  String get cancelOrder => 'إلغاء الطلب';
+
+  @override
+  String get cancelOrderConfirm => 'أكيد بدك تلغي الطلب؟';
+
+  @override
+  String get yes => 'آه';
+
+  @override
+  String get no => 'لأ';
+
+  @override
+  String get noOrdersYet => 'لسا ما طلبت إشي 🍽️';
+
+  @override
+  String get orderRejectedInfo => 'المطبخ اعتذر عن هالطلب. ما انخصم منك إشي.';
+
+  @override
+  String forDay(String day) {
+    return 'ليوم $day';
+  }
+
+  @override
+  String get deliveryFeeLine => 'توصيل';
+
+  @override
+  String get totalLine => 'المجموع';
+
+  @override
+  String get kitchenMenu => 'منيو المطبخ';
 }

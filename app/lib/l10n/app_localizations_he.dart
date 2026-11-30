@@ -394,4 +394,144 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get tag_spicy => 'חריף';
+
+  @override
+  String get soldOut => 'אזל';
+
+  @override
+  String onlyLeft(int n) {
+    return 'נשארו רק $n!';
+  }
+
+  @override
+  String available(int n) {
+    return 'זמין $n';
+  }
+
+  @override
+  String km(String n) {
+    return '$n ק\"מ';
+  }
+
+  @override
+  String reviewsCount(int n) {
+    return '$n ביקורות';
+  }
+
+  @override
+  String get pickFromKitchen => 'איסוף מהמטבח';
+
+  @override
+  String kitchenDelivers(String fee) {
+    return 'המטבח שולח (+$fee)';
+  }
+
+  @override
+  String get noDeliveryPickupOnly => 'איסוף בלבד (המטבח לא שולח)';
+
+  @override
+  String get whenLabel => 'מתי?';
+
+  @override
+  String get howLabel => 'איך לקבל?';
+
+  @override
+  String get quantity => 'כמות';
+
+  @override
+  String get noteLabel => 'הערה למטבח (לא חובה)';
+
+  @override
+  String get noteHint => 'לדוגמה: בלי בצל';
+
+  @override
+  String get deliveryAddressLabel => 'כתובת למשלוח';
+
+  @override
+  String get payOnPickup => 'תשלום במזומן או ב-Bit באיסוף';
+
+  @override
+  String orderCta(String total) {
+    return 'הזמנה · $total';
+  }
+
+  @override
+  String get addressPrivacyNote =>
+      'הכתובת המדויקת תוצג רק אחרי שהמטבח יאשר את ההזמנה';
+
+  @override
+  String get ingredientsLabel => 'רכיבים';
+
+  @override
+  String allergensConfirmedBy(String cook) {
+    return 'אושר על ידי $cook';
+  }
+
+  @override
+  String get noKnownAllergens => 'אין אלרגנים ידועים לפי המטבח';
+
+  @override
+  String get allergyAdvice =>
+      'אם יש לך אלרגיה חמורה, דברו עם המטבח לפני ההזמנה.';
+
+  @override
+  String get orderPlaced => 'ההזמנה נשלחה ✓';
+
+  @override
+  String orderTitle(int n) {
+    return 'הזמנה #$n';
+  }
+
+  @override
+  String get status_sent => 'נשלחה, ממתינה למטבח';
+
+  @override
+  String get status_accepted => 'המטבח אישר';
+
+  @override
+  String get status_rejected => 'המטבח דחה';
+
+  @override
+  String get status_ready => 'מוכנה לאיסוף';
+
+  @override
+  String get status_picked_up => 'נאספה';
+
+  @override
+  String get status_cancelled => 'בוטלה';
+
+  @override
+  String get pickupAddress => 'כתובת איסוף';
+
+  @override
+  String get cancelOrder => 'ביטול הזמנה';
+
+  @override
+  String get cancelOrderConfirm => 'לבטל את ההזמנה?';
+
+  @override
+  String get yes => 'כן';
+
+  @override
+  String get no => 'לא';
+
+  @override
+  String get noOrdersYet => 'עוד לא הזמנת כלום 🍽️';
+
+  @override
+  String get orderRejectedInfo => 'המטבח דחה את ההזמנה. לא חויבת.';
+
+  @override
+  String forDay(String day) {
+    return 'ליום $day';
+  }
+
+  @override
+  String get deliveryFeeLine => 'משלוח';
+
+  @override
+  String get totalLine => 'סה\"כ';
+
+  @override
+  String get kitchenMenu => 'התפריט של המטבח';
 }

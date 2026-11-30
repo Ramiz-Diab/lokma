@@ -9,25 +9,20 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lokma/core/env.dart';
+
+import 'helpers.dart';
 import 'package:lokma/data/kitchen_repository.dart';
 import 'package:lokma/data/models.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 const _pngB64 =
     'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
 
-Future<SupabaseClient> _login(String phone, String code) async {
-  final c = SupabaseClient(Env.supabaseUrl, Env.supabaseAnonKey);
-  await c.auth.signInWithOtp(phone: phone);
-  await c.auth.verifyOTP(type: OtpType.sms, phone: phone, token: code);
-  return c;
-}
 
 void main() {
   final enabled = Platform.environment['LOKMA_IT'] == '1' && Env.isConfigured;
 
   test('cook creates kitchen, dish with photo, and sets portions', () async {
-    final cook = await _login('+972500000001', '111111');
+    final cook = await loginTestUser('+972500000001', '111111');
     final repo = KitchenRepository(cook);
 
     var kitchen = await repo.myKitchen();

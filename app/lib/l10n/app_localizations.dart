@@ -849,6 +849,246 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'حرّاق'**
   String get tag_spicy;
+
+  /// No description provided for @soldOut.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلص'**
+  String get soldOut;
+
+  /// No description provided for @onlyLeft.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضل {n} بس!'**
+  String onlyLeft(int n);
+
+  /// No description provided for @available.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوفّر {n}'**
+  String available(int n);
+
+  /// No description provided for @km.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n} كم'**
+  String km(String n);
+
+  /// No description provided for @reviewsCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n} تقييم'**
+  String reviewsCount(int n);
+
+  /// No description provided for @pickFromKitchen.
+  ///
+  /// In ar, this message translates to:
+  /// **'استلام من المطبخ'**
+  String get pickFromKitchen;
+
+  /// No description provided for @kitchenDelivers.
+  ///
+  /// In ar, this message translates to:
+  /// **'المطبخ بيوصّل (+{fee})'**
+  String kitchenDelivers(String fee);
+
+  /// No description provided for @noDeliveryPickupOnly.
+  ///
+  /// In ar, this message translates to:
+  /// **'استلام بس (هالمطبخ ما بيوصّل)'**
+  String get noDeliveryPickupOnly;
+
+  /// No description provided for @whenLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إمتى بدك ياه؟'**
+  String get whenLabel;
+
+  /// No description provided for @howLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف بتستلم؟'**
+  String get howLabel;
+
+  /// No description provided for @quantity.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكمية'**
+  String get quantity;
+
+  /// No description provided for @noteLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة للمطبخ (اختياري)'**
+  String get noteLabel;
+
+  /// No description provided for @noteHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثلاً: بدون بصل'**
+  String get noteHint;
+
+  /// No description provided for @deliveryAddressLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'عنوان التوصيل'**
+  String get deliveryAddressLabel;
+
+  /// No description provided for @payOnPickup.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدفع كاش أو Bit وقت الاستلام'**
+  String get payOnPickup;
+
+  /// No description provided for @orderCta.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطلب · {total}'**
+  String orderCta(String total);
+
+  /// No description provided for @addressPrivacyNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'العنوان الدقيق بيبين بس بعد ما المطبخ يقبل طلبك'**
+  String get addressPrivacyNote;
+
+  /// No description provided for @ingredientsLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المكوّنات'**
+  String get ingredientsLabel;
+
+  /// No description provided for @allergensConfirmedBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكّدتها {cook} بنفسها'**
+  String allergensConfirmedBy(String cook);
+
+  /// No description provided for @noKnownAllergens.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما فيه مسببات حساسية معروفة حسب المطبخ'**
+  String get noKnownAllergens;
+
+  /// No description provided for @allergyAdvice.
+  ///
+  /// In ar, this message translates to:
+  /// **'إذا عندك حساسية شديدة، احكي مع المطبخ قبل ما تطلب.'**
+  String get allergyAdvice;
+
+  /// No description provided for @orderPlaced.
+  ///
+  /// In ar, this message translates to:
+  /// **'انبعت طلبك ✓'**
+  String get orderPlaced;
+
+  /// No description provided for @orderTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب #{n}'**
+  String orderTitle(int n);
+
+  /// No description provided for @status_sent.
+  ///
+  /// In ar, this message translates to:
+  /// **'انبعت، بستنّى المطبخ'**
+  String get status_sent;
+
+  /// No description provided for @status_accepted.
+  ///
+  /// In ar, this message translates to:
+  /// **'المطبخ قبل الطلب'**
+  String get status_accepted;
+
+  /// No description provided for @status_rejected.
+  ///
+  /// In ar, this message translates to:
+  /// **'المطبخ اعتذر'**
+  String get status_rejected;
+
+  /// No description provided for @status_ready.
+  ///
+  /// In ar, this message translates to:
+  /// **'جاهز للاستلام'**
+  String get status_ready;
+
+  /// No description provided for @status_picked_up.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الاستلام'**
+  String get status_picked_up;
+
+  /// No description provided for @status_cancelled.
+  ///
+  /// In ar, this message translates to:
+  /// **'انلغى'**
+  String get status_cancelled;
+
+  /// No description provided for @pickupAddress.
+  ///
+  /// In ar, this message translates to:
+  /// **'عنوان الاستلام'**
+  String get pickupAddress;
+
+  /// No description provided for @cancelOrder.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الطلب'**
+  String get cancelOrder;
+
+  /// No description provided for @cancelOrderConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكيد بدك تلغي الطلب؟'**
+  String get cancelOrderConfirm;
+
+  /// No description provided for @yes.
+  ///
+  /// In ar, this message translates to:
+  /// **'آه'**
+  String get yes;
+
+  /// No description provided for @no.
+  ///
+  /// In ar, this message translates to:
+  /// **'لأ'**
+  String get no;
+
+  /// No description provided for @noOrdersYet.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسا ما طلبت إشي 🍽️'**
+  String get noOrdersYet;
+
+  /// No description provided for @orderRejectedInfo.
+  ///
+  /// In ar, this message translates to:
+  /// **'المطبخ اعتذر عن هالطلب. ما انخصم منك إشي.'**
+  String get orderRejectedInfo;
+
+  /// No description provided for @forDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليوم {day}'**
+  String forDay(String day);
+
+  /// No description provided for @deliveryFeeLine.
+  ///
+  /// In ar, this message translates to:
+  /// **'توصيل'**
+  String get deliveryFeeLine;
+
+  /// No description provided for @totalLine.
+  ///
+  /// In ar, this message translates to:
+  /// **'المجموع'**
+  String get totalLine;
+
+  /// No description provided for @kitchenMenu.
+  ///
+  /// In ar, this message translates to:
+  /// **'منيو المطبخ'**
+  String get kitchenMenu;
 }
 
 class _AppLocalizationsDelegate
