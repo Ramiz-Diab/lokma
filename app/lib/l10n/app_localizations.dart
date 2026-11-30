@@ -1089,6 +1089,120 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'منيو المطبخ'**
   String get kitchenMenu;
+
+  /// No description provided for @kitchenOrdersTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطلبات'**
+  String get kitchenOrdersTab;
+
+  /// No description provided for @kitchenMenuTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'المنيو'**
+  String get kitchenMenuTab;
+
+  /// No description provided for @newOrders.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبات جديدة'**
+  String get newOrders;
+
+  /// No description provided for @inProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيد التحضير'**
+  String get inProgress;
+
+  /// No description provided for @doneOrders.
+  ///
+  /// In ar, this message translates to:
+  /// **'خلصت'**
+  String get doneOrders;
+
+  /// No description provided for @noKitchenOrders.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما في طلبات لهلّق. أول ما يجي طلب رح يبين هون فوراً.'**
+  String get noKitchenOrders;
+
+  /// No description provided for @accept.
+  ///
+  /// In ar, this message translates to:
+  /// **'قبول'**
+  String get accept;
+
+  /// No description provided for @decline.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعتذار'**
+  String get decline;
+
+  /// No description provided for @markReady.
+  ///
+  /// In ar, this message translates to:
+  /// **'جاهز ✓'**
+  String get markReady;
+
+  /// No description provided for @markPickedUp.
+  ///
+  /// In ar, this message translates to:
+  /// **'الزبون استلم'**
+  String get markPickedUp;
+
+  /// No description provided for @noShow.
+  ///
+  /// In ar, this message translates to:
+  /// **'الزبون ما إجا'**
+  String get noShow;
+
+  /// No description provided for @newOrderArrived.
+  ///
+  /// In ar, this message translates to:
+  /// **'🔔 وصلك طلب جديد!'**
+  String get newOrderArrived;
+
+  /// No description provided for @orderStatusChanged.
+  ///
+  /// In ar, this message translates to:
+  /// **'🔔 طلبك صار: {status}'**
+  String orderStatusChanged(String status);
+
+  /// No description provided for @declineConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكيد بدك تعتذري عن الطلب؟ الكمية بترجع للمنيو.'**
+  String get declineConfirm;
+
+  /// No description provided for @noShowConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل إنه الزبون ما إجا؟ الطلب بينلغى.'**
+  String get noShowConfirm;
+
+  /// No description provided for @deliveryTo.
+  ///
+  /// In ar, this message translates to:
+  /// **'توصيل لـ: {address}'**
+  String deliveryTo(String address);
+
+  /// No description provided for @pickupOrder.
+  ///
+  /// In ar, this message translates to:
+  /// **'استلام من المطبخ'**
+  String get pickupOrder;
+
+  /// No description provided for @expectedIncome.
+  ///
+  /// In ar, this message translates to:
+  /// **'دخل متوقّع'**
+  String get expectedIncome;
+
+  /// No description provided for @ordersToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبات اليوم'**
+  String get ordersToday;
 }
 
 class _AppLocalizationsDelegate

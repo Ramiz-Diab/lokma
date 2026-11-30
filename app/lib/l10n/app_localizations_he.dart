@@ -534,4 +534,65 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get kitchenMenu => 'התפריט של המטבח';
+
+  @override
+  String get kitchenOrdersTab => 'הזמנות';
+
+  @override
+  String get kitchenMenuTab => 'תפריט';
+
+  @override
+  String get newOrders => 'הזמנות חדשות';
+
+  @override
+  String get inProgress => 'בהכנה';
+
+  @override
+  String get doneOrders => 'הסתיימו';
+
+  @override
+  String get noKitchenOrders => 'אין הזמנות כרגע. הזמנה חדשה תופיע כאן מיד.';
+
+  @override
+  String get accept => 'אישור';
+
+  @override
+  String get decline => 'דחייה';
+
+  @override
+  String get markReady => 'מוכן ✓';
+
+  @override
+  String get markPickedUp => 'הלקוח אסף';
+
+  @override
+  String get noShow => 'הלקוח לא הגיע';
+
+  @override
+  String get newOrderArrived => '🔔 הגיעה הזמנה חדשה!';
+
+  @override
+  String orderStatusChanged(String status) {
+    return '🔔 ההזמנה שלך: $status';
+  }
+
+  @override
+  String get declineConfirm => 'לדחות את ההזמנה? הכמות תחזור לתפריט.';
+
+  @override
+  String get noShowConfirm => 'לסמן שהלקוח לא הגיע? ההזמנה תבוטל.';
+
+  @override
+  String deliveryTo(String address) {
+    return 'משלוח אל: $address';
+  }
+
+  @override
+  String get pickupOrder => 'איסוף מהמטבח';
+
+  @override
+  String get expectedIncome => 'הכנסה צפויה';
+
+  @override
+  String get ordersToday => 'הזמנות היום';
 }

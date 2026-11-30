@@ -536,4 +536,66 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get kitchenMenu => 'منيو المطبخ';
+
+  @override
+  String get kitchenOrdersTab => 'الطلبات';
+
+  @override
+  String get kitchenMenuTab => 'المنيو';
+
+  @override
+  String get newOrders => 'طلبات جديدة';
+
+  @override
+  String get inProgress => 'قيد التحضير';
+
+  @override
+  String get doneOrders => 'خلصت';
+
+  @override
+  String get noKitchenOrders =>
+      'ما في طلبات لهلّق. أول ما يجي طلب رح يبين هون فوراً.';
+
+  @override
+  String get accept => 'قبول';
+
+  @override
+  String get decline => 'اعتذار';
+
+  @override
+  String get markReady => 'جاهز ✓';
+
+  @override
+  String get markPickedUp => 'الزبون استلم';
+
+  @override
+  String get noShow => 'الزبون ما إجا';
+
+  @override
+  String get newOrderArrived => '🔔 وصلك طلب جديد!';
+
+  @override
+  String orderStatusChanged(String status) {
+    return '🔔 طلبك صار: $status';
+  }
+
+  @override
+  String get declineConfirm => 'أكيد بدك تعتذري عن الطلب؟ الكمية بترجع للمنيو.';
+
+  @override
+  String get noShowConfirm => 'تسجيل إنه الزبون ما إجا؟ الطلب بينلغى.';
+
+  @override
+  String deliveryTo(String address) {
+    return 'توصيل لـ: $address';
+  }
+
+  @override
+  String get pickupOrder => 'استلام من المطبخ';
+
+  @override
+  String get expectedIncome => 'دخل متوقّع';
+
+  @override
+  String get ordersToday => 'طلبات اليوم';
 }

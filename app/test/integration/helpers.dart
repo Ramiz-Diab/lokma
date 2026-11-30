@@ -10,7 +10,7 @@ Future<SupabaseClient> loginTestUser(String phone, String code) async {
       await c.auth.signInWithOtp(phone: phone);
       break;
     } on AuthException catch (e) {
-      if (e.statusCode != '429' || attempt >= 5) rethrow;
+      if (e.statusCode != '429' || attempt >= 10) rethrow;
       await Future<void>.delayed(const Duration(seconds: 2));
     }
   }

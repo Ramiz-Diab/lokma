@@ -540,4 +540,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kitchenMenu => 'Kitchen menu';
+
+  @override
+  String get kitchenOrdersTab => 'Orders';
+
+  @override
+  String get kitchenMenuTab => 'Menu';
+
+  @override
+  String get newOrders => 'New orders';
+
+  @override
+  String get inProgress => 'In progress';
+
+  @override
+  String get doneOrders => 'Done';
+
+  @override
+  String get noKitchenOrders =>
+      'No orders yet. New orders appear here instantly.';
+
+  @override
+  String get accept => 'Accept';
+
+  @override
+  String get decline => 'Decline';
+
+  @override
+  String get markReady => 'Ready ✓';
+
+  @override
+  String get markPickedUp => 'Picked up';
+
+  @override
+  String get noShow => 'Customer didn\'t come';
+
+  @override
+  String get newOrderArrived => '🔔 New order!';
+
+  @override
+  String orderStatusChanged(String status) {
+    return '🔔 Your order is now: $status';
+  }
+
+  @override
+  String get declineConfirm =>
+      'Decline this order? Portions go back to the menu.';
+
+  @override
+  String get noShowConfirm => 'Mark as no-show? The order will be cancelled.';
+
+  @override
+  String deliveryTo(String address) {
+    return 'Deliver to: $address';
+  }
+
+  @override
+  String get pickupOrder => 'Pickup';
+
+  @override
+  String get expectedIncome => 'Expected income';
+
+  @override
+  String get ordersToday => 'Today\'s orders';
 }

@@ -9,12 +9,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lokma/core/env.dart';
 
 import 'helpers.dart';
+
 import 'package:lokma/data/kitchen_repository.dart';
 import 'package:lokma/data/models.dart';
 import 'package:lokma/data/orders.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
-
 
 void main() {
   final enabled = Platform.environment['LOKMA_IT'] == '1' && Env.isConfigured;
@@ -122,7 +122,7 @@ void main() {
       final sub = orders.statusStream(order.id).listen(statuses.add);
       await Future<void>.delayed(const Duration(seconds: 2));
       await OrderRepository(cookDb).setStatus(order.id, OrderStatus.accepted);
-      for (var i = 0; i < 20 && !statuses.contains(OrderStatus.accepted); i++) {
+      for (var i = 0; i < 40 && !statuses.contains(OrderStatus.accepted); i++) {
         await Future<void>.delayed(const Duration(milliseconds: 250));
       }
       await sub.cancel();

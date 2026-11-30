@@ -9,6 +9,7 @@ import '../../l10n/app_localizations.dart';
 import '../customer/menu_section.dart';
 import '../customer/order_screens.dart';
 import '../kitchen/kitchen_tab.dart';
+import '../orders/order_alerts.dart';
 
 /// Main app shell. Guests can browse; orders and the kitchen need sign-in.
 class HomeShell extends ConsumerStatefulWidget {
@@ -31,7 +32,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
       _ => const _AccountTab(),
     };
     return Scaffold(
-      body: SafeArea(child: body),
+      body: OrderAlerts(child: SafeArea(child: body)),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
         onDestinationSelected: (i) => setState(() => _tab = i),

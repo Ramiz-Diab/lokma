@@ -235,6 +235,46 @@ class OrderRepository {
       .where((rows) => rows.isNotEmpty)
       .map((rows) => OrderStatus.fromDb(rows.first['status'] as String));
 
+  /// The kitchen's recent and still-open orders, newest first.
+  Future<List<LokmaOrder>> forKitchen(String kitchenId) async {
+    final since = dbDate(todayLocal().subtract(const Duration(days: 1)));
+    final rows = await _db
+        .from('orders')
+        .select(_select)
+        .eq('kitchen_id', kitchenId)
+        .or('for_day.gte.$since,status.in.(sent,accepted,ready)')
+        .order('created_at', ascending: false)
+        .limit(100);
+    return rows.map(LokmaOrder.fromJson).toList();
+  }
+
+  /// Raw realtime rows (id + status) for a kitchen's orders.
+  Stream<Map<String, OrderStatus>> kitchenStatuses(String kitchenId) =>
+      _statuses(
+        _db
+            .from('orders')
+            .stream(primaryKey: ['id'])
+            .eq('kitchen_id', kitchenId),
+      );
+
+  /// Raw realtime rows (id + status) for the signed-in customer's orders.
+  Stream<Map<String, OrderStatus>> customerStatuses(String customerId) =>
+      _statuses(
+        _db
+            .from('orders')
+            .stream(primaryKey: ['id'])
+            .eq('customer_id', customerId),
+      );
+
+  Stream<Map<String, OrderStatus>> _statuses(
+    Stream<List<Map<String, dynamic>>> s,
+  ) => s.map(
+    (rows) => {
+      for (final r in rows)
+        r['id'] as String: OrderStatus.fromDb(r['status'] as String),
+    },
+  );
+
   Future<void> setStatus(String id, OrderStatus to) async {
     await _db.rpc(
       'set_order_status',

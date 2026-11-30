@@ -251,5 +251,38 @@
         "type": "String"
       }
     }
+  },
+  "kitchenOrdersTab": "الطلبات",
+  "kitchenMenuTab": "المنيو",
+  "newOrders": "طلبات جديدة",
+  "inProgress": "قيد التحضير",
+  "doneOrders": "خلصت",
+  "noKitchenOrders": "ما في طلبات لهلّق. أول ما يجي طلب رح يبين هون فوراً.",
+  "accept": "قبول",
+  "decline": "اعتذار",
+  "markReady": "جاهز ✓",
+  "markPickedUp": "الزبون استلم",
+  "noShow": "الزبون ما إجا",
+  "newOrderArrived": "🔔 وصلك طلب جديد!",
+  "orderStatusChanged": "🔔 طلبك صار: {status}",
+  "declineConfirm": "أكيد بدك تعتذري عن الطلب؟ الكمية بترجع للمنيو.",
+  "noShowConfirm": "تسجيل إنه الزبون ما إجا؟ الطلب بينلغى.",
+  "deliveryTo": "توصيل لـ: {address}",
+  "pickupOrder": "استلام من المطبخ",
+  "expectedIncome": "دخل متوقّع",
+  "ordersToday": "طلبات اليوم",
+  "@orderStatusChanged": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "@deliveryTo": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -10,6 +10,7 @@ import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../data/models.dart';
 import '../../l10n/app_localizations.dart';
+import 'kitchen_orders_view.dart';
 import 'kitchen_providers.dart';
 
 /// The cook's home: kitchen status, dishes, and portions per day.
@@ -35,7 +36,27 @@ class _KitchenTabState extends ConsumerState<KitchenTab> {
       ),
       data: (kitchen) => kitchen == null
           ? const _NoKitchen()
-          : _buildKitchen(context, l, kitchen),
+          : DefaultTabController(
+              length: 2,
+              child: Column(
+                children: [
+                  TabBar(
+                    tabs: [
+                      Tab(text: l.kitchenOrdersTab),
+                      Tab(text: l.kitchenMenuTab),
+                    ],
+                  ),
+                  Expanded(
+                    child: TabBarView(
+                      children: [
+                        const KitchenOrdersView(),
+                        _buildKitchen(context, l, kitchen),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
     );
   }
 
