@@ -1,0 +1,242 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/providers.dart';
+import '../../core/theme.dart';
+import '../../core/widgets.dart';
+import '../../l10n/app_localizations.dart';
+
+/// Main app shell. Guests can browse; orders and the kitchen need sign-in.
+class HomeShell extends ConsumerStatefulWidget {
+  const HomeShell({super.key});
+
+  @override
+  ConsumerState<HomeShell> createState() => _HomeShellState();
+}
+
+class _HomeShellState extends ConsumerState<HomeShell> {
+  int _tab = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final body = switch (_tab) {
+      0 => const _HomeTab(),
+      1 => const _SignInGate(child: _Placeholder(icon: Icons.receipt_long)),
+      2 => const _SignInGate(child: _Placeholder(icon: Icons.storefront)),
+      _ => const _AccountTab(),
+    };
+    return Scaffold(
+      body: SafeArea(child: body),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _tab,
+        onDestinationSelected: (i) => setState(() => _tab = i),
+        destinations: [
+          NavigationDestination(
+            icon: const Icon(Icons.home_outlined),
+            label: l.tabHome,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.receipt_long_outlined),
+            label: l.tabOrders,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.storefront_outlined),
+            label: l.tabKitchen,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.person_outline),
+            label: l.tabAccount,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _HomeTab extends ConsumerWidget {
+  const _HomeTab();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final profile = ref.watch(myProfileProvider).value;
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Text(
+          profile == null ? '${l.appName} 👋' : '${profile.fullName} 👋',
+          style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
+        ),
+        Text(l.tagline, style: const TextStyle(color: LokmaColors.muted)),
+        const SizedBox(height: 16),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(
+              color: LokmaColors.aiPurple.withValues(alpha: 0.5),
+              width: 1.5,
+            ),
+          ),
+          child: Row(
+            children: [
+              const Text('✨', style: TextStyle(fontSize: 18)),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  l.homeSearchHint,
+                  style: const TextStyle(color: LokmaColors.muted),
+                ),
+              ),
+              const AiBadge(),
+            ],
+          ),
+        ),
+        const SizedBox(height: 22),
+        Text(
+          l.todayMenu,
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+        ),
+        const SizedBox(height: 40),
+        Center(
+          child: Text(
+            l.noDishesYet,
+            style: const TextStyle(color: LokmaColors.muted),
+          ),
+        ),
+        const SizedBox(height: 40),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l.startKitchenTitle,
+                  style: const TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(l.startKitchenBody),
+                const SizedBox(height: 12),
+                OutlinedButton(
+                  onPressed: null,
+                  child: Text('${l.startKitchenCta} · ${l.comingSoon}'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _SignInGate extends ConsumerWidget {
+  final Widget child;
+  const _SignInGate({required this.child});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    if (ref.watch(sessionProvider) != null) return child;
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.lock_outline, size: 48, color: LokmaColors.muted),
+            const SizedBox(height: 12),
+            Text(l.loginRequired, style: const TextStyle(fontSize: 16)),
+            const SizedBox(height: 16),
+            FilledButton(
+              onPressed: () => context.push('/login'),
+              child: Text(l.signIn),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Placeholder extends StatelessWidget {
+  final IconData icon;
+  const _Placeholder({required this.icon});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 48, color: LokmaColors.muted),
+          const SizedBox(height: 8),
+          Text(l.comingSoon, style: const TextStyle(color: LokmaColors.muted)),
+        ],
+      ),
+    );
+  }
+}
+
+class _AccountTab extends ConsumerWidget {
+  const _AccountTab();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final session = ref.watch(sessionProvider);
+    final profile = ref.watch(myProfileProvider).value;
+    final locale = ref.watch(localeProvider).languageCode;
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Text(
+          l.tabAccount,
+          style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
+        ),
+        const SizedBox(height: 12),
+        if (profile != null)
+          Card(
+            child: ListTile(
+              leading: const CircleAvatar(child: Icon(Icons.person)),
+              title: Text(profile.fullName),
+              subtitle: Text(profile.town ?? ''),
+            ),
+          ),
+        const SizedBox(height: 12),
+        Text(l.language, style: const TextStyle(fontWeight: FontWeight.w700)),
+        const SizedBox(height: 8),
+        SegmentedButton<String>(
+          segments: const [
+            ButtonSegment(value: 'ar', label: Text('العربية')),
+            ButtonSegment(value: 'he', label: Text('עברית')),
+            ButtonSegment(value: 'en', label: Text('English')),
+          ],
+          selected: {locale},
+          onSelectionChanged: (v) =>
+              ref.read(localeProvider.notifier).set(v.first),
+        ),
+        const SizedBox(height: 24),
+        if (session == null)
+          FilledButton(
+            onPressed: () => context.push('/login'),
+            child: Text(l.signIn),
+          )
+        else
+          OutlinedButton.icon(
+            icon: const Icon(Icons.logout),
+            label: Text(l.signOut),
+            onPressed: () => ref.read(supabaseProvider).auth.signOut(),
+          ),
+      ],
+    );
+  }
+}

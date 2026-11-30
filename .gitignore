@@ -13,3 +13,6 @@ supabase/functions/.env
 # os
 .DS_Store
 Thumbs.db
+
+# local app config
+app/env.json

@@ -1,0 +1,83 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import 'core/providers.dart';
+import 'core/theme.dart';
+import 'features/auth/login_screens.dart';
+import 'features/profile/onboarding_screen.dart';
+import 'features/shell/home_shell.dart';
+import 'l10n/app_localizations.dart';
+
+final routerProvider = Provider<GoRouter>((ref) {
+  final refresh = ValueNotifier<int>(0);
+  ref.listen(authStateProvider, (_, _) => refresh.value++);
+  ref.onDispose(refresh.dispose);
+
+  return GoRouter(
+    initialLocation: '/',
+    refreshListenable: refresh,
+    redirect: (context, state) {
+      final signedIn = ref.read(sessionProvider) != null;
+      final loc = state.matchedLocation;
+      if (signedIn && loc.startsWith('/login')) return '/';
+      if (!signedIn && loc == '/onboarding') return '/login';
+      return null;
+    },
+    routes: [
+      GoRoute(path: '/', builder: (_, _) => const HomeShell()),
+      GoRoute(path: '/login', builder: (_, _) => const PhoneScreen()),
+      GoRoute(
+        path: '/login/otp',
+        builder: (_, state) => OtpScreen(phone: state.extra as String? ?? ''),
+      ),
+      GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
+    ],
+  );
+});
+
+class LokmaApp extends ConsumerWidget {
+  const LokmaApp({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return MaterialApp.router(
+      onGenerateTitle: (context) => AppLocalizations.of(context).appName,
+      debugShowCheckedModeBanner: false,
+      theme: buildTheme(),
+      locale: ref.watch(localeProvider),
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      routerConfig: ref.watch(routerProvider),
+    );
+  }
+}
+
+/// Shown when the app was built without Supabase settings.
+class ConfigErrorApp extends StatelessWidget {
+  const ConfigErrorApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: buildTheme(),
+      locale: const Locale('ar'),
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      home: Builder(
+        builder: (context) => Scaffold(
+          body: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Text(
+                AppLocalizations.of(context).errConfig,
+                textAlign: TextAlign.center,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
