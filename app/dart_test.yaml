@@ -1,0 +1,3 @@
+tags:
+  integration:
+    # Needs local Supabase: LOKMA_IT=1 flutter test test/integration --dart-define-from-file=env.json

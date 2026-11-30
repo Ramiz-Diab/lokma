@@ -6,6 +6,7 @@ import '../../core/providers.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
+import '../kitchen/kitchen_tab.dart';
 
 /// Main app shell. Guests can browse; orders and the kitchen need sign-in.
 class HomeShell extends ConsumerStatefulWidget {
@@ -24,7 +25,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     final body = switch (_tab) {
       0 => const _HomeTab(),
       1 => const _SignInGate(child: _Placeholder(icon: Icons.receipt_long)),
-      2 => const _SignInGate(child: _Placeholder(icon: Icons.storefront)),
+      2 => const _SignInGate(child: KitchenTab()),
       _ => const _AccountTab(),
     };
     return Scaffold(
@@ -125,8 +126,12 @@ class _HomeTab extends ConsumerWidget {
                 Text(l.startKitchenBody),
                 const SizedBox(height: 12),
                 OutlinedButton(
-                  onPressed: null,
-                  child: Text('${l.startKitchenCta} · ${l.comingSoon}'),
+                  onPressed: () => context.push(
+                    ref.read(sessionProvider) == null
+                        ? '/login'
+                        : '/kitchen/setup',
+                  ),
+                  child: Text(l.startKitchenCta),
                 ),
               ],
             ),

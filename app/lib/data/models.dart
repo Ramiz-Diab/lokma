@@ -137,7 +137,9 @@ class Dish {
 
   DishDay? dayOf(DateTime d) {
     for (final x in days) {
-      if (x.day.year == d.year && x.day.month == d.month && x.day.day == d.day) return x;
+      final same =
+          x.day.year == d.year && x.day.month == d.month && x.day.day == d.day;
+      if (same) return x;
     }
     return null;
   }
@@ -149,7 +151,9 @@ class Dish {
     description: (j['description'] as String?) ?? '',
     ingredients: (j['ingredients'] as String?) ?? '',
     priceAgorot: j['price_agorot'] as int,
-    tags: ((j['tags'] as List?) ?? const []).map((e) => DishTag.fromDb(e as String)).toSet(),
+    tags: ((j['tags'] as List?) ?? const [])
+        .map((e) => DishTag.fromDb(e as String))
+        .toSet(),
     allergens: ((j['allergens'] as List?) ?? const [])
         .map((e) => Allergen.fromDb(e as String))
         .toSet(),

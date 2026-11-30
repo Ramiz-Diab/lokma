@@ -179,4 +179,221 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get errConfig =>
       'التطبيق مش موصول بالسيرفر. شغّله مع SUPABASE_URL وSUPABASE_ANON_KEY';
+
+  @override
+  String get kitchenSetupTitle => 'افتحي مطبخك';
+
+  @override
+  String get kitchenEditTitle => 'معلومات المطبخ';
+
+  @override
+  String get kitchenName => 'اسم المطبخ';
+
+  @override
+  String get kitchenNameHint => 'مثلاً: مطبخ أم سليم';
+
+  @override
+  String get kitchenBio => 'كلمتين عنك وعن أكلك';
+
+  @override
+  String get kitchenAddress => 'العنوان الدقيق للاستلام';
+
+  @override
+  String get kitchenAddressNote =>
+      '🔒 العنوان ما بيبين لحدا إلا للزبون اللي قبلتي طلبه';
+
+  @override
+  String get pickupNotes => 'ملاحظات للاستلام (اختياري)';
+
+  @override
+  String get pickupNotesHint => 'مثلاً: الطابق التاني، دقّي الجرس';
+
+  @override
+  String get delivers => 'بوصّل للزباين';
+
+  @override
+  String get deliveryFee => 'سعر التوصيل';
+
+  @override
+  String get kitchenPending =>
+      'مطبخك بانتظار موافقة فريق لُقمة. فيكي تجهّزي المنيو من هلّق.';
+
+  @override
+  String get kitchenSuspended => 'مطبخك موقوف مؤقتاً. احكي معنا.';
+
+  @override
+  String get kitchenApproved => 'مطبخك مفتوح للزباين ✓';
+
+  @override
+  String get fieldRequired => 'هالخانة مطلوبة';
+
+  @override
+  String get myDishes => 'أطباقي';
+
+  @override
+  String get addDish => 'طبق جديد';
+
+  @override
+  String get editDish => 'تعديل الطبق';
+
+  @override
+  String get noDishes => 'لسا ما زدتي أطباق. ابلشي بأول طبق!';
+
+  @override
+  String get dishName => 'اسم الطبق';
+
+  @override
+  String get dishNameHint => 'مثلاً: مقلوبة بالجاج';
+
+  @override
+  String get dishIngredients => 'المكوّنات';
+
+  @override
+  String get dishIngredientsHint => 'رز، جاج، باذنجان، لوز...';
+
+  @override
+  String get dishDescription => 'وصف الطبق';
+
+  @override
+  String get price => 'السعر';
+
+  @override
+  String get priceInvalid => 'اكتبي سعر بين 1 و1000 ₪';
+
+  @override
+  String get tags => 'شو بيوصفه؟';
+
+  @override
+  String get allergensTitle => 'مسببات الحساسية';
+
+  @override
+  String get allergensHelp =>
+      'اختاري كل إشي موجود بالطبق. هاي المعلومة بيعتمد عليها ناس عندهم حساسية.';
+
+  @override
+  String get allergensConfirm =>
+      'أكّدت إنه قائمة الحساسية صحيحة وكاملة لهالطبق';
+
+  @override
+  String get allergensMustConfirm =>
+      'لازم تأكّدي مسببات الحساسية قبل ما الطبق يبين';
+
+  @override
+  String get allergensNotConfirmed => 'الحساسية مش مؤكّدة · الطبق مخفي';
+
+  @override
+  String get dishHidden => 'مخفي';
+
+  @override
+  String get dishActive => 'ظاهر بالمنيو';
+
+  @override
+  String get addPhoto => 'زيدي صورة';
+
+  @override
+  String get changePhoto => 'غيّري الصورة';
+
+  @override
+  String get deleteDish => 'احذفي الطبق';
+
+  @override
+  String get deleteDishConfirm => 'أكيد بدك تحذفي هالطبق؟';
+
+  @override
+  String get delete => 'حذف';
+
+  @override
+  String get aiWriteForMe => '✨ اكتبلي وصف واقترح سعر';
+
+  @override
+  String get portionsFor => 'الصحون ليوم';
+
+  @override
+  String portionsLeft(int left, int total) {
+    return 'ضل $left من $total';
+  }
+
+  @override
+  String get notCooking => 'مش طابخة';
+
+  @override
+  String get setPortions => 'كم صحن؟';
+
+  @override
+  String get today => 'اليوم';
+
+  @override
+  String get tomorrow => 'بكرة';
+
+  @override
+  String get saved => 'انحفظ ✓';
+
+  @override
+  String get allergen_gluten => 'غلوتين (قمح)';
+
+  @override
+  String get allergen_dairy => 'حليب ومشتقاته';
+
+  @override
+  String get allergen_eggs => 'بيض';
+
+  @override
+  String get allergen_fish => 'سمك';
+
+  @override
+  String get allergen_shellfish => 'مأكولات بحرية';
+
+  @override
+  String get allergen_peanuts => 'فول سوداني';
+
+  @override
+  String get allergen_treeNuts => 'مكسرات';
+
+  @override
+  String get allergen_soy => 'صويا';
+
+  @override
+  String get allergen_sesame => 'سمسم/طحينة';
+
+  @override
+  String get allergen_celery => 'كرفس';
+
+  @override
+  String get allergen_mustard => 'خردل';
+
+  @override
+  String get allergen_sulphites => 'كبريتيت';
+
+  @override
+  String get tag_light => 'خفيف';
+
+  @override
+  String get tag_healthy => 'صحي';
+
+  @override
+  String get tag_vegetarian => 'نباتي';
+
+  @override
+  String get tag_vegan => 'نباتي صرف';
+
+  @override
+  String get tag_sweet => 'حلو';
+
+  @override
+  String get tag_hearty => 'مشبع';
+
+  @override
+  String get tag_meat => 'لحمة';
+
+  @override
+  String get tag_chicken => 'جاج';
+
+  @override
+  String get tag_fish => 'سمك';
+
+  @override
+  String get tag_traditional => 'أكلة بلدية';
+
+  @override
+  String get tag_spicy => 'حرّاق';
 }

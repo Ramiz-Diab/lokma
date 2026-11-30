@@ -181,4 +181,222 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errConfig =>
       'The app isn\'t connected to a server. Run it with SUPABASE_URL and SUPABASE_ANON_KEY';
+
+  @override
+  String get kitchenSetupTitle => 'Open your kitchen';
+
+  @override
+  String get kitchenEditTitle => 'Kitchen details';
+
+  @override
+  String get kitchenName => 'Kitchen name';
+
+  @override
+  String get kitchenNameHint => 'e.g. Umm Salim\'s Kitchen';
+
+  @override
+  String get kitchenBio => 'A few words about you and your food';
+
+  @override
+  String get kitchenAddress => 'Exact pickup address';
+
+  @override
+  String get kitchenAddressNote =>
+      '🔒 Only shown to a customer after you accept their order';
+
+  @override
+  String get pickupNotes => 'Pickup notes (optional)';
+
+  @override
+  String get pickupNotesHint => 'e.g. 2nd floor, ring the bell';
+
+  @override
+  String get delivers => 'I deliver to customers';
+
+  @override
+  String get deliveryFee => 'Delivery fee';
+
+  @override
+  String get kitchenPending =>
+      'Your kitchen is waiting for approval by the Lokma team. You can prepare your menu now.';
+
+  @override
+  String get kitchenSuspended =>
+      'Your kitchen is temporarily suspended. Contact us.';
+
+  @override
+  String get kitchenApproved => 'Your kitchen is open to customers ✓';
+
+  @override
+  String get fieldRequired => 'Required';
+
+  @override
+  String get myDishes => 'My dishes';
+
+  @override
+  String get addDish => 'New dish';
+
+  @override
+  String get editDish => 'Edit dish';
+
+  @override
+  String get noDishes => 'No dishes yet. Add your first one!';
+
+  @override
+  String get dishName => 'Dish name';
+
+  @override
+  String get dishNameHint => 'e.g. Maqluba with chicken';
+
+  @override
+  String get dishIngredients => 'Ingredients';
+
+  @override
+  String get dishIngredientsHint => 'rice, chicken, eggplant, almonds...';
+
+  @override
+  String get dishDescription => 'Description';
+
+  @override
+  String get price => 'Price';
+
+  @override
+  String get priceInvalid => 'Enter a price between 1 and 1000 ₪';
+
+  @override
+  String get tags => 'What describes it?';
+
+  @override
+  String get allergensTitle => 'Allergens';
+
+  @override
+  String get allergensHelp =>
+      'Select everything in the dish. People with allergies rely on this.';
+
+  @override
+  String get allergensConfirm =>
+      'I confirm the allergen list is correct and complete';
+
+  @override
+  String get allergensMustConfirm =>
+      'You must confirm allergens before the dish is shown';
+
+  @override
+  String get allergensNotConfirmed => 'Allergens not confirmed · dish hidden';
+
+  @override
+  String get dishHidden => 'Hidden';
+
+  @override
+  String get dishActive => 'Shown on menu';
+
+  @override
+  String get addPhoto => 'Add photo';
+
+  @override
+  String get changePhoto => 'Change photo';
+
+  @override
+  String get deleteDish => 'Delete dish';
+
+  @override
+  String get deleteDishConfirm => 'Delete this dish?';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get aiWriteForMe => '✨ Write a description & suggest a price';
+
+  @override
+  String get portionsFor => 'Portions for';
+
+  @override
+  String portionsLeft(int left, int total) {
+    return '$left of $total left';
+  }
+
+  @override
+  String get notCooking => 'Not cooking';
+
+  @override
+  String get setPortions => 'How many portions?';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get tomorrow => 'Tomorrow';
+
+  @override
+  String get saved => 'Saved ✓';
+
+  @override
+  String get allergen_gluten => 'Gluten (wheat)';
+
+  @override
+  String get allergen_dairy => 'Dairy';
+
+  @override
+  String get allergen_eggs => 'Eggs';
+
+  @override
+  String get allergen_fish => 'Fish';
+
+  @override
+  String get allergen_shellfish => 'Shellfish';
+
+  @override
+  String get allergen_peanuts => 'Peanuts';
+
+  @override
+  String get allergen_treeNuts => 'Tree nuts';
+
+  @override
+  String get allergen_soy => 'Soy';
+
+  @override
+  String get allergen_sesame => 'Sesame/tahini';
+
+  @override
+  String get allergen_celery => 'Celery';
+
+  @override
+  String get allergen_mustard => 'Mustard';
+
+  @override
+  String get allergen_sulphites => 'Sulphites';
+
+  @override
+  String get tag_light => 'Light';
+
+  @override
+  String get tag_healthy => 'Healthy';
+
+  @override
+  String get tag_vegetarian => 'Vegetarian';
+
+  @override
+  String get tag_vegan => 'Vegan';
+
+  @override
+  String get tag_sweet => 'Sweet';
+
+  @override
+  String get tag_hearty => 'Hearty';
+
+  @override
+  String get tag_meat => 'Meat';
+
+  @override
+  String get tag_chicken => 'Chicken';
+
+  @override
+  String get tag_fish => 'Fish';
+
+  @override
+  String get tag_traditional => 'Traditional';
+
+  @override
+  String get tag_spicy => 'Spicy';
 }

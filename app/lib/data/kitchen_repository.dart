@@ -58,7 +58,9 @@ class DishInput {
     'tags': tags.map((t) => t.name).toList(),
     'allergens': allergens.map((a) => a.db).toList(),
     // Any non-null value means "confirmed now"; the DB trigger sets the real timestamp.
-    'allergens_confirmed_at': allergensConfirmed ? DateTime.now().toUtc().toIso8601String() : null,
+    'allergens_confirmed_at': allergensConfirmed
+        ? DateTime.now().toUtc().toIso8601String()
+        : null,
     'photo_path': photoPath,
     'is_active': isActive,
   };
@@ -76,18 +78,27 @@ class KitchenRepository {
   Future<Kitchen?> myKitchen() async {
     final uid = _uid;
     if (uid == null) return null;
-    final row = await _db.from('kitchens').select().eq('owner_id', uid).maybeSingle();
+    final row = await _db
+        .from('kitchens')
+        .select()
+        .eq('owner_id', uid)
+        .maybeSingle();
     return row == null ? null : Kitchen.fromJson(row);
   }
 
-  Future<({String address, String pickupNotes})?> myPrivate(String kitchenId) async {
+  Future<({String address, String pickupNotes})?> myPrivate(
+    String kitchenId,
+  ) async {
     final row = await _db
         .from('kitchen_private')
         .select()
         .eq('kitchen_id', kitchenId)
         .maybeSingle();
     if (row == null) return null;
-    return (address: row['address'] as String, pickupNotes: row['pickup_notes'] as String);
+    return (
+      address: row['address'] as String,
+      pickupNotes: row['pickup_notes'] as String,
+    );
   }
 
   Future<Kitchen> createKitchen(KitchenInput k) async {
@@ -167,23 +178,34 @@ class KitchenRepository {
   Future<DishDay> setPortions(String dishId, DateTime day, int total) async {
     final row = await _db.rpc(
       'set_dish_day',
-      params: {'p_dish_id': dishId, 'p_day': dbDate(day), 'p_portions_total': total},
+      params: {
+        'p_dish_id': dishId,
+        'p_day': dbDate(day),
+        'p_portions_total': total,
+      },
     );
     return DishDay.fromJson(row as Map<String, dynamic>);
   }
 
   /// Uploads a photo to `photos/{kitchenId}/{uuid}.{ext}` and returns its storage path.
-  Future<String> uploadPhoto(String kitchenId, Uint8List bytes, String ext) async {
+  Future<String> uploadPhoto(
+    String kitchenId,
+    Uint8List bytes,
+    String ext,
+  ) async {
     final path = '$kitchenId/${const Uuid().v4()}.$ext';
     await _db.storage
         .from(photosBucket)
         .uploadBinary(
           path,
           bytes,
-          fileOptions: FileOptions(contentType: ext == 'png' ? 'image/png' : 'image/jpeg'),
+          fileOptions: FileOptions(
+            contentType: ext == 'png' ? 'image/png' : 'image/jpeg',
+          ),
         );
     return path;
   }
 
-  String publicPhotoUrl(String path) => _db.storage.from(photosBucket).getPublicUrl(path);
+  String publicPhotoUrl(String path) =>
+      _db.storage.from(photosBucket).getPublicUrl(path);
 }

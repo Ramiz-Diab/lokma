@@ -4,7 +4,10 @@ import 'package:go_router/go_router.dart';
 
 import 'core/providers.dart';
 import 'core/theme.dart';
+import 'data/models.dart';
 import 'features/auth/login_screens.dart';
+import 'features/kitchen/dish_edit_screen.dart';
+import 'features/kitchen/kitchen_setup_screen.dart';
 import 'features/profile/onboarding_screen.dart';
 import 'features/shell/home_shell.dart';
 import 'l10n/app_localizations.dart';
@@ -32,6 +35,14 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state) => OtpScreen(phone: state.extra as String? ?? ''),
       ),
       GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
+      GoRoute(
+        path: '/kitchen/setup',
+        builder: (_, _) => const KitchenSetupScreen(),
+      ),
+      GoRoute(
+        path: '/kitchen/dish',
+        builder: (_, state) => DishEditScreen(dish: state.extra as Dish?),
+      ),
     ],
   );
 });

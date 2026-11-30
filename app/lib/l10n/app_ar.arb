@@ -8,7 +8,6 @@
   "save": "حفظ",
   "retry": "جرّب مرة تانية",
   "loading": "لحظة...",
-
   "loginTitle": "سجّل دخولك",
   "loginSubtitle": "رح نبعتلك كود برسالة SMS",
   "phoneLabel": "رقم التلفون",
@@ -17,19 +16,23 @@
   "sendCode": "ابعتلي الكود",
   "otpTitle": "اكتب الكود",
   "otpSubtitle": "بعتنا كود من 6 أرقام على {phone}",
-  "@otpSubtitle": { "placeholders": { "phone": { "type": "String" } } },
+  "@otpSubtitle": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
   "otpLabel": "الكود",
   "verify": "تأكيد",
   "otpInvalid": "الكود غلط أو انتهت صلاحيته",
   "resendCode": "ابعت الكود من جديد",
   "changeNumber": "غيّر الرقم",
-
   "onboardingTitle": "أهلاً فيك بلُقمة 👋",
   "nameLabel": "اسمك",
   "nameHint": "الاسم اللي بيشوفه المطبخ مع طلبك",
   "townLabel": "بلدك",
   "nameRequired": "اكتب اسمك",
-
   "tabHome": "الرئيسية",
   "tabOrders": "طلباتي",
   "tabKitchen": "مطبخي",
@@ -46,7 +49,6 @@
   "startKitchenBody": "افتحي مطبخك على لُقمة، والـAI بيساعدك بالوصف والسعر والكميات.",
   "startKitchenCta": "افتحي مطبخك",
   "loginRequired": "لازم تسجّل دخول أول",
-
   "errGeneric": "صار خطأ. جرّب كمان شوي",
   "errNetwork": "في مشكلة بالإنترنت",
   "errSoldOut": "خلصت الكمية من هالطبق",
@@ -59,6 +61,92 @@
   "errForbidden": "ما عندك صلاحية لهالعملية",
   "errBadTransition": "ما بتقدر تغيّر حالة الطلب هيك",
   "errBelowSold": "ما بتقدري تنزّلي الكمية تحت اللي انباع ({sold})",
-  "@errBelowSold": { "placeholders": { "sold": { "type": "String" } } },
-  "errConfig": "التطبيق مش موصول بالسيرفر. شغّله مع SUPABASE_URL وSUPABASE_ANON_KEY"
+  "@errBelowSold": {
+    "placeholders": {
+      "sold": {
+        "type": "String"
+      }
+    }
+  },
+  "errConfig": "التطبيق مش موصول بالسيرفر. شغّله مع SUPABASE_URL وSUPABASE_ANON_KEY",
+  "kitchenSetupTitle": "افتحي مطبخك",
+  "kitchenEditTitle": "معلومات المطبخ",
+  "kitchenName": "اسم المطبخ",
+  "kitchenNameHint": "مثلاً: مطبخ أم سليم",
+  "kitchenBio": "كلمتين عنك وعن أكلك",
+  "kitchenAddress": "العنوان الدقيق للاستلام",
+  "kitchenAddressNote": "🔒 العنوان ما بيبين لحدا إلا للزبون اللي قبلتي طلبه",
+  "pickupNotes": "ملاحظات للاستلام (اختياري)",
+  "pickupNotesHint": "مثلاً: الطابق التاني، دقّي الجرس",
+  "delivers": "بوصّل للزباين",
+  "deliveryFee": "سعر التوصيل",
+  "kitchenPending": "مطبخك بانتظار موافقة فريق لُقمة. فيكي تجهّزي المنيو من هلّق.",
+  "kitchenSuspended": "مطبخك موقوف مؤقتاً. احكي معنا.",
+  "kitchenApproved": "مطبخك مفتوح للزباين ✓",
+  "fieldRequired": "هالخانة مطلوبة",
+  "myDishes": "أطباقي",
+  "addDish": "طبق جديد",
+  "editDish": "تعديل الطبق",
+  "noDishes": "لسا ما زدتي أطباق. ابلشي بأول طبق!",
+  "dishName": "اسم الطبق",
+  "dishNameHint": "مثلاً: مقلوبة بالجاج",
+  "dishIngredients": "المكوّنات",
+  "dishIngredientsHint": "رز، جاج، باذنجان، لوز...",
+  "dishDescription": "وصف الطبق",
+  "price": "السعر",
+  "priceInvalid": "اكتبي سعر بين 1 و1000 ₪",
+  "tags": "شو بيوصفه؟",
+  "allergensTitle": "مسببات الحساسية",
+  "allergensHelp": "اختاري كل إشي موجود بالطبق. هاي المعلومة بيعتمد عليها ناس عندهم حساسية.",
+  "allergensConfirm": "أكّدت إنه قائمة الحساسية صحيحة وكاملة لهالطبق",
+  "allergensMustConfirm": "لازم تأكّدي مسببات الحساسية قبل ما الطبق يبين",
+  "allergensNotConfirmed": "الحساسية مش مؤكّدة · الطبق مخفي",
+  "dishHidden": "مخفي",
+  "dishActive": "ظاهر بالمنيو",
+  "addPhoto": "زيدي صورة",
+  "changePhoto": "غيّري الصورة",
+  "deleteDish": "احذفي الطبق",
+  "deleteDishConfirm": "أكيد بدك تحذفي هالطبق؟",
+  "delete": "حذف",
+  "aiWriteForMe": "✨ اكتبلي وصف واقترح سعر",
+  "portionsFor": "الصحون ليوم",
+  "portionsLeft": "ضل {left} من {total}",
+  "@portionsLeft": {
+    "placeholders": {
+      "left": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "notCooking": "مش طابخة",
+  "setPortions": "كم صحن؟",
+  "today": "اليوم",
+  "tomorrow": "بكرة",
+  "saved": "انحفظ ✓",
+  "allergen_gluten": "غلوتين (قمح)",
+  "allergen_dairy": "حليب ومشتقاته",
+  "allergen_eggs": "بيض",
+  "allergen_fish": "سمك",
+  "allergen_shellfish": "مأكولات بحرية",
+  "allergen_peanuts": "فول سوداني",
+  "allergen_treeNuts": "مكسرات",
+  "allergen_soy": "صويا",
+  "allergen_sesame": "سمسم/طحينة",
+  "allergen_celery": "كرفس",
+  "allergen_mustard": "خردل",
+  "allergen_sulphites": "كبريتيت",
+  "tag_light": "خفيف",
+  "tag_healthy": "صحي",
+  "tag_vegetarian": "نباتي",
+  "tag_vegan": "نباتي صرف",
+  "tag_sweet": "حلو",
+  "tag_hearty": "مشبع",
+  "tag_meat": "لحمة",
+  "tag_chicken": "جاج",
+  "tag_fish": "سمك",
+  "tag_traditional": "أكلة بلدية",
+  "tag_spicy": "حرّاق"
 }

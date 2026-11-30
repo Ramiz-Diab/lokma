@@ -429,6 +429,426 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'التطبيق مش موصول بالسيرفر. شغّله مع SUPABASE_URL وSUPABASE_ANON_KEY'**
   String get errConfig;
+
+  /// No description provided for @kitchenSetupTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتحي مطبخك'**
+  String get kitchenSetupTitle;
+
+  /// No description provided for @kitchenEditTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'معلومات المطبخ'**
+  String get kitchenEditTitle;
+
+  /// No description provided for @kitchenName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المطبخ'**
+  String get kitchenName;
+
+  /// No description provided for @kitchenNameHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثلاً: مطبخ أم سليم'**
+  String get kitchenNameHint;
+
+  /// No description provided for @kitchenBio.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمتين عنك وعن أكلك'**
+  String get kitchenBio;
+
+  /// No description provided for @kitchenAddress.
+  ///
+  /// In ar, this message translates to:
+  /// **'العنوان الدقيق للاستلام'**
+  String get kitchenAddress;
+
+  /// No description provided for @kitchenAddressNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'🔒 العنوان ما بيبين لحدا إلا للزبون اللي قبلتي طلبه'**
+  String get kitchenAddressNote;
+
+  /// No description provided for @pickupNotes.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظات للاستلام (اختياري)'**
+  String get pickupNotes;
+
+  /// No description provided for @pickupNotesHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثلاً: الطابق التاني، دقّي الجرس'**
+  String get pickupNotesHint;
+
+  /// No description provided for @delivers.
+  ///
+  /// In ar, this message translates to:
+  /// **'بوصّل للزباين'**
+  String get delivers;
+
+  /// No description provided for @deliveryFee.
+  ///
+  /// In ar, this message translates to:
+  /// **'سعر التوصيل'**
+  String get deliveryFee;
+
+  /// No description provided for @kitchenPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'مطبخك بانتظار موافقة فريق لُقمة. فيكي تجهّزي المنيو من هلّق.'**
+  String get kitchenPending;
+
+  /// No description provided for @kitchenSuspended.
+  ///
+  /// In ar, this message translates to:
+  /// **'مطبخك موقوف مؤقتاً. احكي معنا.'**
+  String get kitchenSuspended;
+
+  /// No description provided for @kitchenApproved.
+  ///
+  /// In ar, this message translates to:
+  /// **'مطبخك مفتوح للزباين ✓'**
+  String get kitchenApproved;
+
+  /// No description provided for @fieldRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'هالخانة مطلوبة'**
+  String get fieldRequired;
+
+  /// No description provided for @myDishes.
+  ///
+  /// In ar, this message translates to:
+  /// **'أطباقي'**
+  String get myDishes;
+
+  /// No description provided for @addDish.
+  ///
+  /// In ar, this message translates to:
+  /// **'طبق جديد'**
+  String get addDish;
+
+  /// No description provided for @editDish.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الطبق'**
+  String get editDish;
+
+  /// No description provided for @noDishes.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسا ما زدتي أطباق. ابلشي بأول طبق!'**
+  String get noDishes;
+
+  /// No description provided for @dishName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الطبق'**
+  String get dishName;
+
+  /// No description provided for @dishNameHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثلاً: مقلوبة بالجاج'**
+  String get dishNameHint;
+
+  /// No description provided for @dishIngredients.
+  ///
+  /// In ar, this message translates to:
+  /// **'المكوّنات'**
+  String get dishIngredients;
+
+  /// No description provided for @dishIngredientsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'رز، جاج، باذنجان، لوز...'**
+  String get dishIngredientsHint;
+
+  /// No description provided for @dishDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصف الطبق'**
+  String get dishDescription;
+
+  /// No description provided for @price.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر'**
+  String get price;
+
+  /// No description provided for @priceInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتبي سعر بين 1 و1000 ₪'**
+  String get priceInvalid;
+
+  /// No description provided for @tags.
+  ///
+  /// In ar, this message translates to:
+  /// **'شو بيوصفه؟'**
+  String get tags;
+
+  /// No description provided for @allergensTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسببات الحساسية'**
+  String get allergensTitle;
+
+  /// No description provided for @allergensHelp.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختاري كل إشي موجود بالطبق. هاي المعلومة بيعتمد عليها ناس عندهم حساسية.'**
+  String get allergensHelp;
+
+  /// No description provided for @allergensConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكّدت إنه قائمة الحساسية صحيحة وكاملة لهالطبق'**
+  String get allergensConfirm;
+
+  /// No description provided for @allergensMustConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'لازم تأكّدي مسببات الحساسية قبل ما الطبق يبين'**
+  String get allergensMustConfirm;
+
+  /// No description provided for @allergensNotConfirmed.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحساسية مش مؤكّدة · الطبق مخفي'**
+  String get allergensNotConfirmed;
+
+  /// No description provided for @dishHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'مخفي'**
+  String get dishHidden;
+
+  /// No description provided for @dishActive.
+  ///
+  /// In ar, this message translates to:
+  /// **'ظاهر بالمنيو'**
+  String get dishActive;
+
+  /// No description provided for @addPhoto.
+  ///
+  /// In ar, this message translates to:
+  /// **'زيدي صورة'**
+  String get addPhoto;
+
+  /// No description provided for @changePhoto.
+  ///
+  /// In ar, this message translates to:
+  /// **'غيّري الصورة'**
+  String get changePhoto;
+
+  /// No description provided for @deleteDish.
+  ///
+  /// In ar, this message translates to:
+  /// **'احذفي الطبق'**
+  String get deleteDish;
+
+  /// No description provided for @deleteDishConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكيد بدك تحذفي هالطبق؟'**
+  String get deleteDishConfirm;
+
+  /// No description provided for @delete.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف'**
+  String get delete;
+
+  /// No description provided for @aiWriteForMe.
+  ///
+  /// In ar, this message translates to:
+  /// **'✨ اكتبلي وصف واقترح سعر'**
+  String get aiWriteForMe;
+
+  /// No description provided for @portionsFor.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصحون ليوم'**
+  String get portionsFor;
+
+  /// No description provided for @portionsLeft.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضل {left} من {total}'**
+  String portionsLeft(int left, int total);
+
+  /// No description provided for @notCooking.
+  ///
+  /// In ar, this message translates to:
+  /// **'مش طابخة'**
+  String get notCooking;
+
+  /// No description provided for @setPortions.
+  ///
+  /// In ar, this message translates to:
+  /// **'كم صحن؟'**
+  String get setPortions;
+
+  /// No description provided for @today.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم'**
+  String get today;
+
+  /// No description provided for @tomorrow.
+  ///
+  /// In ar, this message translates to:
+  /// **'بكرة'**
+  String get tomorrow;
+
+  /// No description provided for @saved.
+  ///
+  /// In ar, this message translates to:
+  /// **'انحفظ ✓'**
+  String get saved;
+
+  /// No description provided for @allergen_gluten.
+  ///
+  /// In ar, this message translates to:
+  /// **'غلوتين (قمح)'**
+  String get allergen_gluten;
+
+  /// No description provided for @allergen_dairy.
+  ///
+  /// In ar, this message translates to:
+  /// **'حليب ومشتقاته'**
+  String get allergen_dairy;
+
+  /// No description provided for @allergen_eggs.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيض'**
+  String get allergen_eggs;
+
+  /// No description provided for @allergen_fish.
+  ///
+  /// In ar, this message translates to:
+  /// **'سمك'**
+  String get allergen_fish;
+
+  /// No description provided for @allergen_shellfish.
+  ///
+  /// In ar, this message translates to:
+  /// **'مأكولات بحرية'**
+  String get allergen_shellfish;
+
+  /// No description provided for @allergen_peanuts.
+  ///
+  /// In ar, this message translates to:
+  /// **'فول سوداني'**
+  String get allergen_peanuts;
+
+  /// No description provided for @allergen_treeNuts.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكسرات'**
+  String get allergen_treeNuts;
+
+  /// No description provided for @allergen_soy.
+  ///
+  /// In ar, this message translates to:
+  /// **'صويا'**
+  String get allergen_soy;
+
+  /// No description provided for @allergen_sesame.
+  ///
+  /// In ar, this message translates to:
+  /// **'سمسم/طحينة'**
+  String get allergen_sesame;
+
+  /// No description provided for @allergen_celery.
+  ///
+  /// In ar, this message translates to:
+  /// **'كرفس'**
+  String get allergen_celery;
+
+  /// No description provided for @allergen_mustard.
+  ///
+  /// In ar, this message translates to:
+  /// **'خردل'**
+  String get allergen_mustard;
+
+  /// No description provided for @allergen_sulphites.
+  ///
+  /// In ar, this message translates to:
+  /// **'كبريتيت'**
+  String get allergen_sulphites;
+
+  /// No description provided for @tag_light.
+  ///
+  /// In ar, this message translates to:
+  /// **'خفيف'**
+  String get tag_light;
+
+  /// No description provided for @tag_healthy.
+  ///
+  /// In ar, this message translates to:
+  /// **'صحي'**
+  String get tag_healthy;
+
+  /// No description provided for @tag_vegetarian.
+  ///
+  /// In ar, this message translates to:
+  /// **'نباتي'**
+  String get tag_vegetarian;
+
+  /// No description provided for @tag_vegan.
+  ///
+  /// In ar, this message translates to:
+  /// **'نباتي صرف'**
+  String get tag_vegan;
+
+  /// No description provided for @tag_sweet.
+  ///
+  /// In ar, this message translates to:
+  /// **'حلو'**
+  String get tag_sweet;
+
+  /// No description provided for @tag_hearty.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشبع'**
+  String get tag_hearty;
+
+  /// No description provided for @tag_meat.
+  ///
+  /// In ar, this message translates to:
+  /// **'لحمة'**
+  String get tag_meat;
+
+  /// No description provided for @tag_chicken.
+  ///
+  /// In ar, this message translates to:
+  /// **'جاج'**
+  String get tag_chicken;
+
+  /// No description provided for @tag_fish.
+  ///
+  /// In ar, this message translates to:
+  /// **'سمك'**
+  String get tag_fish;
+
+  /// No description provided for @tag_traditional.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكلة بلدية'**
+  String get tag_traditional;
+
+  /// No description provided for @tag_spicy.
+  ///
+  /// In ar, this message translates to:
+  /// **'حرّاق'**
+  String get tag_spicy;
 }
 
 class _AppLocalizationsDelegate

@@ -179,4 +179,219 @@ class AppLocalizationsHe extends AppLocalizations {
   @override
   String get errConfig =>
       'האפליקציה לא מחוברת לשרת. הריצו עם SUPABASE_URL ו-SUPABASE_ANON_KEY';
+
+  @override
+  String get kitchenSetupTitle => 'פתיחת מטבח';
+
+  @override
+  String get kitchenEditTitle => 'פרטי המטבח';
+
+  @override
+  String get kitchenName => 'שם המטבח';
+
+  @override
+  String get kitchenNameHint => 'לדוגמה: המטבח של אום סלים';
+
+  @override
+  String get kitchenBio => 'כמה מילים עלייך ועל האוכל';
+
+  @override
+  String get kitchenAddress => 'כתובת מדויקת לאיסוף';
+
+  @override
+  String get kitchenAddressNote =>
+      '🔒 הכתובת מוצגת רק ללקוח שאישרת את ההזמנה שלו';
+
+  @override
+  String get pickupNotes => 'הערות לאיסוף (לא חובה)';
+
+  @override
+  String get pickupNotesHint => 'לדוגמה: קומה 2, לצלצל בפעמון';
+
+  @override
+  String get delivers => 'אני עושה משלוחים';
+
+  @override
+  String get deliveryFee => 'מחיר משלוח';
+
+  @override
+  String get kitchenPending =>
+      'המטבח ממתין לאישור צוות לוקמה. אפשר כבר להכין את התפריט.';
+
+  @override
+  String get kitchenSuspended => 'המטבח מושעה זמנית. צרו איתנו קשר.';
+
+  @override
+  String get kitchenApproved => 'המטבח פתוח ללקוחות ✓';
+
+  @override
+  String get fieldRequired => 'שדה חובה';
+
+  @override
+  String get myDishes => 'המנות שלי';
+
+  @override
+  String get addDish => 'מנה חדשה';
+
+  @override
+  String get editDish => 'עריכת מנה';
+
+  @override
+  String get noDishes => 'עוד לא הוספת מנות. בואי נתחיל!';
+
+  @override
+  String get dishName => 'שם המנה';
+
+  @override
+  String get dishNameHint => 'לדוגמה: מקלובה עם עוף';
+
+  @override
+  String get dishIngredients => 'רכיבים';
+
+  @override
+  String get dishIngredientsHint => 'אורז, עוף, חציל, שקדים...';
+
+  @override
+  String get dishDescription => 'תיאור המנה';
+
+  @override
+  String get price => 'מחיר';
+
+  @override
+  String get priceInvalid => 'נא להזין מחיר בין 1 ל-1000 ₪';
+
+  @override
+  String get tags => 'מה מתאר אותה?';
+
+  @override
+  String get allergensTitle => 'אלרגנים';
+
+  @override
+  String get allergensHelp =>
+      'סמני כל מה שיש במנה. אנשים עם אלרגיות סומכים על המידע הזה.';
+
+  @override
+  String get allergensConfirm => 'אני מאשרת שרשימת האלרגנים נכונה ומלאה';
+
+  @override
+  String get allergensMustConfirm => 'חובה לאשר אלרגנים לפני שהמנה תוצג';
+
+  @override
+  String get allergensNotConfirmed => 'אלרגנים לא אושרו · המנה מוסתרת';
+
+  @override
+  String get dishHidden => 'מוסתרת';
+
+  @override
+  String get dishActive => 'מוצגת בתפריט';
+
+  @override
+  String get addPhoto => 'הוספת תמונה';
+
+  @override
+  String get changePhoto => 'החלפת תמונה';
+
+  @override
+  String get deleteDish => 'מחיקת המנה';
+
+  @override
+  String get deleteDishConfirm => 'בטוח למחוק את המנה?';
+
+  @override
+  String get delete => 'מחיקה';
+
+  @override
+  String get aiWriteForMe => '✨ תכתוב לי תיאור ותציע מחיר';
+
+  @override
+  String get portionsFor => 'מנות ליום';
+
+  @override
+  String portionsLeft(int left, int total) {
+    return 'נשארו $left מתוך $total';
+  }
+
+  @override
+  String get notCooking => 'לא מבשלת';
+
+  @override
+  String get setPortions => 'כמה מנות?';
+
+  @override
+  String get today => 'היום';
+
+  @override
+  String get tomorrow => 'מחר';
+
+  @override
+  String get saved => 'נשמר ✓';
+
+  @override
+  String get allergen_gluten => 'גלוטן (חיטה)';
+
+  @override
+  String get allergen_dairy => 'חלב ומוצריו';
+
+  @override
+  String get allergen_eggs => 'ביצים';
+
+  @override
+  String get allergen_fish => 'דגים';
+
+  @override
+  String get allergen_shellfish => 'פירות ים';
+
+  @override
+  String get allergen_peanuts => 'בוטנים';
+
+  @override
+  String get allergen_treeNuts => 'אגוזים';
+
+  @override
+  String get allergen_soy => 'סויה';
+
+  @override
+  String get allergen_sesame => 'שומשום/טחינה';
+
+  @override
+  String get allergen_celery => 'סלרי';
+
+  @override
+  String get allergen_mustard => 'חרדל';
+
+  @override
+  String get allergen_sulphites => 'סולפיטים';
+
+  @override
+  String get tag_light => 'קליל';
+
+  @override
+  String get tag_healthy => 'בריא';
+
+  @override
+  String get tag_vegetarian => 'צמחוני';
+
+  @override
+  String get tag_vegan => 'טבעוני';
+
+  @override
+  String get tag_sweet => 'מתוק';
+
+  @override
+  String get tag_hearty => 'משביע';
+
+  @override
+  String get tag_meat => 'בשר';
+
+  @override
+  String get tag_chicken => 'עוף';
+
+  @override
+  String get tag_fish => 'דג';
+
+  @override
+  String get tag_traditional => 'מסורתי';
+
+  @override
+  String get tag_spicy => 'חריף';
 }
