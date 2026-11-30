@@ -183,5 +183,17 @@
   "deliveryTo": "Deliver to: {address}",
   "pickupOrder": "Pickup",
   "expectedIncome": "Expected income",
-  "ordersToday": "Today's orders"
+  "ordersToday": "Today's orders",
+  "chat": "Chat",
+  "chatWithKitchen": "Message the kitchen",
+  "chatWithCustomer": "Message the customer",
+  "chatPrivacy": "Phone numbers stay hidden; chat stays inside Lokma",
+  "typeMessage": "Type a message...",
+  "noMessages": "No messages yet. Say hello 👋",
+  "rateTitle": "How was the food?",
+  "rateCommentHint": "Tell others about it (optional)",
+  "submitReview": "Send rating",
+  "thanksForReview": "Thanks for your rating! 🌸",
+  "yourReview": "Your rating",
+  "recentReviews": "What customers say"
 }

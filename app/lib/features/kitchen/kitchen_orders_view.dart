@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../core/errors.dart';
@@ -281,6 +282,14 @@ class _KitchenOrderCardState extends ConsumerState<_KitchenOrderCard> {
                 Text(
                   formatShekels(o.totalAgorot),
                   style: const TextStyle(fontWeight: FontWeight.w800),
+                ),
+                IconButton(
+                  tooltip: l.chatWithCustomer,
+                  icon: const Icon(Icons.chat_bubble_outline),
+                  onPressed: () => context.push(
+                    '/order/${o.id}/chat',
+                    extra: o.customerName.isEmpty ? l.chat : o.customerName,
+                  ),
                 ),
               ],
             ),

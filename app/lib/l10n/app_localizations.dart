@@ -1203,6 +1203,78 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'طلبات اليوم'**
   String get ordersToday;
+
+  /// No description provided for @chat.
+  ///
+  /// In ar, this message translates to:
+  /// **'محادثة'**
+  String get chat;
+
+  /// No description provided for @chatWithKitchen.
+  ///
+  /// In ar, this message translates to:
+  /// **'احكي مع المطبخ'**
+  String get chatWithKitchen;
+
+  /// No description provided for @chatWithCustomer.
+  ///
+  /// In ar, this message translates to:
+  /// **'احكي مع الزبون'**
+  String get chatWithCustomer;
+
+  /// No description provided for @chatPrivacy.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرقام التلفون مخفية، والحكي بس من جوّا لُقمة'**
+  String get chatPrivacy;
+
+  /// No description provided for @typeMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب رسالة...'**
+  String get typeMessage;
+
+  /// No description provided for @noMessages.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما في رسائل لهلّق. ابدأ المحادثة 👋'**
+  String get noMessages;
+
+  /// No description provided for @rateTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف كان الأكل؟'**
+  String get rateTitle;
+
+  /// No description provided for @rateCommentHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'احكي للناس عن تجربتك (اختياري)'**
+  String get rateCommentHint;
+
+  /// No description provided for @submitReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابعت التقييم'**
+  String get submitReview;
+
+  /// No description provided for @thanksForReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'شكراً على تقييمك! 🌸'**
+  String get thanksForReview;
+
+  /// No description provided for @yourReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقييمك'**
+  String get yourReview;
+
+  /// No description provided for @recentReviews.
+  ///
+  /// In ar, this message translates to:
+  /// **'شو حكوا الزباين'**
+  String get recentReviews;
 }
 
 class _AppLocalizationsDelegate

@@ -13,6 +13,9 @@ import '../../data/labels.dart';
 import '../../data/models.dart';
 import '../../data/orders.dart';
 import '../../l10n/app_localizations.dart';
+import '../../data/social.dart';
+import '../orders/chat_screen.dart' show socialRepositoryProvider;
+import '../orders/review_card.dart' show StarsRow;
 import 'customer_providers.dart';
 import 'menu_widgets.dart';
 
@@ -216,6 +219,7 @@ class _DishScreenState extends ConsumerState<DishScreen> {
           ],
           const SizedBox(height: 16),
           _AllergenBox(dish: d),
+          _RecentReviews(kitchenId: k.id),
           const SizedBox(height: 20),
           Text(
             l.whenLabel,
@@ -404,6 +408,55 @@ class _AllergenBox extends StatelessWidget {
           Text(
             l.allergyAdvice,
             style: const TextStyle(fontSize: 12, color: LokmaColors.muted),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+final _kitchenReviewsProvider = FutureProvider.autoDispose
+    .family<List<Review>, String>(
+      (ref, kitchenId) =>
+          ref.watch(socialRepositoryProvider).kitchenReviews(kitchenId),
+    );
+
+class _RecentReviews extends ConsumerWidget {
+  final String kitchenId;
+  const _RecentReviews({required this.kitchenId});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final reviews =
+        ref.watch(_kitchenReviewsProvider(kitchenId)).value ?? const [];
+    final withText = reviews
+        .where((r) => r.comment.isNotEmpty)
+        .take(3)
+        .toList();
+    if (withText.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l.recentReviews,
+            style: const TextStyle(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 6),
+          ...withText.map(
+            (r) => Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  StarsRow(stars: r.stars, size: 14),
+                  const SizedBox(width: 8),
+                  Expanded(child: Text(r.comment)),
+                ],
+              ),
+            ),
           ),
         ],
       ),

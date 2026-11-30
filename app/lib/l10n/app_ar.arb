@@ -284,5 +284,17 @@
         "type": "String"
       }
     }
-  }
+  },
+  "chat": "محادثة",
+  "chatWithKitchen": "احكي مع المطبخ",
+  "chatWithCustomer": "احكي مع الزبون",
+  "chatPrivacy": "أرقام التلفون مخفية، والحكي بس من جوّا لُقمة",
+  "typeMessage": "اكتب رسالة...",
+  "noMessages": "ما في رسائل لهلّق. ابدأ المحادثة 👋",
+  "rateTitle": "كيف كان الأكل؟",
+  "rateCommentHint": "احكي للناس عن تجربتك (اختياري)",
+  "submitReview": "ابعت التقييم",
+  "thanksForReview": "شكراً على تقييمك! 🌸",
+  "yourReview": "تقييمك",
+  "recentReviews": "شو حكوا الزباين"
 }

@@ -603,4 +603,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ordersToday => 'Today\'s orders';
+
+  @override
+  String get chat => 'Chat';
+
+  @override
+  String get chatWithKitchen => 'Message the kitchen';
+
+  @override
+  String get chatWithCustomer => 'Message the customer';
+
+  @override
+  String get chatPrivacy =>
+      'Phone numbers stay hidden; chat stays inside Lokma';
+
+  @override
+  String get typeMessage => 'Type a message...';
+
+  @override
+  String get noMessages => 'No messages yet. Say hello 👋';
+
+  @override
+  String get rateTitle => 'How was the food?';
+
+  @override
+  String get rateCommentHint => 'Tell others about it (optional)';
+
+  @override
+  String get submitReview => 'Send rating';
+
+  @override
+  String get thanksForReview => 'Thanks for your rating! 🌸';
+
+  @override
+  String get yourReview => 'Your rating';
+
+  @override
+  String get recentReviews => 'What customers say';
 }

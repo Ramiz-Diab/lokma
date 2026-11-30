@@ -595,4 +595,40 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get ordersToday => 'הזמנות היום';
+
+  @override
+  String get chat => 'צ\'אט';
+
+  @override
+  String get chatWithKitchen => 'לכתוב למטבח';
+
+  @override
+  String get chatWithCustomer => 'לכתוב ללקוח';
+
+  @override
+  String get chatPrivacy => 'מספרי הטלפון מוסתרים, השיחה רק בתוך לוקמה';
+
+  @override
+  String get typeMessage => 'כתבו הודעה...';
+
+  @override
+  String get noMessages => 'אין עדיין הודעות. התחילו שיחה 👋';
+
+  @override
+  String get rateTitle => 'איך היה האוכל?';
+
+  @override
+  String get rateCommentHint => 'ספרו על החוויה (לא חובה)';
+
+  @override
+  String get submitReview => 'שליחת דירוג';
+
+  @override
+  String get thanksForReview => 'תודה על הדירוג! 🌸';
+
+  @override
+  String get yourReview => 'הדירוג שלך';
+
+  @override
+  String get recentReviews => 'מה הלקוחות אומרים';
 }

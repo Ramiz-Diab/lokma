@@ -598,4 +598,40 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ordersToday => 'طلبات اليوم';
+
+  @override
+  String get chat => 'محادثة';
+
+  @override
+  String get chatWithKitchen => 'احكي مع المطبخ';
+
+  @override
+  String get chatWithCustomer => 'احكي مع الزبون';
+
+  @override
+  String get chatPrivacy => 'أرقام التلفون مخفية، والحكي بس من جوّا لُقمة';
+
+  @override
+  String get typeMessage => 'اكتب رسالة...';
+
+  @override
+  String get noMessages => 'ما في رسائل لهلّق. ابدأ المحادثة 👋';
+
+  @override
+  String get rateTitle => 'كيف كان الأكل؟';
+
+  @override
+  String get rateCommentHint => 'احكي للناس عن تجربتك (اختياري)';
+
+  @override
+  String get submitReview => 'ابعت التقييم';
+
+  @override
+  String get thanksForReview => 'شكراً على تقييمك! 🌸';
+
+  @override
+  String get yourReview => 'تقييمك';
+
+  @override
+  String get recentReviews => 'شو حكوا الزباين';
 }

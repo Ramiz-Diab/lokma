@@ -9,6 +9,7 @@ import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../data/orders.dart';
 import '../../l10n/app_localizations.dart';
+import '../orders/review_card.dart';
 import 'customer_providers.dart';
 import 'menu_widgets.dart';
 
@@ -296,6 +297,19 @@ class OrderScreen extends ConsumerWidget {
                     ),
                   ],
                 ),
+                const SizedBox(height: 12),
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.chat_bubble_outline),
+                  label: Text(l.chatWithKitchen),
+                  onPressed: () => context.push(
+                    '/order/$orderId/chat',
+                    extra: o.kitchenName ?? l.chat,
+                  ),
+                ),
+                if (status == OrderStatus.pickedUp) ...[
+                  const SizedBox(height: 12),
+                  ReviewCard(orderId: orderId),
+                ],
                 if (status == OrderStatus.sent) ...[
                   const SizedBox(height: 20),
                   OutlinedButton.icon(

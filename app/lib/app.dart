@@ -9,6 +9,7 @@ import 'features/auth/login_screens.dart';
 import 'features/customer/dish_screen.dart';
 import 'features/customer/order_screens.dart';
 import 'features/kitchen/dish_edit_screen.dart';
+import 'features/orders/chat_screen.dart';
 import 'features/kitchen/kitchen_setup_screen.dart';
 import 'features/profile/onboarding_screen.dart';
 import 'features/shell/home_shell.dart';
@@ -53,6 +54,13 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/order/:id',
         builder: (_, state) =>
             OrderScreen(orderId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/order/:id/chat',
+        builder: (_, state) => ChatScreen(
+          orderId: state.pathParameters['id']!,
+          title: state.extra as String? ?? '',
+        ),
       ),
       GoRoute(
         path: '/kitchen/dish',

@@ -183,5 +183,17 @@
   "deliveryTo": "משלוח אל: {address}",
   "pickupOrder": "איסוף מהמטבח",
   "expectedIncome": "הכנסה צפויה",
-  "ordersToday": "הזמנות היום"
+  "ordersToday": "הזמנות היום",
+  "chat": "צ'אט",
+  "chatWithKitchen": "לכתוב למטבח",
+  "chatWithCustomer": "לכתוב ללקוח",
+  "chatPrivacy": "מספרי הטלפון מוסתרים, השיחה רק בתוך לוקמה",
+  "typeMessage": "כתבו הודעה...",
+  "noMessages": "אין עדיין הודעות. התחילו שיחה 👋",
+  "rateTitle": "איך היה האוכל?",
+  "rateCommentHint": "ספרו על החוויה (לא חובה)",
+  "submitReview": "שליחת דירוג",
+  "thanksForReview": "תודה על הדירוג! 🌸",
+  "yourReview": "הדירוג שלך",
+  "recentReviews": "מה הלקוחות אומרים"
 }
