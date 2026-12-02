@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Release builds need this explicitly (Flutter adds it only to debug/profile). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="lokma"
+        android:label="لُقمة"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

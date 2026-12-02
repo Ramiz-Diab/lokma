@@ -61,6 +61,9 @@ sql(`with u as (select id from auth.users where phone in ('972500000001','972500
      delete from public.orders o where o.customer_id in (select id from u)
         or o.kitchen_id in (select k.id from public.kitchens k where k.owner_id in (select id from u))`);
 sql(`delete from auth.users where phone in ('972500000001','972500000002','972500000009')`);
+// Local test data only: drop kitchens left without an owner by earlier runs.
+sql(`delete from public.orders where kitchen_id in (select id from public.kitchens where owner_id is null)`);
+sql(`delete from public.kitchens where owner_id is null`);
 
 const cook = await login('+972500000001', '111111');
 const cust = await login('+972500000002', '222222');

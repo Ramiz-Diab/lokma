@@ -942,4 +942,24 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adminOnly => 'هاي الصفحة للإدارة بس';
+
+  @override
+  String get deleteAccount => 'حذف الحساب';
+
+  @override
+  String get deleteAccountTitle => 'حذف حسابك نهائياً؟';
+
+  @override
+  String get deleteAccountBody =>
+      'رح ينحذف اسمك ورقمك ورسائلك ومطبخك (إذا عندك). الطلبات القديمة بتضل بالسجلات بدون أي معلومة عنك. ما في رجعة.';
+
+  @override
+  String get deleteAccountConfirm => 'آه، احذف حسابي';
+
+  @override
+  String get accountDeleted => 'انحذف حسابك. منتمنالك كل خير 🌸';
+
+  @override
+  String get errOpenOrders =>
+      'في طلبات لسا مفتوحة. خلّصها أو ألغيها قبل ما تحذف الحساب.';
 }

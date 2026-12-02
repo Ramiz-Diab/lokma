@@ -937,4 +937,24 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get adminOnly => 'הדף הזה למנהלים בלבד';
+
+  @override
+  String get deleteAccount => 'מחיקת החשבון';
+
+  @override
+  String get deleteAccountTitle => 'למחוק את החשבון לצמיתות?';
+
+  @override
+  String get deleteAccountBody =>
+      'השם, המספר, ההודעות והמטבח שלך (אם יש) יימחקו. הזמנות ישנות יישארו ברישומים בלי שום פרט מזהה. אין דרך חזרה.';
+
+  @override
+  String get deleteAccountConfirm => 'כן, למחוק';
+
+  @override
+  String get accountDeleted => 'החשבון נמחק. כל טוב 🌸';
+
+  @override
+  String get errOpenOrders =>
+      'יש הזמנות פתוחות. סיימו או בטלו אותן לפני מחיקת החשבון.';
 }

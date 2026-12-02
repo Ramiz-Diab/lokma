@@ -58,4 +58,26 @@ void main() {
       expect(g.done.map((o) => o.id), containsAll(['gone', 'no']));
     },
   );
+
+  test('orders of deleted customers still parse (customer_id is null)', () {
+    final o = LokmaOrder.fromJson({
+      'id': 'o1',
+      'number': 7,
+      'customer_id': null,
+      'customer_name': '',
+      'kitchen_id': 'k',
+      'for_day': '2026-12-02',
+      'fulfilment': 'delivery',
+      'delivery_address': '—',
+      'note': '',
+      'status': 'picked_up',
+      'subtotal_agorot': 3000,
+      'delivery_fee_agorot': 0,
+      'total_agorot': 3000,
+      'created_at': '2026-12-02T10:00:00Z',
+      'order_items': [],
+    });
+    expect(o.customerId, isNull);
+    expect(o.customerName, isEmpty);
+  });
 }

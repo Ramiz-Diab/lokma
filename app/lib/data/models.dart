@@ -41,7 +41,8 @@ enum DishTag {
 
 class Kitchen {
   final String id;
-  final String ownerId;
+  /// Null once the owner deleted their account (the kitchen is then suspended).
+  final String? ownerId;
   final String name;
   final String bio;
   final String town;
@@ -68,7 +69,7 @@ class Kitchen {
 
   factory Kitchen.fromJson(Map<String, dynamic> j) => Kitchen(
     id: j['id'] as String,
-    ownerId: j['owner_id'] as String,
+    ownerId: j['owner_id'] as String?,
     name: j['name'] as String,
     bio: (j['bio'] as String?) ?? '',
     town: j['town'] as String,

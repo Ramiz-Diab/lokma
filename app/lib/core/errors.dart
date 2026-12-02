@@ -48,6 +48,7 @@ String friendlyError(Object e, AppLocalizations l) {
     'OWN_KITCHEN' => l.errOwnKitchen,
     'FORBIDDEN' || 'AUTH_REQUIRED' => l.errForbidden,
     'BAD_TRANSITION' => l.errBadTransition,
+    'OPEN_ORDERS' => l.errOpenOrders,
     'BELOW_SOLD' => l.errBelowSold(
       err.details.isEmpty ? '?' : err.details.first,
     ),

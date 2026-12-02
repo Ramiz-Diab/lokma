@@ -312,10 +312,11 @@
       "max_frequency": "5s",
 
       // Local development only: fixed codes, no SMS is sent.
-      // Cook: 050-0000001 · Customer: 050-0000002 · Admin: 050-0000009
+      // Cook: 050-0000001 · Customer: 050-0000002 · Throwaway (deletion tests): 050-0000003 · Admin: 050-0000009
       "test_otp": {
         "972500000001": "111111",
         "972500000002": "222222",
+        "972500000003": "333333",
         "972500000009": "999999"
       },
 

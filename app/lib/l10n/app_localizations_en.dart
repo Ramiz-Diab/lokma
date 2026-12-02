@@ -950,4 +950,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminOnly => 'This page is for admins only';
+
+  @override
+  String get deleteAccount => 'Delete account';
+
+  @override
+  String get deleteAccountTitle => 'Delete your account permanently?';
+
+  @override
+  String get deleteAccountBody =>
+      'Your name, number, messages and kitchen (if any) will be deleted. Past orders stay in the records without anything identifying you. This can\'t be undone.';
+
+  @override
+  String get deleteAccountConfirm => 'Yes, delete it';
+
+  @override
+  String get accountDeleted => 'Your account was deleted. All the best 🌸';
+
+  @override
+  String get errOpenOrders =>
+      'You have orders in progress. Finish or cancel them before deleting your account.';
 }

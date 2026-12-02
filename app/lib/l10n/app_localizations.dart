@@ -1821,6 +1821,42 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'هاي الصفحة للإدارة بس'**
   String get adminOnly;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف الحساب'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف حسابك نهائياً؟'**
+  String get deleteAccountTitle;
+
+  /// No description provided for @deleteAccountBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'رح ينحذف اسمك ورقمك ورسائلك ومطبخك (إذا عندك). الطلبات القديمة بتضل بالسجلات بدون أي معلومة عنك. ما في رجعة.'**
+  String get deleteAccountBody;
+
+  /// No description provided for @deleteAccountConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'آه، احذف حسابي'**
+  String get deleteAccountConfirm;
+
+  /// No description provided for @accountDeleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'انحذف حسابك. منتمنالك كل خير 🌸'**
+  String get accountDeleted;
+
+  /// No description provided for @errOpenOrders.
+  ///
+  /// In ar, this message translates to:
+  /// **'في طلبات لسا مفتوحة. خلّصها أو ألغيها قبل ما تحذف الحساب.'**
+  String get errOpenOrders;
 }
 
 class _AppLocalizationsDelegate

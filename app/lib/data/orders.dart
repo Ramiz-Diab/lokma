@@ -44,7 +44,9 @@ class OrderItem {
 class LokmaOrder {
   final String id;
   final int number;
-  final String customerId;
+
+  /// Null once the customer deleted their account (the order record is kept).
+  final String? customerId;
   final String customerName;
   final String kitchenId;
   final String? kitchenName;
@@ -81,7 +83,7 @@ class LokmaOrder {
   factory LokmaOrder.fromJson(Map<String, dynamic> j) => LokmaOrder(
     id: j['id'] as String,
     number: (j['number'] as num).toInt(),
-    customerId: j['customer_id'] as String,
+    customerId: j['customer_id'] as String?,
     customerName: (j['customer_name'] as String?) ?? '',
     kitchenId: j['kitchen_id'] as String,
     kitchenName: (j['kitchens'] as Map<String, dynamic>?)?['name'] as String?,

@@ -2,7 +2,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 class ChatMessage {
   final String id;
-  final String senderId;
+  /// Null when the sender deleted their account.
+  final String? senderId;
   final String body;
   final DateTime createdAt;
 
@@ -15,7 +16,7 @@ class ChatMessage {
 
   factory ChatMessage.fromJson(Map<String, dynamic> j) => ChatMessage(
     id: j['id'] as String,
-    senderId: j['sender_id'] as String,
+    senderId: j['sender_id'] as String?,
     body: j['body'] as String,
     createdAt: DateTime.parse(j['created_at'] as String),
   );

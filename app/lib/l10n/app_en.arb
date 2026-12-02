@@ -286,5 +286,11 @@
   "noShowsShort": "No-shows",
   "totals": "Total",
   "noStatement": "No orders this month",
-  "adminOnly": "This page is for admins only"
+  "adminOnly": "This page is for admins only",
+  "deleteAccount": "Delete account",
+  "deleteAccountTitle": "Delete your account permanently?",
+  "deleteAccountBody": "Your name, number, messages and kitchen (if any) will be deleted. Past orders stay in the records without anything identifying you. This can't be undone.",
+  "deleteAccountConfirm": "Yes, delete it",
+  "accountDeleted": "Your account was deleted. All the best 🌸",
+  "errOpenOrders": "You have orders in progress. Finish or cancel them before deleting your account."
 }
