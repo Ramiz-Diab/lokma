@@ -75,7 +75,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get changeNumber => 'שינוי מספר';
 
   @override
-  String get onboardingTitle => 'ברוכים הבאים ללוקמה 👋';
+  String get onboardingTitle => 'ברוכים הבאים ללוקמה';
 
   @override
   String get nameLabel => 'השם שלך';
@@ -199,8 +199,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get kitchenAddress => 'כתובת מדויקת לאיסוף';
 
   @override
-  String get kitchenAddressNote =>
-      '🔒 הכתובת מוצגת רק ללקוח שאישרת את ההזמנה שלו';
+  String get kitchenAddressNote => 'הכתובת מוצגת רק ללקוח שאישרת את ההזמנה שלו';
 
   @override
   String get pickupNotes => 'הערות לאיסוף (לא חובה)';
@@ -301,7 +300,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get delete => 'מחיקה';
 
   @override
-  String get aiWriteForMe => '✨ תכתוב לי תיאור ותציע מחיר';
+  String get aiWriteForMe => 'תכתוב לי תיאור ותציע מחיר';
 
   @override
   String get portionsFor => 'מנות ליום';
@@ -516,7 +515,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get no => 'לא';
 
   @override
-  String get noOrdersYet => 'עוד לא הזמנת כלום 🍽️';
+  String get noOrdersYet => 'עוד לא הזמנת כלום';
 
   @override
   String get orderRejectedInfo => 'המטבח דחה את ההזמנה. לא חויבת.';
@@ -569,11 +568,11 @@ class AppLocalizationsHe extends AppLocalizations {
   String get noShow => 'הלקוח לא הגיע';
 
   @override
-  String get newOrderArrived => '🔔 הגיעה הזמנה חדשה!';
+  String get newOrderArrived => 'הגיעה הזמנה חדשה!';
 
   @override
   String orderStatusChanged(String status) {
-    return '🔔 ההזמנה שלך: $status';
+    return 'ההזמנה שלך: $status';
   }
 
   @override
@@ -612,7 +611,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get typeMessage => 'כתבו הודעה...';
 
   @override
-  String get noMessages => 'אין עדיין הודעות. התחילו שיחה 👋';
+  String get noMessages => 'אין עדיין הודעות. התחילו שיחה';
 
   @override
   String get rateTitle => 'איך היה האוכל?';
@@ -624,7 +623,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get submitReview => 'שליחת דירוג';
 
   @override
-  String get thanksForReview => 'תודה על הדירוג! 🌸';
+  String get thanksForReview => 'תודה על הדירוג!';
 
   @override
   String get yourReview => 'הדירוג שלך';
@@ -653,8 +652,7 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
-  String get noResults =>
-      'לא מצאתי משהו כזה 😕 נסו להגדיל תקציב או להוריד תנאי.';
+  String get noResults => 'לא מצאתי משהו כזה. נסו להגדיל תקציב או להוריד תנאי.';
 
   @override
   String get basicSearch => 'חיפוש מהיר';
@@ -681,7 +679,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String rWithout(String what) {
-    return '✓ בלי $what';
+    return 'בלי $what';
   }
 
   @override
@@ -693,7 +691,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get rKitchenAgain => 'ממטבח שהזמנת ממנו';
 
   @override
-  String get rTopRated => 'דירוג גבוה ⭐';
+  String get rTopRated => 'דירוג גבוה';
 
   @override
   String maxPrice(String price) {
@@ -727,7 +725,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get aiDrafting => 'כותב...';
 
   @override
-  String get aiDraftDone => '✨ הכנתי תיאור והצעה. בדקי ושני כרצונך.';
+  String get aiDraftDone => 'הכנתי תיאור והצעה. בדקי ושני כרצונך.';
 
   @override
   String get aiDraftNeedName => 'קודם כתבי את שם המנה';
@@ -743,7 +741,7 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
-  String get aiAllergenNote => '✨ ה-AI הציע אלרגנים. בדקי ואשרי בעצמך.';
+  String get aiAllergenNote => 'ה-AI הציע אלרגנים. בדקי ואשרי בעצמך.';
 
   @override
   String get replaceDescription => 'להחליף את התיאור הקיים?';
@@ -808,7 +806,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get reportSend => 'שליחת דיווח';
 
   @override
-  String get reportSent => 'הדיווח התקבל, צוות לוקמה יטפל בו 🙏';
+  String get reportSent => 'הדיווח התקבל, צוות לוקמה יטפל בו';
 
   @override
   String get reason_food_quality => 'איכות האוכל';
@@ -889,7 +887,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get privateAddress => 'כתובת (פרטי)';
 
   @override
-  String get noReports => 'אין דיווחים פתוחים 🎉';
+  String get noReports => 'אין דיווחים פתוחים';
 
   @override
   String get resolve => 'טופל';
@@ -952,9 +950,95 @@ class AppLocalizationsHe extends AppLocalizations {
   String get deleteAccountConfirm => 'כן, למחוק';
 
   @override
-  String get accountDeleted => 'החשבון נמחק. כל טוב 🌸';
+  String get accountDeleted => 'החשבון נמחק. כל טוב';
 
   @override
   String get errOpenOrders =>
       'יש הזמנות פתוחות. סיימו או בטלו אותן לפני מחיקת החשבון.';
+
+  @override
+  String get tabAsk => 'שאל AI';
+
+  @override
+  String get homeAskTitle => 'שאל את ה-AI מה לאכול';
+
+  @override
+  String avoidChip(String list) {
+    return 'ה-AI נמנע מ: $list';
+  }
+
+  @override
+  String get avoidChipNone => 'לא הגדרת ממה להימנע';
+
+  @override
+  String get edit => 'עריכה';
+
+  @override
+  String get allFilter => 'הכל';
+
+  @override
+  String get aiPicks => 'ה-AI בחר לך את אלה';
+
+  @override
+  String aiPicksSub(String list) {
+    return 'לפי הטעם שלך, בלי $list.';
+  }
+
+  @override
+  String get aiPicksSubNone => 'לפי ההזמנות והטעם שלך';
+
+  @override
+  String flagSafe(String list) {
+    return 'AI: בטוח בשבילך, בלי $list';
+  }
+
+  @override
+  String flagHas(String list) {
+    return 'AI: יש בו $list, שאתה נמנע ממנו';
+  }
+
+  @override
+  String get avoidTitle => 'ממה ה-AI נמנע בשבילך';
+
+  @override
+  String get avoidBody =>
+      'ה-AI בודק כל תפריט, תשובה והזמנה מול הרשימה הזו. רק אתה רואה אותה.';
+
+  @override
+  String get avoidGuest => 'התחבר כדי לשמור ממה אתה נמנע.';
+
+  @override
+  String dishWarn(String list) {
+    return 'במנה הזו יש $list, שאתה נמנע ממנו. כדאי לשאול את המבשלת לפני ההזמנה.';
+  }
+
+  @override
+  String dishSafe(String list) {
+    return 'ה-AI בדק את המנה: אין בה $list.';
+  }
+
+  @override
+  String get listJoin => ' ו';
+
+  @override
+  String get cooksMenuToday => 'התפריט של היום בסביבה';
+
+  @override
+  String get orderAiSent => 'ההזמנה הגיעה למטבח';
+
+  @override
+  String get kitchenBadge => 'מבשל/ת';
+
+  @override
+  String get aiHelper => 'עוזר ה-AI';
+
+  @override
+  String askSub(String list) {
+    return 'כל תשובה נבדקת מול: $list.';
+  }
+
+  @override
+  String askHidden(int n, String list) {
+    return 'הסתרתי $n מנות עם $list, כי אתה נמנע מזה.';
+  }
 }

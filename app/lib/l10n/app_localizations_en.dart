@@ -76,7 +76,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get changeNumber => 'Change number';
 
   @override
-  String get onboardingTitle => 'Welcome to Lokma 👋';
+  String get onboardingTitle => 'Welcome to Lokma';
 
   @override
   String get nameLabel => 'Your name';
@@ -202,7 +202,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kitchenAddressNote =>
-      '🔒 Only shown to a customer after you accept their order';
+      'Only shown to a customer after you accept their order';
 
   @override
   String get pickupNotes => 'Pickup notes (optional)';
@@ -306,7 +306,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get delete => 'Delete';
 
   @override
-  String get aiWriteForMe => '✨ Write a description & suggest a price';
+  String get aiWriteForMe => 'Write a description & suggest a price';
 
   @override
   String get portionsFor => 'Portions for';
@@ -521,7 +521,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get no => 'No';
 
   @override
-  String get noOrdersYet => 'No orders yet 🍽️';
+  String get noOrdersYet => 'No orders yet';
 
   @override
   String get orderRejectedInfo =>
@@ -576,11 +576,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noShow => 'Customer didn\'t come';
 
   @override
-  String get newOrderArrived => '🔔 New order!';
+  String get newOrderArrived => 'New order!';
 
   @override
   String orderStatusChanged(String status) {
-    return '🔔 Your order is now: $status';
+    return 'Your order is now: $status';
   }
 
   @override
@@ -621,7 +621,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get typeMessage => 'Type a message...';
 
   @override
-  String get noMessages => 'No messages yet. Say hello 👋';
+  String get noMessages => 'No messages yet. Say hello';
 
   @override
   String get rateTitle => 'How was the food?';
@@ -633,7 +633,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get submitReview => 'Send rating';
 
   @override
-  String get thanksForReview => 'Thanks for your rating! 🌸';
+  String get thanksForReview => 'Thanks for your rating!';
 
   @override
   String get yourReview => 'Your rating';
@@ -664,7 +664,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noResults =>
-      'Nothing matches 😕 Try a bigger budget or one condition less.';
+      'Nothing matches. Try a bigger budget or one condition less.';
 
   @override
   String get basicSearch => 'Quick search';
@@ -691,7 +691,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rWithout(String what) {
-    return '✓ no $what';
+    return 'no $what';
   }
 
   @override
@@ -703,7 +703,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rKitchenAgain => 'From a kitchen you ordered from';
 
   @override
-  String get rTopRated => 'Top rated ⭐';
+  String get rTopRated => 'Top rated';
 
   @override
   String maxPrice(String price) {
@@ -738,7 +738,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiDraftDone =>
-      '✨ Here\'s a description and suggestions. Review and edit freely.';
+      'Here\'s a description and suggestions. Review and edit freely.';
 
   @override
   String get aiDraftNeedName => 'Write the dish name first';
@@ -755,7 +755,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiAllergenNote =>
-      '✨ AI suggested allergens. Review and confirm them yourself.';
+      'AI suggested allergens. Review and confirm them yourself.';
 
   @override
   String get replaceDescription => 'Replace the current description?';
@@ -820,7 +820,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportSend => 'Send report';
 
   @override
-  String get reportSent => 'Report received. The Lokma team will follow up 🙏';
+  String get reportSent => 'Report received. The Lokma team will follow up';
 
   @override
   String get reason_food_quality => 'Food quality';
@@ -902,7 +902,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privateAddress => 'Address (private)';
 
   @override
-  String get noReports => 'No open reports 🎉';
+  String get noReports => 'No open reports';
 
   @override
   String get resolve => 'Resolved';
@@ -965,9 +965,95 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteAccountConfirm => 'Yes, delete it';
 
   @override
-  String get accountDeleted => 'Your account was deleted. All the best 🌸';
+  String get accountDeleted => 'Your account was deleted. All the best';
 
   @override
   String get errOpenOrders =>
       'You have orders in progress. Finish or cancel them before deleting your account.';
+
+  @override
+  String get tabAsk => 'Ask AI';
+
+  @override
+  String get homeAskTitle => 'Ask AI what to eat';
+
+  @override
+  String avoidChip(String list) {
+    return 'AI avoids: $list';
+  }
+
+  @override
+  String get avoidChipNone => 'No food rules set';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get allFilter => 'All';
+
+  @override
+  String get aiPicks => 'AI picked these for you';
+
+  @override
+  String aiPicksSub(String list) {
+    return 'Matched to your taste. Nothing with $list.';
+  }
+
+  @override
+  String get aiPicksSubNone => 'Based on your past orders and your taste';
+
+  @override
+  String flagSafe(String list) {
+    return 'AI: safe for you, no $list';
+  }
+
+  @override
+  String flagHas(String list) {
+    return 'AI: has $list, which you avoid';
+  }
+
+  @override
+  String get avoidTitle => 'What AI avoids for you';
+
+  @override
+  String get avoidBody =>
+      'AI checks every menu, answer and order against this list. Only you can see it.';
+
+  @override
+  String get avoidGuest => 'Sign in to save what you avoid.';
+
+  @override
+  String dishWarn(String list) {
+    return 'This dish has $list, which you avoid. Ask the cook before you order.';
+  }
+
+  @override
+  String dishSafe(String list) {
+    return 'AI checked this dish: no $list.';
+  }
+
+  @override
+  String get listJoin => ', ';
+
+  @override
+  String get cooksMenuToday => 'Today\'s menu near you';
+
+  @override
+  String get orderAiSent => 'The kitchen got your order';
+
+  @override
+  String get kitchenBadge => 'Cook';
+
+  @override
+  String get aiHelper => 'AI helper';
+
+  @override
+  String askSub(String list) {
+    return 'Every answer is checked for $list.';
+  }
+
+  @override
+  String askHidden(int n, String list) {
+    return 'I hid $n dishes with $list, because you avoid it.';
+  }
 }

@@ -25,9 +25,9 @@ String reasonText(AiReason r, AppLocalizations l) {
       : '$v';
   return switch (r.code) {
     'price' => l.rPrice(formatShekels((r.value as num).toInt())),
-    'tag' => '✓ ${tag(r.value)}',
+    'tag' => tag(r.value),
     'without' => l.rWithout(allergen(r.value)),
-    'keyword' => '✓ ${r.value}',
+    'keyword' => '${r.value}',
     'taste' => l.rTaste(tag(r.value)),
     'kitchen_again' => l.rKitchenAgain,
     'top_rated' => l.rTopRated,
@@ -57,7 +57,6 @@ class AiPanel extends StatelessWidget {
       decoration: BoxDecoration(
         color: LokmaColors.aiTint,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: LokmaColors.aiPurple.withValues(alpha: 0.25)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -71,7 +70,7 @@ class AiPanel extends StatelessWidget {
                   title,
                   style: const TextStyle(
                     fontWeight: FontWeight.w700,
-                    color: LokmaColors.aiPurple,
+                    color: LokmaColors.aiInk,
                   ),
                 ),
               ),
@@ -93,13 +92,13 @@ class _BasicBadge extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
     decoration: BoxDecoration(
-      color: LokmaColors.aiPurple.withValues(alpha: 0.12),
+      color: Colors.white,
       borderRadius: BorderRadius.circular(20),
     ),
     child: Text(
       label,
       style: const TextStyle(
-        color: LokmaColors.aiPurple,
+        color: LokmaColors.aiInk,
         fontSize: 11,
         fontWeight: FontWeight.w700,
       ),

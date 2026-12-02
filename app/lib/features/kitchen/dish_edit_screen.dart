@@ -243,7 +243,7 @@ class _DishEditScreenState extends ConsumerState<DishEditScreen> {
         height: 180,
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
-          color: const Color(0xFFFCE3C8),
+          color: const Color(0xFFFFE8D4),
           borderRadius: BorderRadius.circular(20),
         ),
         child: Stack(
@@ -258,7 +258,7 @@ class _DishEditScreenState extends ConsumerState<DishEditScreen> {
                 padding: const EdgeInsets.all(10),
                 child: Chip(
                   avatar: const Icon(Icons.photo_camera_outlined, size: 18),
-                  label: Text(image == null ? l.addPhoto : l.changePhoto),
+                  label: ChipText(image == null ? l.addPhoto : l.changePhoto),
                 ),
               ),
             ),
@@ -370,7 +370,7 @@ class _DishEditScreenState extends ConsumerState<DishEditScreen> {
               children: DishTag.values
                   .map(
                     (t) => FilterChip(
-                      label: Text(t.label(l)),
+                      label: ChipText(t.label(l)),
                       selected: _tags.contains(t),
                       onSelected: (v) => setState(() {
                         _tags = {..._tags};
@@ -429,16 +429,16 @@ class _AllergenSection extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFF4DC),
+        color: const Color(0xFFFFF1E6),
         borderRadius: BorderRadius.circular(14),
-        border: confirmed ? null : Border.all(color: const Color(0xFFE0A030)),
+        border: confirmed ? null : Border.all(color: const Color(0xFFF3C9A8)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Icon(Icons.warning_amber_rounded, color: Color(0xFFB7791F)),
+              const Icon(Icons.warning_amber_rounded, color: Color(0xFFC2410C)),
               const SizedBox(width: 6),
               Text(
                 l.allergensTitle,
@@ -455,7 +455,7 @@ class _AllergenSection extends StatelessWidget {
             children: Allergen.values
                 .map(
                   (a) => FilterChip(
-                    label: Text(a.label(l)),
+                    label: ChipText(a.label(l)),
                     selected: allergens.contains(a),
                     onSelected: (v) => onToggle(a, v),
                   ),

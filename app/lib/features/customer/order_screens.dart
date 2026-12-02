@@ -48,54 +48,79 @@ class MyOrdersTab extends ConsumerWidget {
             ),
           ],
         ),
-        data: (orders) => orders.isEmpty
-            ? ListView(
-                children: [
-                  const SizedBox(height: 120),
-                  Center(
-                    child: Text(
-                      l.noOrdersYet,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        color: LokmaColors.muted,
-                      ),
-                    ),
-                  ),
-                ],
-              )
-            : ListView(
-                padding: const EdgeInsets.all(16),
-                children: [
-                  Text(
-                    l.tabOrders,
-                    style: const TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  ...orders.map(
-                    (o) => Card(
-                      child: ListTile(
-                        title: Text(
-                          '${o.kitchenName ?? ''} · ${o.items.map((i) => '${i.dishName} ×${i.qty}').join('، ')}',
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
+        data: (orders) => ListView(
+          padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
+          children: [
+            ScreenTitle(l.tabOrders),
+            const SizedBox(height: 16),
+            if (orders.isEmpty)
+              EmptyPanel(text: l.noOrdersYet)
+            else
+              for (final o in orders)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: SoftCard(
+                    radius: 18,
+                    onTap: () => context.push('/order/${o.id}'),
+                    child: Row(
+                      children: [
+                        const CircleAvatar(
+                          radius: 22,
+                          backgroundColor: LokmaColors.aiTint,
+                          child: Icon(
+                            Icons.ramen_dining_outlined,
+                            color: LokmaColors.aiInk,
+                          ),
                         ),
-                        subtitle: Text(
-                          '${o.status.label(l)} · ${DateFormat.MMMEd(l.localeName).format(o.forDay)}',
-                          style: TextStyle(color: o.status.color),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                o.kitchenName ?? '',
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              Text(
+                                o.items
+                                    .map((i) => '${i.qty}× ${i.dishName}')
+                                    .join('، '),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontSize: 13,
+                                  color: LokmaColors.muted,
+                                ),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                '${o.status.label(l)} · ${DateFormat.MMMEd(l.localeName).format(o.forDay)}',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  color: o.status.color,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                        trailing: Text(
+                        const SizedBox(width: 8),
+                        Text(
                           formatShekels(o.totalAgorot),
-                          style: const TextStyle(fontWeight: FontWeight.w800),
+                          style: const TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w800,
+                          ),
                         ),
-                        onTap: () => context.push('/order/${o.id}'),
-                      ),
+                      ],
                     ),
                   ),
-                ],
-              ),
+                ),
+          ],
+        ),
       ),
     );
   }
@@ -170,112 +195,131 @@ class OrderScreen extends ConsumerWidget {
             child: ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(14),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          o.kitchenName ?? '',
-                          style: const TextStyle(
-                            fontSize: 17,
-                            fontWeight: FontWeight.w800,
-                          ),
+                SoftCard(
+                  radius: 18,
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        o.kitchenName ?? '',
+                        style: const TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w800,
                         ),
-                        Text(
-                          l.forDay(
-                            DateFormat.MMMEd(l.localeName).format(o.forDay),
-                          ),
-                          style: const TextStyle(color: LokmaColors.muted),
+                      ),
+                      Text(
+                        l.forDay(
+                          DateFormat.MMMEd(l.localeName).format(o.forDay),
                         ),
-                        const Divider(),
-                        ...o.items.map(
-                          (i) => Row(
-                            children: [
-                              Expanded(child: Text('${i.dishName} ×${i.qty}')),
-                              Text(formatShekels(i.unitPriceAgorot * i.qty)),
-                            ],
-                          ),
+                        style: const TextStyle(color: LokmaColors.muted),
+                      ),
+                      const Divider(),
+                      ...o.items.map(
+                        (i) => Row(
+                          children: [
+                            Expanded(child: Text('${i.dishName} ×${i.qty}')),
+                            Text(formatShekels(i.unitPriceAgorot * i.qty)),
+                          ],
                         ),
-                        if (o.deliveryFeeAgorot > 0)
-                          Row(
-                            children: [
-                              Expanded(child: Text(l.deliveryFeeLine)),
-                              Text(formatShekels(o.deliveryFeeAgorot)),
-                            ],
-                          ),
-                        const Divider(),
+                      ),
+                      if (o.deliveryFeeAgorot > 0)
                         Row(
                           children: [
-                            Expanded(
-                              child: Text(
-                                l.totalLine,
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.w800,
-                                ),
-                              ),
-                            ),
-                            Text(
-                              formatShekels(o.totalAgorot),
+                            Expanded(child: Text(l.deliveryFeeLine)),
+                            Text(formatShekels(o.deliveryFeeAgorot)),
+                          ],
+                        ),
+                      const Divider(),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              l.totalLine,
                               style: const TextStyle(
                                 fontWeight: FontWeight.w800,
                               ),
                             ),
-                          ],
-                        ),
-                        if (o.note.isNotEmpty) ...[
-                          const SizedBox(height: 6),
+                          ),
                           Text(
-                            '📝 ${o.note}',
-                            style: const TextStyle(color: LokmaColors.muted),
+                            formatShekels(o.totalAgorot),
+                            style: const TextStyle(fontWeight: FontWeight.w800),
                           ),
                         ],
+                      ),
+                      if (o.note.isNotEmpty) ...[
+                        const SizedBox(height: 6),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Icon(
+                              Icons.sticky_note_2_outlined,
+                              size: 16,
+                              color: LokmaColors.muted,
+                            ),
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: Text(
+                                o.note,
+                                style: const TextStyle(
+                                  color: LokmaColors.muted,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ],
-                    ),
+                    ],
                   ),
                 ),
                 const SizedBox(height: 12),
                 if (status == OrderStatus.rejected ||
                     status == OrderStatus.cancelled)
-                  Card(
-                    color: const Color(0xFFFFE5E0),
-                    child: Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Text(
-                        status == OrderStatus.rejected
-                            ? l.orderRejectedInfo
-                            : l.status_cancelled,
-                      ),
-                    ),
+                  AiNote(
+                    warn: true,
+                    text: status == OrderStatus.rejected
+                        ? l.orderRejectedInfo
+                        : l.status_cancelled,
                   )
                 else
                   ..._steps.asMap().entries.map((e) {
                     final done = e.key <= current;
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 8),
+                    return SizedBox(
+                      height: 40,
                       child: Row(
                         children: [
-                          CircleAvatar(
-                            radius: 15,
-                            backgroundColor: done
-                                ? LokmaColors.olive
-                                : const Color(0xFFE5DDD3),
-                            child: Icon(
-                              done ? Icons.check : Icons.circle_outlined,
-                              size: 16,
-                              color: Colors.white,
+                          Container(
+                            width: 24,
+                            height: 24,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: done ? LokmaColors.safe : Colors.white,
+                              border: Border.all(
+                                color: done
+                                    ? LokmaColors.safe
+                                    : const Color(0xFFC9C9C9),
+                                width: 2,
+                              ),
                             ),
+                            child: done
+                                ? const Icon(
+                                    Icons.check_rounded,
+                                    size: 15,
+                                    color: Colors.white,
+                                  )
+                                : null,
                           ),
                           const SizedBox(width: 12),
                           Text(
                             e.value.label(l),
                             style: TextStyle(
-                              fontSize: 16,
+                              fontSize: 15,
                               fontWeight: e.key == current
-                                  ? FontWeight.w800
-                                  : FontWeight.w400,
-                              color: done ? LokmaColors.ink : LokmaColors.muted,
+                                  ? FontWeight.w700
+                                  : FontWeight.w500,
+                              color: done
+                                  ? LokmaColors.ink
+                                  : LokmaColors.subtle,
                             ),
                           ),
                         ],
@@ -289,17 +333,20 @@ class OrderScreen extends ConsumerWidget {
                     const Icon(
                       Icons.payments_outlined,
                       size: 18,
-                      color: LokmaColors.olive,
+                      color: LokmaColors.safe,
                     ),
                     const SizedBox(width: 6),
                     Text(
                       l.payOnPickup,
-                      style: const TextStyle(color: LokmaColors.olive),
+                      style: const TextStyle(
+                        color: LokmaColors.safeInk,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                   ],
                 ),
                 const SizedBox(height: 12),
-                OutlinedButton.icon(
+                FilledButton.icon(
                   icon: const Icon(Icons.chat_bubble_outline),
                   label: Text(l.chatWithKitchen),
                   onPressed: () => context.push(
@@ -343,11 +390,27 @@ class _AddressCard extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final addr = ref.watch(_pickupAddressProvider((orderId, status))).value;
     if (addr == null) return const SizedBox.shrink();
-    return Card(
-      child: ListTile(
-        leading: const Icon(Icons.location_on, color: LokmaColors.terracotta),
-        title: Text(l.pickupAddress),
-        subtitle: Text(addr),
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: SoftCard(
+        child: Row(
+          children: [
+            const Icon(Icons.location_on_outlined, color: LokmaColors.accent),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l.pickupAddress,
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  Text(addr),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

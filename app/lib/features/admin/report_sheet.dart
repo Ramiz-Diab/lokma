@@ -94,7 +94,7 @@ class _ReportSheetState extends ConsumerState<ReportSheet> {
               children: ReportReason.values
                   .map(
                     (r) => ChoiceChip(
-                      label: Text(r.label(l)),
+                      label: ChipText(r.label(l)),
                       selected: _reason == r,
                       onSelected: (_) => setState(() => _reason = r),
                     ),

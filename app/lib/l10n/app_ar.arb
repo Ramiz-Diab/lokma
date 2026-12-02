@@ -28,7 +28,7 @@
   "otpInvalid": "الكود غلط أو انتهت صلاحيته",
   "resendCode": "ابعت الكود من جديد",
   "changeNumber": "غيّر الرقم",
-  "onboardingTitle": "أهلاً فيك بلُقمة 👋",
+  "onboardingTitle": "أهلاً فيك بلُقمة",
   "nameLabel": "اسمك",
   "nameHint": "الاسم اللي بيشوفه المطبخ مع طلبك",
   "townLabel": "بلدك",
@@ -75,7 +75,7 @@
   "kitchenNameHint": "مثلاً: مطبخ أم سليم",
   "kitchenBio": "كلمتين عنك وعن أكلك",
   "kitchenAddress": "العنوان الدقيق للاستلام",
-  "kitchenAddressNote": "🔒 العنوان ما بيبين لحدا إلا للزبون اللي قبلتي طلبه",
+  "kitchenAddressNote": "العنوان ما بيبين لحدا إلا للزبون اللي قبلتي طلبه",
   "pickupNotes": "ملاحظات للاستلام (اختياري)",
   "pickupNotesHint": "مثلاً: الطابق التاني، دقّي الجرس",
   "delivers": "بوصّل للزباين",
@@ -108,7 +108,7 @@
   "deleteDish": "احذفي الطبق",
   "deleteDishConfirm": "أكيد بدك تحذفي هالطبق؟",
   "delete": "حذف",
-  "aiWriteForMe": "✨ اكتبلي وصف واقترح سعر",
+  "aiWriteForMe": "اكتبلي وصف واقترح سعر",
   "portionsFor": "الصحون ليوم",
   "portionsLeft": "ضل {left} من {total}",
   "@portionsLeft": {
@@ -183,7 +183,7 @@
   "cancelOrderConfirm": "أكيد بدك تلغي الطلب؟",
   "yes": "آه",
   "no": "لأ",
-  "noOrdersYet": "لسا ما طلبت إشي 🍽️",
+  "noOrdersYet": "لسا ما طلبت إشي",
   "orderRejectedInfo": "المطبخ اعتذر عن هالطلب. ما انخصم منك إشي.",
   "forDay": "ليوم {day}",
   "deliveryFeeLine": "توصيل",
@@ -263,8 +263,8 @@
   "markReady": "جاهز ✓",
   "markPickedUp": "الزبون استلم",
   "noShow": "الزبون ما إجا",
-  "newOrderArrived": "🔔 وصلك طلب جديد!",
-  "orderStatusChanged": "🔔 طلبك صار: {status}",
+  "newOrderArrived": "وصلك طلب جديد!",
+  "orderStatusChanged": "طلبك صار: {status}",
   "declineConfirm": "أكيد بدك تعتذري عن الطلب؟ الكمية بترجع للمنيو.",
   "noShowConfirm": "تسجيل إنه الزبون ما إجا؟ الطلب بينلغى.",
   "deliveryTo": "توصيل لـ: {address}",
@@ -290,11 +290,11 @@
   "chatWithCustomer": "احكي مع الزبون",
   "chatPrivacy": "أرقام التلفون مخفية، والحكي بس من جوّا لُقمة",
   "typeMessage": "اكتب رسالة...",
-  "noMessages": "ما في رسائل لهلّق. ابدأ المحادثة 👋",
+  "noMessages": "ما في رسائل لهلّق. ابدأ المحادثة",
   "rateTitle": "كيف كان الأكل؟",
   "rateCommentHint": "احكي للناس عن تجربتك (اختياري)",
   "submitReview": "ابعت التقييم",
-  "thanksForReview": "شكراً على تقييمك! 🌸",
+  "thanksForReview": "شكراً على تقييمك!",
   "yourReview": "تقييمك",
   "recentReviews": "شو حكوا الزباين",
   "askLokma": "اسأل لُقمة",
@@ -303,7 +303,7 @@
   "understoodTitle": "فهمت إنك بدك:",
   "understoodNothing": "ما لقطت تفاصيل محددة، فهاي الأطباق المتوفّرة.",
   "foundN": "لقيتلك {n} أطباق",
-  "noResults": "ما لقيت إشي بهالمواصفات 😕 جرّب ترفع الميزانية أو تشيل شرط.",
+  "noResults": "ما لقيت إشي بهالمواصفات. جرّب ترفع الميزانية أو تشيل شرط.",
   "basicSearch": "بحث سريع",
   "searchExamples": "اكتب زي ما بتحكي مع صاحبك",
   "exLight": "خفيف وصحي بأقل من 40 شيكل",
@@ -311,10 +311,10 @@
   "exSweet": "حلو بدون مكسرات",
   "exVeg": "نباتي بدون غلوتين",
   "rPrice": "✓ {price} ضمن ميزانيتك",
-  "rWithout": "✓ بدون {what}",
+  "rWithout": "بدون {what}",
   "rTaste": "لأنك بتحب: {what}",
   "rKitchenAgain": "من مطبخ طلبت منه قبل",
-  "rTopRated": "تقييمه عالي ⭐",
+  "rTopRated": "تقييمه عالي",
   "maxPrice": "لحد {price}",
   "forYou": "مقترح إلك",
   "explainDish": "اشرحلي هالطبق",
@@ -323,11 +323,11 @@
   "explainFallback": "{dish} من {kitchen}. {ingredients}",
   "explainIngredients": "المكوّنات: {list}.",
   "aiDrafting": "عم بكتب...",
-  "aiDraftDone": "✨ جهّزتلك وصف واقتراح. راجعيهم وعدّلي براحتك.",
+  "aiDraftDone": "جهّزتلك وصف واقتراح. راجعيهم وعدّلي براحتك.",
   "aiDraftNeedName": "اكتبي اسم الطبق أول",
   "suggestedPrice": "السعر المقترح: {low}–{high}",
   "marketPrice": "أطباق مشابهة بالمنطقة بتنباع بحوالي {price}",
-  "aiAllergenNote": "✨ الـAI اقترح مسببات حساسية. راجعيها وأكّديها بنفسك.",
+  "aiAllergenNote": "الـAI اقترح مسببات حساسية. راجعيها وأكّديها بنفسك.",
   "replaceDescription": "بدك أستبدل الوصف الموجود؟",
   "replace": "استبدل",
   "forecastTab": "توقّعات",
@@ -452,7 +452,7 @@
   "reportTitle": "شو المشكلة؟",
   "reportDetails": "احكيلنا أكتر (اختياري)",
   "reportSend": "ابعت البلاغ",
-  "reportSent": "وصلنا بلاغك، فريق لُقمة رح يتابعه 🙏",
+  "reportSent": "وصلنا بلاغك، فريق لُقمة رح يتابعه",
   "reason_food_quality": "جودة الأكل",
   "reason_allergy": "حساسية أو مكوّن مش مذكور",
   "reason_no_show": "حدا ما إجا",
@@ -479,7 +479,7 @@
   "kitchenStatusSuspended": "موقوف",
   "suspendConfirm": "إيقاف هالمطبخ؟ أطباقه رح تختفي عن الزباين.",
   "privateAddress": "العنوان (خاص)",
-  "noReports": "ما في بلاغات مفتوحة 🎉",
+  "noReports": "ما في بلاغات مفتوحة",
   "resolve": "تم الحل",
   "resolveNote": "ملاحظة (اختياري)",
   "resolved": "محلول",
@@ -506,6 +506,88 @@
   "deleteAccountTitle": "حذف حسابك نهائياً؟",
   "deleteAccountBody": "رح ينحذف اسمك ورقمك ورسائلك ومطبخك (إذا عندك). الطلبات القديمة بتضل بالسجلات بدون أي معلومة عنك. ما في رجعة.",
   "deleteAccountConfirm": "آه، احذف حسابي",
-  "accountDeleted": "انحذف حسابك. منتمنالك كل خير 🌸",
-  "errOpenOrders": "في طلبات لسا مفتوحة. خلّصها أو ألغيها قبل ما تحذف الحساب."
+  "accountDeleted": "انحذف حسابك. منتمنالك كل خير",
+  "errOpenOrders": "في طلبات لسا مفتوحة. خلّصها أو ألغيها قبل ما تحذف الحساب.",
+  "tabAsk": "اسأل AI",
+  "homeAskTitle": "اسأل الـAI شو تاكل",
+  "avoidChip": "الـAI بيتجنّب: {list}",
+  "@avoidChip": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "avoidChipNone": "ما حدّدت شو بتتجنّب",
+  "edit": "تعديل",
+  "allFilter": "الكل",
+  "aiPicks": "الـAI اختارلك هدول",
+  "aiPicksSub": "على ذوقك، وما في إشي فيه {list}.",
+  "@aiPicksSub": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "aiPicksSubNone": "حسب طلباتك وذوقك",
+  "flagSafe": "AI: آمن إلك، بدون {list}",
+  "@flagSafe": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "flagHas": "AI: فيه {list}، وإنت بتتجنّبه",
+  "@flagHas": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "avoidTitle": "شو بيتجنّب الـAI عنك",
+  "avoidBody": "الـAI بيفحص كل منيو وكل جواب وكل طلب على هالقائمة. ما حدا غيرك بيشوفها.",
+  "avoidGuest": "سجّل دخول منشان تحفظ شو بتتجنّب.",
+  "dishWarn": "هالطبق فيه {list}، وإنت بتتجنّبه. اسأل الطبّاخة قبل ما تطلب.",
+  "@dishWarn": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "dishSafe": "الـAI فحص الطبق: ما فيه {list}.",
+  "@dishSafe": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "listJoin": " و",
+  "cooksMenuToday": "منيو اليوم من حواليك",
+  "orderAiSent": "وصل طلبك للمطبخ",
+  "kitchenBadge": "طبّاخ/ة",
+  "aiHelper": "مساعد الـAI",
+  "askSub": "كل جواب بينفحص على: {list}.",
+  "@askSub": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "askHidden": "خبّيت {n} أطباق فيها {list}، لأنك بتتجنّبه.",
+  "@askHidden": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "list": {
+        "type": "String"
+      }
+    }
+  }
 }

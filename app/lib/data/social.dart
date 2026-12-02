@@ -2,6 +2,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 class ChatMessage {
   final String id;
+
   /// Null when the sender deleted their account.
   final String? senderId;
   final String body;

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../core/avoid.dart';
 import '../../core/errors.dart';
 import '../../core/format.dart';
 import '../../core/providers.dart';
@@ -141,17 +142,16 @@ class _DishScreenState extends ConsumerState<DishScreen> {
       return DateFormat.E(l.localeName).add_d().format(x);
     }
 
+    final avoid = ref.watch(avoidProvider);
+    final hits = avoidHits(d, avoid);
     return Scaffold(
-      appBar: AppBar(title: Text(d.name)),
+      appBar: AppBar(),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          DishImage(path: d.photoPath, height: 200, radius: 24),
+          DishImage(path: d.photoPath, height: 210, radius: 20),
           const SizedBox(height: 16),
-          Text(
-            d.name,
-            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
-          ),
+          ScreenTitle(d.name, size: 28),
           const SizedBox(height: 4),
           Row(
             children: [
@@ -160,7 +160,7 @@ class _DishScreenState extends ConsumerState<DishScreen> {
                 style: const TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w800,
-                  color: LokmaColors.terracotta,
+                  color: LokmaColors.accentDeep,
                 ),
               ),
               const Spacer(),
@@ -168,23 +168,52 @@ class _DishScreenState extends ConsumerState<DishScreen> {
             ],
           ),
           const SizedBox(height: 10),
-          Card(
-            child: ListTile(
-              leading: const CircleAvatar(child: Icon(Icons.storefront)),
-              title: Text(
-                k.name,
-                style: const TextStyle(fontWeight: FontWeight.w700),
-              ),
-              subtitle: Text(
-                [
-                  k.town,
-                  if (k.ratingCount > 0)
-                    '⭐ ${k.ratingAvg.toStringAsFixed(1)} (${l.reviewsCount(k.ratingCount)})',
-                  if (k.bio.isNotEmpty) k.bio,
-                ].join(' · '),
-              ),
+          const SizedBox(height: 6),
+          SoftCard(
+            padding: const EdgeInsets.fromLTRB(10, 10, 14, 10),
+            child: Row(
+              children: [
+                const CircleAvatar(
+                  radius: 22,
+                  backgroundColor: LokmaColors.aiTint,
+                  child: Icon(
+                    Icons.storefront_outlined,
+                    color: LokmaColors.aiInk,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        k.name,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      Text(
+                        [k.town, if (k.bio.isNotEmpty) k.bio].join(' · '),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: LokmaColors.muted,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                RatingText(
+                  avg: k.ratingAvg,
+                  count: k.ratingCount,
+                  showCount: true,
+                ),
+              ],
             ),
           ),
+          const SizedBox(height: 8),
           Row(
             children: [
               const Icon(
@@ -219,14 +248,18 @@ class _DishScreenState extends ConsumerState<DishScreen> {
             ),
           ],
           const SizedBox(height: 16),
+          if (avoid.isNotEmpty) ...[
+            if (hits.isNotEmpty)
+              AiNote(text: l.dishWarn(joinAllergens(hits, l)), warn: true)
+            else
+              AiNote(text: l.dishSafe(joinAllergens(avoid, l)), warn: false),
+            const SizedBox(height: 10),
+          ],
           _AllergenBox(dish: d),
           const SizedBox(height: 10),
           OutlinedButton.icon(
-            icon: const Text('✨'),
+            icon: const Icon(aiIcon, size: 18, color: LokmaColors.accent),
             label: Text(l.explainDish),
-            style: OutlinedButton.styleFrom(
-              foregroundColor: LokmaColors.aiPurple,
-            ),
             onPressed: () => showModalBottomSheet(
               context: context,
               isScrollControlled: true,
@@ -246,7 +279,7 @@ class _DishScreenState extends ConsumerState<DishScreen> {
             children: days
                 .map(
                   (x) => ChoiceChip(
-                    label: Text('${dayLabel(x.day)} (${x.portionsLeft})'),
+                    label: ChipText('${dayLabel(x.day)} (${x.portionsLeft})'),
                     selected: d.dayOf(_day)?.day == x.day,
                     onSelected: x.portionsLeft == 0
                         ? null
@@ -288,14 +321,7 @@ class _DishScreenState extends ConsumerState<DishScreen> {
             TextField(
               controller: _address,
               maxLength: 300,
-              decoration: InputDecoration(
-                labelText: l.deliveryAddressLabel,
-                filled: true,
-                fillColor: Colors.white,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(14),
-                ),
-              ),
+              decoration: InputDecoration(labelText: l.deliveryAddressLabel),
             ),
           ],
           const SizedBox(height: 16),
@@ -334,11 +360,6 @@ class _DishScreenState extends ConsumerState<DishScreen> {
             decoration: InputDecoration(
               labelText: l.noteLabel,
               hintText: l.noteHint,
-              filled: true,
-              fillColor: Colors.white,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14),
-              ),
             ),
           ),
           Row(
@@ -384,7 +405,7 @@ class _AllergenBox extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFF4DC),
+        color: const Color(0xFFFFF1E6),
         borderRadius: BorderRadius.circular(14),
       ),
       child: Column(
@@ -392,7 +413,7 @@ class _AllergenBox extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.warning_amber_rounded, color: Color(0xFFB7791F)),
+              const Icon(Icons.warning_amber_rounded, color: Color(0xFFC2410C)),
               const SizedBox(width: 6),
               Text(
                 l.allergensTitle,
@@ -411,7 +432,7 @@ class _AllergenBox extends StatelessWidget {
               children: dish.allergens
                   .map(
                     (a) => Chip(
-                      label: Text(a.label(l)),
+                      label: ChipText(a.label(l)),
                       backgroundColor: Colors.white,
                       visualDensity: VisualDensity.compact,
                     ),

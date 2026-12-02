@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 
 import '../../core/errors.dart';
 import '../../core/theme.dart';
+import '../../core/widgets.dart';
 import '../../data/models.dart';
 import '../../l10n/app_localizations.dart';
 import 'customer_providers.dart';
@@ -20,6 +21,7 @@ class MenuSection extends ConsumerWidget {
     final offset = ref.watch(menuDayProvider);
     final day = todayLocal().add(Duration(days: offset));
     final menu = ref.watch(menuProvider);
+    final tag = ref.watch(homeTagProvider);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -30,7 +32,7 @@ class MenuSection extends ConsumerWidget {
             itemCount: 7,
             separatorBuilder: (_, _) => const SizedBox(width: 6),
             itemBuilder: (context, i) => ChoiceChip(
-              label: Text(
+              label: ChipText(
                 i == 0
                     ? l.today
                     : i == 1
@@ -66,27 +68,32 @@ class MenuSection extends ConsumerWidget {
               ),
             ),
           ],
-          data: (items) => items.isEmpty
-              ? [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 32),
-                    child: Text(
-                      l.noDishesYet,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(color: LokmaColors.muted),
-                    ),
-                  ),
-                ]
-              : items
-                    .map(
-                      (m) => MenuDishCard(
-                        item: m,
-                        day: day,
-                        onTap: () =>
-                            context.push('/dish/${m.dish.id}?day=$offset'),
+          data: (all) {
+            final items = tag == null
+                ? all
+                : all.where((m) => m.dish.tags.contains(tag)).toList();
+            return items.isEmpty
+                ? [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 32),
+                      child: Text(
+                        l.noDishesYet,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(color: LokmaColors.muted),
                       ),
-                    )
-                    .toList(),
+                    ),
+                  ]
+                : items
+                      .map(
+                        (m) => MenuDishCard(
+                          item: m,
+                          day: day,
+                          onTap: () =>
+                              context.push('/dish/${m.dish.id}?day=$offset'),
+                        ),
+                      )
+                      .toList();
+          },
         ),
       ],
     );

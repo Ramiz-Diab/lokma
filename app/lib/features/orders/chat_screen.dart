@@ -65,7 +65,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(8),
-            color: const Color(0xFFEFF6EC),
+            color: LokmaColors.safeTint,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -119,10 +119,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                               maxWidth: MediaQuery.sizeOf(context).width * 0.75,
                             ),
                             decoration: BoxDecoration(
-                              color: mine
-                                  ? LokmaColors.terracotta
-                                  : Colors.white,
-                              borderRadius: BorderRadius.circular(16),
+                              color: mine ? LokmaColors.ink : LokmaColors.chip,
+                              borderRadius: BorderRadius.circular(18),
                             ),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.end,

@@ -138,7 +138,7 @@ class _Stat extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFF0E4D7)),
+        border: Border.all(color: const Color(0xFFECECEC)),
       ),
       child: Column(
         children: [
@@ -307,11 +307,23 @@ class _KitchenOrderCardState extends ConsumerState<_KitchenOrderCard> {
               style: const TextStyle(fontSize: 12, color: LokmaColors.muted),
             ),
             if (o.note.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(top: 4),
+              Container(
+                width: double.infinity,
+                margin: const EdgeInsets.only(top: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 8,
+                ),
+                decoration: BoxDecoration(
+                  color: LokmaColors.aiTintSoft,
+                  borderRadius: BorderRadius.circular(12),
+                ),
                 child: Text(
-                  '📝 ${o.note}',
-                  style: const TextStyle(fontWeight: FontWeight.w600),
+                  o.note,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w600,
+                    color: LokmaColors.aiInk,
+                  ),
                 ),
               ),
             const SizedBox(height: 10),

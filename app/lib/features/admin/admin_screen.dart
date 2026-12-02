@@ -210,7 +210,7 @@ class _Kitchens extends ConsumerWidget {
             final (label, color) = switch (k.kitchen.status) {
               KitchenStatus.pending => (
                 l.kitchenStatusPending,
-                const Color(0xFFB7791F),
+                const Color(0xFFC2410C),
               ),
               KitchenStatus.approved => (
                 l.kitchenStatusApproved,
@@ -236,7 +236,7 @@ class _Kitchens extends ConsumerWidget {
                           ),
                         ),
                         Chip(
-                          label: Text(label, style: TextStyle(color: color)),
+                          label: ChipText(label, style: TextStyle(color: color)),
                           visualDensity: VisualDensity.compact,
                         ),
                       ],
@@ -244,7 +244,7 @@ class _Kitchens extends ConsumerWidget {
                     if (k.kitchen.bio.isNotEmpty) Text(k.kitchen.bio),
                     Text(
                       '${l.privateAddress}: ${k.address ?? '—'} · ${l.myDishes}: ${k.dishCount}'
-                      '${k.kitchen.ratingCount > 0 ? ' · ⭐ ${k.kitchen.ratingAvg.toStringAsFixed(1)} (${k.kitchen.ratingCount})' : ''}',
+                      '${k.kitchen.ratingCount > 0 ? ' · ★ ${k.kitchen.ratingAvg.toStringAsFixed(1)} (${k.kitchen.ratingCount})' : ''}',
                       style: const TextStyle(
                         fontSize: 12,
                         color: LokmaColors.muted,

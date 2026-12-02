@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/avoid.dart';
 import '../../core/format.dart';
 import '../../core/providers.dart';
 import '../../core/theme.dart';
+import '../../core/widgets.dart';
 import '../../data/orders.dart';
 import '../../l10n/app_localizations.dart';
 
@@ -29,25 +31,27 @@ class DishImage extends ConsumerWidget {
               .storage
               .from('photos')
               .getPublicUrl(path!);
+    final placeholder = Center(
+      child: Icon(
+        Icons.ramen_dining_outlined,
+        color: LokmaColors.aiInk.withValues(alpha: 0.55),
+        size: ((height ?? 60) * 0.4).clamp(18, 56).toDouble(),
+      ),
+    );
     return Container(
       height: height,
       width: width,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: const Color(0xFFFCE3C8),
+        color: LokmaColors.aiTint,
         borderRadius: BorderRadius.circular(radius),
       ),
       child: url == null
-          ? Center(
-              child: Text(
-                '🍲',
-                style: TextStyle(fontSize: (height ?? 60) * 0.45),
-              ),
-            )
+          ? placeholder
           : Image.network(
               url,
               fit: BoxFit.cover,
-              errorBuilder: (_, _, _) => const Center(child: Text('🍲')),
+              errorBuilder: (_, _, _) => placeholder,
             ),
     );
   }
@@ -61,29 +65,50 @@ class PortionsBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final (text, color) = left <= 0
-        ? (l.soldOut, Colors.grey)
+        ? (l.soldOut, LokmaColors.subtle)
         : left <= 3
-        ? (l.onlyLeft(left), LokmaColors.terracotta)
-        : (l.available(left), LokmaColors.olive);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Text(
-        text,
-        style: TextStyle(
-          color: color,
-          fontSize: 12,
-          fontWeight: FontWeight.w700,
-        ),
-      ),
+        ? (l.onlyLeft(left), LokmaColors.accentDeep)
+        : (l.available(left), LokmaColors.safe);
+    return Text(
+      text,
+      style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w700),
     );
   }
 }
 
-class MenuDishCard extends StatelessWidget {
+/// "4.8" with a star, for kitchens that have reviews.
+class RatingText extends StatelessWidget {
+  final double avg;
+  final int count;
+  final bool showCount;
+  const RatingText({
+    super.key,
+    required this.avg,
+    required this.count,
+    this.showCount = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    if (count == 0) return const SizedBox.shrink();
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const Icon(Icons.star_rounded, size: 15, color: LokmaColors.accent),
+        const SizedBox(width: 2),
+        Text(
+          showCount
+              ? '${avg.toStringAsFixed(1)} ($count)'
+              : avg.toStringAsFixed(1),
+          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+        ),
+      ],
+    );
+  }
+}
+
+/// A dish in the menu list: photo on the side, name, kitchen, AI verdict, price.
+class MenuDishCard extends ConsumerWidget {
   final MenuItem item;
   final DateTime day;
   final VoidCallback onTap;
@@ -95,63 +120,185 @@ class MenuDishCard extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
     final d = item.dish;
     final k = item.kitchen;
     final left = d.dayOf(day)?.portionsLeft ?? 0;
-    return Opacity(
-      opacity: left == 0 ? 0.55 : 1,
-      child: Card(
+    final flag = avoidFlag(d, ref.watch(avoidProvider), l);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Material(
+        color: LokmaColors.panel,
+        borderRadius: BorderRadius.circular(16),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(12),
+          child: SizedBox(
+            height: 120,
             child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                DishImage(path: d.photoPath, height: 84, width: 84),
-                const SizedBox(width: 12),
+                Opacity(
+                  opacity: left == 0 ? 0.45 : 1,
+                  child: DishImage(path: d.photoPath, width: 112, radius: 0),
+                ),
                 Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        d.name,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        '${k.name} · ${k.town}'
-                        '${k.ratingCount > 0 ? ' · ⭐ ${k.ratingAvg.toStringAsFixed(1)}' : ''}',
-                        style: const TextStyle(
-                          fontSize: 12,
-                          color: LokmaColors.muted,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Row(
-                        children: [
-                          Text(
-                            formatShekels(d.priceAgorot),
-                            style: const TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w800,
-                              color: LokmaColors.terracotta,
-                            ),
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                      14,
+                      12,
+                      12,
+                      10,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          d.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
                           ),
-                          const Spacer(),
-                          PortionsBadge(left: left),
+                        ),
+                        const SizedBox(height: 2),
+                        Row(
+                          children: [
+                            Flexible(
+                              child: Text(
+                                '${k.name} · ${k.town}',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  color: LokmaColors.muted,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                            RatingText(avg: k.ratingAvg, count: k.ratingCount),
+                          ],
+                        ),
+                        if (flag != null) ...[
+                          const SizedBox(height: 4),
+                          FlagLine(text: flag.text, warn: flag.warn),
                         ],
-                      ),
-                    ],
+                        const Spacer(),
+                        Row(
+                          children: [
+                            Text(
+                              left == 0
+                                  ? l.soldOut
+                                  : formatShekels(d.priceAgorot),
+                              style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w800,
+                                color: left == 0
+                                    ? LokmaColors.subtle
+                                    : LokmaColors.accentDeep,
+                              ),
+                            ),
+                            const Spacer(),
+                            if (left > 0) PortionsBadge(left: left),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ],
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A card in the "AI picked these for you" grid.
+class PickCard extends StatelessWidget {
+  final MenuItem item;
+  final String? reason;
+  final ({String text, bool warn})? flag;
+  final VoidCallback onTap;
+  const PickCard({
+    super.key,
+    required this.item,
+    required this.onTap,
+    this.reason,
+    this.flag,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final d = item.dish;
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: LokmaColors.cardShadow,
+      ),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(16),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              DishImage(path: d.photoPath, height: 104, radius: 0),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      d.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    Text(
+                      item.kitchen.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: LokmaColors.muted,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    if (flag != null)
+                      FlagLine(text: flag!.text, warn: flag!.warn)
+                    else if (reason != null && reason!.isNotEmpty)
+                      Text(
+                        reason!,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w600,
+                          color: LokmaColors.accentDeep,
+                        ),
+                      ),
+                    const SizedBox(height: 4),
+                    Text(
+                      formatShekels(d.priceAgorot),
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -170,9 +317,9 @@ extension OrderStatusLabel on OrderStatus {
   };
 
   Color get color => switch (this) {
-    OrderStatus.sent => const Color(0xFFB7791F),
-    OrderStatus.accepted || OrderStatus.ready => LokmaColors.olive,
+    OrderStatus.sent => LokmaColors.accentDeep,
+    OrderStatus.accepted || OrderStatus.ready => LokmaColors.safe,
     OrderStatus.pickedUp => LokmaColors.muted,
-    OrderStatus.rejected || OrderStatus.cancelled => LokmaColors.terracotta,
+    OrderStatus.rejected || OrderStatus.cancelled => LokmaColors.warn,
   };
 }

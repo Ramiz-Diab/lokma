@@ -41,11 +41,47 @@ class _KitchenTabState extends ConsumerState<KitchenTab> {
               length: 3,
               child: Column(
                 children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
+                    child: Row(
+                      children: [
+                        LokmaLogo(name: l.appName, size: 22),
+                        const SizedBox(width: 8),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 3,
+                          ),
+                          decoration: BoxDecoration(
+                            color: LokmaColors.ink,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Text(
+                            l.kitchenBadge,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                   TabBar(
                     tabs: [
                       Tab(text: l.kitchenOrdersTab),
                       Tab(text: l.kitchenMenuTab),
-                      Tab(text: '✨ ${l.forecastTab}'),
+                      Tab(
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(aiIcon, size: 16),
+                            const SizedBox(width: 4),
+                            Text(l.forecastTab),
+                          ],
+                        ),
+                      ),
                     ],
                   ),
                   Expanded(
@@ -68,6 +104,9 @@ class _KitchenTabState extends ConsumerState<KitchenTab> {
     final day = todayLocal().add(Duration(days: _dayOffset));
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
+        backgroundColor: LokmaColors.ink,
+        foregroundColor: Colors.white,
+        shape: const StadiumBorder(),
         icon: const Icon(Icons.add),
         label: Text(l.addDish),
         onPressed: () => context.push('/kitchen/dish'),
@@ -78,19 +117,11 @@ class _KitchenTabState extends ConsumerState<KitchenTab> {
           await ref.read(myDishesProvider.future);
         },
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 96),
           children: [
             Row(
               children: [
-                Expanded(
-                  child: Text(
-                    k.name,
-                    style: const TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ),
+                Expanded(child: ScreenTitle(k.name)),
                 IconButton(
                   tooltip: l.kitchenEditTitle,
                   icon: const Icon(Icons.edit_outlined),
@@ -119,7 +150,7 @@ class _KitchenTabState extends ConsumerState<KitchenTab> {
                       ? l.tomorrow
                       : DateFormat.E(l.localeName).add_d().format(d);
                   return ChoiceChip(
-                    label: Text(label),
+                    label: ChipText(label),
                     selected: _dayOffset == i,
                     onSelected: (_) => setState(() => _dayOffset = i),
                   );
@@ -208,7 +239,7 @@ class _StatusBanner extends StatelessWidget {
     final (text, color, icon) = switch (status) {
       KitchenStatus.pending => (
         l.kitchenPending,
-        const Color(0xFFB7791F),
+        const Color(0xFFC2410C),
         Icons.hourglass_top,
       ),
       KitchenStatus.approved => (
@@ -307,11 +338,13 @@ class _DishRowState extends ConsumerState<_DishRow> {
     final total = dd?.portionsTotal ?? 0;
     final repo = ref.read(kitchenRepositoryProvider);
     return Card(
+      color: LokmaColors.panel,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () => context.push('/kitchen/dish', extra: d),
         child: Padding(
-          padding: const EdgeInsets.all(10),
+          padding: const EdgeInsets.all(12),
           child: Row(
             children: [
               Container(
@@ -319,12 +352,15 @@ class _DishRowState extends ConsumerState<_DishRow> {
                 height: 60,
                 clipBehavior: Clip.antiAlias,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFCE3C8),
-                  borderRadius: BorderRadius.circular(14),
+                  color: LokmaColors.aiTint,
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 child: d.photoPath == null
                     ? const Center(
-                        child: Text('🍲', style: TextStyle(fontSize: 28)),
+                        child: Icon(
+                          Icons.ramen_dining_outlined,
+                          color: LokmaColors.aiInk,
+                        ),
                       )
                     : Image.network(
                         repo.publicPhotoUrl(d.photoPath!),

@@ -23,6 +23,17 @@ final menuDayProvider = NotifierProvider<MenuDayController, int>(
   MenuDayController.new,
 );
 
+/// The category chip chosen on the home screen (null = all).
+class HomeTagController extends Notifier<DishTag?> {
+  @override
+  DishTag? build() => null;
+  void set(DishTag? tag) => state = tag;
+}
+
+final homeTagProvider = NotifierProvider<HomeTagController, DishTag?>(
+  HomeTagController.new,
+);
+
 final menuProvider = FutureProvider<List<MenuItem>>((ref) {
   final offset = ref.watch(menuDayProvider);
   return ref

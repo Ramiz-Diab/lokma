@@ -41,6 +41,7 @@ enum DishTag {
 
 class Kitchen {
   final String id;
+
   /// Null once the owner deleted their account (the kitchen is then suspended).
   final String? ownerId;
   final String name;

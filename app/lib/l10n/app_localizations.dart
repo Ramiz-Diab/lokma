@@ -229,7 +229,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingTitle.
   ///
   /// In ar, this message translates to:
-  /// **'أهلاً فيك بلُقمة 👋'**
+  /// **'أهلاً فيك بلُقمة'**
   String get onboardingTitle;
 
   /// No description provided for @nameLabel.
@@ -469,7 +469,7 @@ abstract class AppLocalizations {
   /// No description provided for @kitchenAddressNote.
   ///
   /// In ar, this message translates to:
-  /// **'🔒 العنوان ما بيبين لحدا إلا للزبون اللي قبلتي طلبه'**
+  /// **'العنوان ما بيبين لحدا إلا للزبون اللي قبلتي طلبه'**
   String get kitchenAddressNote;
 
   /// No description provided for @pickupNotes.
@@ -667,7 +667,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiWriteForMe.
   ///
   /// In ar, this message translates to:
-  /// **'✨ اكتبلي وصف واقترح سعر'**
+  /// **'اكتبلي وصف واقترح سعر'**
   String get aiWriteForMe;
 
   /// No description provided for @portionsFor.
@@ -1057,7 +1057,7 @@ abstract class AppLocalizations {
   /// No description provided for @noOrdersYet.
   ///
   /// In ar, this message translates to:
-  /// **'لسا ما طلبت إشي 🍽️'**
+  /// **'لسا ما طلبت إشي'**
   String get noOrdersYet;
 
   /// No description provided for @orderRejectedInfo.
@@ -1159,13 +1159,13 @@ abstract class AppLocalizations {
   /// No description provided for @newOrderArrived.
   ///
   /// In ar, this message translates to:
-  /// **'🔔 وصلك طلب جديد!'**
+  /// **'وصلك طلب جديد!'**
   String get newOrderArrived;
 
   /// No description provided for @orderStatusChanged.
   ///
   /// In ar, this message translates to:
-  /// **'🔔 طلبك صار: {status}'**
+  /// **'طلبك صار: {status}'**
   String orderStatusChanged(String status);
 
   /// No description provided for @declineConfirm.
@@ -1237,7 +1237,7 @@ abstract class AppLocalizations {
   /// No description provided for @noMessages.
   ///
   /// In ar, this message translates to:
-  /// **'ما في رسائل لهلّق. ابدأ المحادثة 👋'**
+  /// **'ما في رسائل لهلّق. ابدأ المحادثة'**
   String get noMessages;
 
   /// No description provided for @rateTitle.
@@ -1261,7 +1261,7 @@ abstract class AppLocalizations {
   /// No description provided for @thanksForReview.
   ///
   /// In ar, this message translates to:
-  /// **'شكراً على تقييمك! 🌸'**
+  /// **'شكراً على تقييمك!'**
   String get thanksForReview;
 
   /// No description provided for @yourReview.
@@ -1315,7 +1315,7 @@ abstract class AppLocalizations {
   /// No description provided for @noResults.
   ///
   /// In ar, this message translates to:
-  /// **'ما لقيت إشي بهالمواصفات 😕 جرّب ترفع الميزانية أو تشيل شرط.'**
+  /// **'ما لقيت إشي بهالمواصفات. جرّب ترفع الميزانية أو تشيل شرط.'**
   String get noResults;
 
   /// No description provided for @basicSearch.
@@ -1363,7 +1363,7 @@ abstract class AppLocalizations {
   /// No description provided for @rWithout.
   ///
   /// In ar, this message translates to:
-  /// **'✓ بدون {what}'**
+  /// **'بدون {what}'**
   String rWithout(String what);
 
   /// No description provided for @rTaste.
@@ -1381,7 +1381,7 @@ abstract class AppLocalizations {
   /// No description provided for @rTopRated.
   ///
   /// In ar, this message translates to:
-  /// **'تقييمه عالي ⭐'**
+  /// **'تقييمه عالي'**
   String get rTopRated;
 
   /// No description provided for @maxPrice.
@@ -1435,7 +1435,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiDraftDone.
   ///
   /// In ar, this message translates to:
-  /// **'✨ جهّزتلك وصف واقتراح. راجعيهم وعدّلي براحتك.'**
+  /// **'جهّزتلك وصف واقتراح. راجعيهم وعدّلي براحتك.'**
   String get aiDraftDone;
 
   /// No description provided for @aiDraftNeedName.
@@ -1459,7 +1459,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiAllergenNote.
   ///
   /// In ar, this message translates to:
-  /// **'✨ الـAI اقترح مسببات حساسية. راجعيها وأكّديها بنفسك.'**
+  /// **'الـAI اقترح مسببات حساسية. راجعيها وأكّديها بنفسك.'**
   String get aiAllergenNote;
 
   /// No description provided for @replaceDescription.
@@ -1567,7 +1567,7 @@ abstract class AppLocalizations {
   /// No description provided for @reportSent.
   ///
   /// In ar, this message translates to:
-  /// **'وصلنا بلاغك، فريق لُقمة رح يتابعه 🙏'**
+  /// **'وصلنا بلاغك، فريق لُقمة رح يتابعه'**
   String get reportSent;
 
   /// No description provided for @reason_food_quality.
@@ -1729,7 +1729,7 @@ abstract class AppLocalizations {
   /// No description provided for @noReports.
   ///
   /// In ar, this message translates to:
-  /// **'ما في بلاغات مفتوحة 🎉'**
+  /// **'ما في بلاغات مفتوحة'**
   String get noReports;
 
   /// No description provided for @resolve.
@@ -1849,7 +1849,7 @@ abstract class AppLocalizations {
   /// No description provided for @accountDeleted.
   ///
   /// In ar, this message translates to:
-  /// **'انحذف حسابك. منتمنالك كل خير 🌸'**
+  /// **'انحذف حسابك. منتمنالك كل خير'**
   String get accountDeleted;
 
   /// No description provided for @errOpenOrders.
@@ -1857,6 +1857,144 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'في طلبات لسا مفتوحة. خلّصها أو ألغيها قبل ما تحذف الحساب.'**
   String get errOpenOrders;
+
+  /// No description provided for @tabAsk.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسأل AI'**
+  String get tabAsk;
+
+  /// No description provided for @homeAskTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسأل الـAI شو تاكل'**
+  String get homeAskTitle;
+
+  /// No description provided for @avoidChip.
+  ///
+  /// In ar, this message translates to:
+  /// **'الـAI بيتجنّب: {list}'**
+  String avoidChip(String list);
+
+  /// No description provided for @avoidChipNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما حدّدت شو بتتجنّب'**
+  String get avoidChipNone;
+
+  /// No description provided for @edit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل'**
+  String get edit;
+
+  /// No description provided for @allFilter.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get allFilter;
+
+  /// No description provided for @aiPicks.
+  ///
+  /// In ar, this message translates to:
+  /// **'الـAI اختارلك هدول'**
+  String get aiPicks;
+
+  /// No description provided for @aiPicksSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'على ذوقك، وما في إشي فيه {list}.'**
+  String aiPicksSub(String list);
+
+  /// No description provided for @aiPicksSubNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'حسب طلباتك وذوقك'**
+  String get aiPicksSubNone;
+
+  /// No description provided for @flagSafe.
+  ///
+  /// In ar, this message translates to:
+  /// **'AI: آمن إلك، بدون {list}'**
+  String flagSafe(String list);
+
+  /// No description provided for @flagHas.
+  ///
+  /// In ar, this message translates to:
+  /// **'AI: فيه {list}، وإنت بتتجنّبه'**
+  String flagHas(String list);
+
+  /// No description provided for @avoidTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'شو بيتجنّب الـAI عنك'**
+  String get avoidTitle;
+
+  /// No description provided for @avoidBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'الـAI بيفحص كل منيو وكل جواب وكل طلب على هالقائمة. ما حدا غيرك بيشوفها.'**
+  String get avoidBody;
+
+  /// No description provided for @avoidGuest.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل دخول منشان تحفظ شو بتتجنّب.'**
+  String get avoidGuest;
+
+  /// No description provided for @dishWarn.
+  ///
+  /// In ar, this message translates to:
+  /// **'هالطبق فيه {list}، وإنت بتتجنّبه. اسأل الطبّاخة قبل ما تطلب.'**
+  String dishWarn(String list);
+
+  /// No description provided for @dishSafe.
+  ///
+  /// In ar, this message translates to:
+  /// **'الـAI فحص الطبق: ما فيه {list}.'**
+  String dishSafe(String list);
+
+  /// No description provided for @listJoin.
+  ///
+  /// In ar, this message translates to:
+  /// **' و'**
+  String get listJoin;
+
+  /// No description provided for @cooksMenuToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'منيو اليوم من حواليك'**
+  String get cooksMenuToday;
+
+  /// No description provided for @orderAiSent.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصل طلبك للمطبخ'**
+  String get orderAiSent;
+
+  /// No description provided for @kitchenBadge.
+  ///
+  /// In ar, this message translates to:
+  /// **'طبّاخ/ة'**
+  String get kitchenBadge;
+
+  /// No description provided for @aiHelper.
+  ///
+  /// In ar, this message translates to:
+  /// **'مساعد الـAI'**
+  String get aiHelper;
+
+  /// No description provided for @askSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل جواب بينفحص على: {list}.'**
+  String askSub(String list);
+
+  /// No description provided for @askHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'خبّيت {n} أطباق فيها {list}، لأنك بتتجنّبه.'**
+  String askHidden(int n, String list);
 }
 
 class _AppLocalizationsDelegate
