@@ -230,6 +230,14 @@ class _AccountTab extends ConsumerWidget {
               ref.read(localeProvider.notifier).set(v.first),
         ),
         const SizedBox(height: 24),
+        if (profile?.isAdmin == true) ...[
+          FilledButton.icon(
+            icon: const Icon(Icons.admin_panel_settings_outlined),
+            label: Text(l.adminPanel),
+            onPressed: () => context.push('/admin'),
+          ),
+          const SizedBox(height: 12),
+        ],
         if (session == null)
           FilledButton(
             onPressed: () => context.push('/login'),

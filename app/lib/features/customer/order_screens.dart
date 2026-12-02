@@ -9,6 +9,7 @@ import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../data/orders.dart';
 import '../../l10n/app_localizations.dart';
+import '../admin/report_sheet.dart';
 import '../orders/review_card.dart';
 import 'customer_providers.dart';
 import 'menu_widgets.dart';
@@ -305,6 +306,11 @@ class OrderScreen extends ConsumerWidget {
                     '/order/$orderId/chat',
                     extra: o.kitchenName ?? l.chat,
                   ),
+                ),
+                TextButton.icon(
+                  icon: const Icon(Icons.flag_outlined, size: 18),
+                  label: Text(l.reportProblem),
+                  onPressed: () => ReportSheet.show(context, orderId),
                 ),
                 if (status == OrderStatus.pickedUp) ...[
                   const SizedBox(height: 12),

@@ -794,4 +794,147 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get forecastHonest => 'התחזית משתפרת ככל שיש יותר הזמנות.';
+
+  @override
+  String get reportProblem => 'דיווח על בעיה';
+
+  @override
+  String get reportTitle => 'מה הבעיה?';
+
+  @override
+  String get reportDetails => 'ספרו לנו עוד (לא חובה)';
+
+  @override
+  String get reportSend => 'שליחת דיווח';
+
+  @override
+  String get reportSent => 'הדיווח התקבל, צוות לוקמה יטפל בו 🙏';
+
+  @override
+  String get reason_food_quality => 'איכות האוכל';
+
+  @override
+  String get reason_allergy => 'אלרגיה או רכיב שלא צוין';
+
+  @override
+  String get reason_no_show => 'מישהו לא הגיע';
+
+  @override
+  String get reason_late => 'איחור';
+
+  @override
+  String get reason_behaviour => 'התנהגות לא הולמת';
+
+  @override
+  String get reason_hygiene => 'ניקיון';
+
+  @override
+  String get reason_other => 'משהו אחר';
+
+  @override
+  String get adminPanel => 'ניהול';
+
+  @override
+  String get adminOverview => 'סקירה';
+
+  @override
+  String get adminKitchens => 'מטבחים';
+
+  @override
+  String get adminReports => 'דיווחים';
+
+  @override
+  String get adminStatements => 'דוח חודשי';
+
+  @override
+  String get statPending => 'ממתינים לאישור';
+
+  @override
+  String get statApproved => 'מטבחים פעילים';
+
+  @override
+  String get statOrdersToday => 'הזמנות היום';
+
+  @override
+  String get statOpenOrders => 'הזמנות פתוחות';
+
+  @override
+  String get statOpenReports => 'דיווחים פתוחים';
+
+  @override
+  String get statCustomers => 'לקוחות שהזמינו';
+
+  @override
+  String get approve => 'אישור';
+
+  @override
+  String get suspend => 'השעיה';
+
+  @override
+  String get reactivate => 'הפעלה מחדש';
+
+  @override
+  String get kitchenStatusPending => 'ממתין';
+
+  @override
+  String get kitchenStatusApproved => 'פעיל';
+
+  @override
+  String get kitchenStatusSuspended => 'מושעה';
+
+  @override
+  String get suspendConfirm => 'להשעות את המטבח? המנות שלו ייעלמו מהלקוחות.';
+
+  @override
+  String get privateAddress => 'כתובת (פרטי)';
+
+  @override
+  String get noReports => 'אין דיווחים פתוחים 🎉';
+
+  @override
+  String get resolve => 'טופל';
+
+  @override
+  String get resolveNote => 'הערה (לא חובה)';
+
+  @override
+  String get resolved => 'טופל';
+
+  @override
+  String get showResolved => 'להציג גם שטופלו';
+
+  @override
+  String orderRef(int n) {
+    return 'הזמנה #$n';
+  }
+
+  @override
+  String get month => 'חודש';
+
+  @override
+  String get feeRate => 'שיעור עמלה %';
+
+  @override
+  String get completedOrders => 'הזמנות שהושלמו';
+
+  @override
+  String get gross => 'מכירות';
+
+  @override
+  String get fee => 'עמלה';
+
+  @override
+  String get declinedShort => 'נדחו';
+
+  @override
+  String get noShowsShort => 'לא הגיעו';
+
+  @override
+  String get totals => 'סה\"כ';
+
+  @override
+  String get noStatement => 'אין הזמנות בחודש הזה';
+
+  @override
+  String get adminOnly => 'הדף הזה למנהלים בלבד';
 }

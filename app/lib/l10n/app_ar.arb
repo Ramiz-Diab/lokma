@@ -447,5 +447,59 @@
         "type": "String"
       }
     }
+  },
+  "reportProblem": "بلّغ عن مشكلة",
+  "reportTitle": "شو المشكلة؟",
+  "reportDetails": "احكيلنا أكتر (اختياري)",
+  "reportSend": "ابعت البلاغ",
+  "reportSent": "وصلنا بلاغك، فريق لُقمة رح يتابعه 🙏",
+  "reason_food_quality": "جودة الأكل",
+  "reason_allergy": "حساسية أو مكوّن مش مذكور",
+  "reason_no_show": "حدا ما إجا",
+  "reason_late": "تأخير",
+  "reason_behaviour": "تصرّف مش لائق",
+  "reason_hygiene": "نظافة",
+  "reason_other": "إشي تاني",
+  "adminPanel": "لوحة الإدارة",
+  "adminOverview": "نظرة عامة",
+  "adminKitchens": "المطابخ",
+  "adminReports": "البلاغات",
+  "adminStatements": "كشف شهري",
+  "statPending": "بانتظار الموافقة",
+  "statApproved": "مطابخ فعّالة",
+  "statOrdersToday": "طلبات اليوم",
+  "statOpenOrders": "طلبات مفتوحة",
+  "statOpenReports": "بلاغات مفتوحة",
+  "statCustomers": "زباين طلبوا",
+  "approve": "موافقة",
+  "suspend": "إيقاف",
+  "reactivate": "إعادة تفعيل",
+  "kitchenStatusPending": "بانتظار",
+  "kitchenStatusApproved": "فعّال",
+  "kitchenStatusSuspended": "موقوف",
+  "suspendConfirm": "إيقاف هالمطبخ؟ أطباقه رح تختفي عن الزباين.",
+  "privateAddress": "العنوان (خاص)",
+  "noReports": "ما في بلاغات مفتوحة 🎉",
+  "resolve": "تم الحل",
+  "resolveNote": "ملاحظة (اختياري)",
+  "resolved": "محلول",
+  "showResolved": "اعرض المحلولة كمان",
+  "orderRef": "طلب #{n}",
+  "month": "الشهر",
+  "feeRate": "نسبة الرسوم %",
+  "completedOrders": "طلبات مكتملة",
+  "gross": "المبيعات",
+  "fee": "الرسوم",
+  "declinedShort": "اعتذارات",
+  "noShowsShort": "ما إجوا",
+  "totals": "المجموع",
+  "noStatement": "ما في طلبات بهالشهر",
+  "adminOnly": "هاي الصفحة للإدارة بس",
+  "@orderRef": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
   }
 }

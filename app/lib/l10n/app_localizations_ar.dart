@@ -799,4 +799,147 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get forecastHonest => 'التوقّعات بتصير أدق كل ما يزيد عدد الطلبات.';
+
+  @override
+  String get reportProblem => 'بلّغ عن مشكلة';
+
+  @override
+  String get reportTitle => 'شو المشكلة؟';
+
+  @override
+  String get reportDetails => 'احكيلنا أكتر (اختياري)';
+
+  @override
+  String get reportSend => 'ابعت البلاغ';
+
+  @override
+  String get reportSent => 'وصلنا بلاغك، فريق لُقمة رح يتابعه 🙏';
+
+  @override
+  String get reason_food_quality => 'جودة الأكل';
+
+  @override
+  String get reason_allergy => 'حساسية أو مكوّن مش مذكور';
+
+  @override
+  String get reason_no_show => 'حدا ما إجا';
+
+  @override
+  String get reason_late => 'تأخير';
+
+  @override
+  String get reason_behaviour => 'تصرّف مش لائق';
+
+  @override
+  String get reason_hygiene => 'نظافة';
+
+  @override
+  String get reason_other => 'إشي تاني';
+
+  @override
+  String get adminPanel => 'لوحة الإدارة';
+
+  @override
+  String get adminOverview => 'نظرة عامة';
+
+  @override
+  String get adminKitchens => 'المطابخ';
+
+  @override
+  String get adminReports => 'البلاغات';
+
+  @override
+  String get adminStatements => 'كشف شهري';
+
+  @override
+  String get statPending => 'بانتظار الموافقة';
+
+  @override
+  String get statApproved => 'مطابخ فعّالة';
+
+  @override
+  String get statOrdersToday => 'طلبات اليوم';
+
+  @override
+  String get statOpenOrders => 'طلبات مفتوحة';
+
+  @override
+  String get statOpenReports => 'بلاغات مفتوحة';
+
+  @override
+  String get statCustomers => 'زباين طلبوا';
+
+  @override
+  String get approve => 'موافقة';
+
+  @override
+  String get suspend => 'إيقاف';
+
+  @override
+  String get reactivate => 'إعادة تفعيل';
+
+  @override
+  String get kitchenStatusPending => 'بانتظار';
+
+  @override
+  String get kitchenStatusApproved => 'فعّال';
+
+  @override
+  String get kitchenStatusSuspended => 'موقوف';
+
+  @override
+  String get suspendConfirm => 'إيقاف هالمطبخ؟ أطباقه رح تختفي عن الزباين.';
+
+  @override
+  String get privateAddress => 'العنوان (خاص)';
+
+  @override
+  String get noReports => 'ما في بلاغات مفتوحة 🎉';
+
+  @override
+  String get resolve => 'تم الحل';
+
+  @override
+  String get resolveNote => 'ملاحظة (اختياري)';
+
+  @override
+  String get resolved => 'محلول';
+
+  @override
+  String get showResolved => 'اعرض المحلولة كمان';
+
+  @override
+  String orderRef(int n) {
+    return 'طلب #$n';
+  }
+
+  @override
+  String get month => 'الشهر';
+
+  @override
+  String get feeRate => 'نسبة الرسوم %';
+
+  @override
+  String get completedOrders => 'طلبات مكتملة';
+
+  @override
+  String get gross => 'المبيعات';
+
+  @override
+  String get fee => 'الرسوم';
+
+  @override
+  String get declinedShort => 'اعتذارات';
+
+  @override
+  String get noShowsShort => 'ما إجوا';
+
+  @override
+  String get totals => 'المجموع';
+
+  @override
+  String get noStatement => 'ما في طلبات بهالشهر';
+
+  @override
+  String get adminOnly => 'هاي الصفحة للإدارة بس';
 }

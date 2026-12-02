@@ -23,10 +23,7 @@ void main() {
     for (final code in ['ar', 'he', 'en']) {
       final l = await AppLocalizations.delegate.load(Locale(code));
       expect(reasonText(const AiReason('price', 3400), l), contains('34'));
-      expect(
-        reasonText(const AiReason('without', 'tree_nuts'), l),
-        isNotEmpty,
-      );
+      expect(reasonText(const AiReason('without', 'tree_nuts'), l), isNotEmpty);
       expect(reasonText(const AiReason('tag', 'light'), l), isNotEmpty);
       expect(reasonText(const AiReason('kitchen_again', null), l), isNotEmpty);
       expect(reasonText(const AiReason('unknown', null), l), isEmpty);

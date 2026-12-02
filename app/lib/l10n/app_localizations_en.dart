@@ -806,4 +806,148 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get forecastHonest => 'Forecasts get better as more orders come in.';
+
+  @override
+  String get reportProblem => 'Report a problem';
+
+  @override
+  String get reportTitle => 'What went wrong?';
+
+  @override
+  String get reportDetails => 'Tell us more (optional)';
+
+  @override
+  String get reportSend => 'Send report';
+
+  @override
+  String get reportSent => 'Report received. The Lokma team will follow up 🙏';
+
+  @override
+  String get reason_food_quality => 'Food quality';
+
+  @override
+  String get reason_allergy => 'Allergy or undeclared ingredient';
+
+  @override
+  String get reason_no_show => 'Someone didn\'t show up';
+
+  @override
+  String get reason_late => 'Late';
+
+  @override
+  String get reason_behaviour => 'Inappropriate behaviour';
+
+  @override
+  String get reason_hygiene => 'Hygiene';
+
+  @override
+  String get reason_other => 'Something else';
+
+  @override
+  String get adminPanel => 'Admin';
+
+  @override
+  String get adminOverview => 'Overview';
+
+  @override
+  String get adminKitchens => 'Kitchens';
+
+  @override
+  String get adminReports => 'Reports';
+
+  @override
+  String get adminStatements => 'Monthly statement';
+
+  @override
+  String get statPending => 'Awaiting approval';
+
+  @override
+  String get statApproved => 'Active kitchens';
+
+  @override
+  String get statOrdersToday => 'Orders today';
+
+  @override
+  String get statOpenOrders => 'Open orders';
+
+  @override
+  String get statOpenReports => 'Open reports';
+
+  @override
+  String get statCustomers => 'Customers who ordered';
+
+  @override
+  String get approve => 'Approve';
+
+  @override
+  String get suspend => 'Suspend';
+
+  @override
+  String get reactivate => 'Reactivate';
+
+  @override
+  String get kitchenStatusPending => 'Pending';
+
+  @override
+  String get kitchenStatusApproved => 'Active';
+
+  @override
+  String get kitchenStatusSuspended => 'Suspended';
+
+  @override
+  String get suspendConfirm =>
+      'Suspend this kitchen? Its dishes will disappear for customers.';
+
+  @override
+  String get privateAddress => 'Address (private)';
+
+  @override
+  String get noReports => 'No open reports 🎉';
+
+  @override
+  String get resolve => 'Resolved';
+
+  @override
+  String get resolveNote => 'Note (optional)';
+
+  @override
+  String get resolved => 'Resolved';
+
+  @override
+  String get showResolved => 'Show resolved too';
+
+  @override
+  String orderRef(int n) {
+    return 'Order #$n';
+  }
+
+  @override
+  String get month => 'Month';
+
+  @override
+  String get feeRate => 'Fee rate %';
+
+  @override
+  String get completedOrders => 'Completed orders';
+
+  @override
+  String get gross => 'Sales';
+
+  @override
+  String get fee => 'Fee';
+
+  @override
+  String get declinedShort => 'Declined';
+
+  @override
+  String get noShowsShort => 'No-shows';
+
+  @override
+  String get totals => 'Total';
+
+  @override
+  String get noStatement => 'No orders this month';
+
+  @override
+  String get adminOnly => 'This page is for admins only';
 }

@@ -1539,6 +1539,288 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'التوقّعات بتصير أدق كل ما يزيد عدد الطلبات.'**
   String get forecastHonest;
+
+  /// No description provided for @reportProblem.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلّغ عن مشكلة'**
+  String get reportProblem;
+
+  /// No description provided for @reportTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'شو المشكلة؟'**
+  String get reportTitle;
+
+  /// No description provided for @reportDetails.
+  ///
+  /// In ar, this message translates to:
+  /// **'احكيلنا أكتر (اختياري)'**
+  String get reportDetails;
+
+  /// No description provided for @reportSend.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابعت البلاغ'**
+  String get reportSend;
+
+  /// No description provided for @reportSent.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصلنا بلاغك، فريق لُقمة رح يتابعه 🙏'**
+  String get reportSent;
+
+  /// No description provided for @reason_food_quality.
+  ///
+  /// In ar, this message translates to:
+  /// **'جودة الأكل'**
+  String get reason_food_quality;
+
+  /// No description provided for @reason_allergy.
+  ///
+  /// In ar, this message translates to:
+  /// **'حساسية أو مكوّن مش مذكور'**
+  String get reason_allergy;
+
+  /// No description provided for @reason_no_show.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدا ما إجا'**
+  String get reason_no_show;
+
+  /// No description provided for @reason_late.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأخير'**
+  String get reason_late;
+
+  /// No description provided for @reason_behaviour.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصرّف مش لائق'**
+  String get reason_behaviour;
+
+  /// No description provided for @reason_hygiene.
+  ///
+  /// In ar, this message translates to:
+  /// **'نظافة'**
+  String get reason_hygiene;
+
+  /// No description provided for @reason_other.
+  ///
+  /// In ar, this message translates to:
+  /// **'إشي تاني'**
+  String get reason_other;
+
+  /// No description provided for @adminPanel.
+  ///
+  /// In ar, this message translates to:
+  /// **'لوحة الإدارة'**
+  String get adminPanel;
+
+  /// No description provided for @adminOverview.
+  ///
+  /// In ar, this message translates to:
+  /// **'نظرة عامة'**
+  String get adminOverview;
+
+  /// No description provided for @adminKitchens.
+  ///
+  /// In ar, this message translates to:
+  /// **'المطابخ'**
+  String get adminKitchens;
+
+  /// No description provided for @adminReports.
+  ///
+  /// In ar, this message translates to:
+  /// **'البلاغات'**
+  String get adminReports;
+
+  /// No description provided for @adminStatements.
+  ///
+  /// In ar, this message translates to:
+  /// **'كشف شهري'**
+  String get adminStatements;
+
+  /// No description provided for @statPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار الموافقة'**
+  String get statPending;
+
+  /// No description provided for @statApproved.
+  ///
+  /// In ar, this message translates to:
+  /// **'مطابخ فعّالة'**
+  String get statApproved;
+
+  /// No description provided for @statOrdersToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبات اليوم'**
+  String get statOrdersToday;
+
+  /// No description provided for @statOpenOrders.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبات مفتوحة'**
+  String get statOpenOrders;
+
+  /// No description provided for @statOpenReports.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلاغات مفتوحة'**
+  String get statOpenReports;
+
+  /// No description provided for @statCustomers.
+  ///
+  /// In ar, this message translates to:
+  /// **'زباين طلبوا'**
+  String get statCustomers;
+
+  /// No description provided for @approve.
+  ///
+  /// In ar, this message translates to:
+  /// **'موافقة'**
+  String get approve;
+
+  /// No description provided for @suspend.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف'**
+  String get suspend;
+
+  /// No description provided for @reactivate.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة تفعيل'**
+  String get reactivate;
+
+  /// No description provided for @kitchenStatusPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار'**
+  String get kitchenStatusPending;
+
+  /// No description provided for @kitchenStatusApproved.
+  ///
+  /// In ar, this message translates to:
+  /// **'فعّال'**
+  String get kitchenStatusApproved;
+
+  /// No description provided for @kitchenStatusSuspended.
+  ///
+  /// In ar, this message translates to:
+  /// **'موقوف'**
+  String get kitchenStatusSuspended;
+
+  /// No description provided for @suspendConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف هالمطبخ؟ أطباقه رح تختفي عن الزباين.'**
+  String get suspendConfirm;
+
+  /// No description provided for @privateAddress.
+  ///
+  /// In ar, this message translates to:
+  /// **'العنوان (خاص)'**
+  String get privateAddress;
+
+  /// No description provided for @noReports.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما في بلاغات مفتوحة 🎉'**
+  String get noReports;
+
+  /// No description provided for @resolve.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الحل'**
+  String get resolve;
+
+  /// No description provided for @resolveNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة (اختياري)'**
+  String get resolveNote;
+
+  /// No description provided for @resolved.
+  ///
+  /// In ar, this message translates to:
+  /// **'محلول'**
+  String get resolved;
+
+  /// No description provided for @showResolved.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعرض المحلولة كمان'**
+  String get showResolved;
+
+  /// No description provided for @orderRef.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب #{n}'**
+  String orderRef(int n);
+
+  /// No description provided for @month.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشهر'**
+  String get month;
+
+  /// No description provided for @feeRate.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسبة الرسوم %'**
+  String get feeRate;
+
+  /// No description provided for @completedOrders.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبات مكتملة'**
+  String get completedOrders;
+
+  /// No description provided for @gross.
+  ///
+  /// In ar, this message translates to:
+  /// **'المبيعات'**
+  String get gross;
+
+  /// No description provided for @fee.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرسوم'**
+  String get fee;
+
+  /// No description provided for @declinedShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'اعتذارات'**
+  String get declinedShort;
+
+  /// No description provided for @noShowsShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما إجوا'**
+  String get noShowsShort;
+
+  /// No description provided for @totals.
+  ///
+  /// In ar, this message translates to:
+  /// **'المجموع'**
+  String get totals;
+
+  /// No description provided for @noStatement.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما في طلبات بهالشهر'**
+  String get noStatement;
+
+  /// No description provided for @adminOnly.
+  ///
+  /// In ar, this message translates to:
+  /// **'هاي الصفحة للإدارة بس'**
+  String get adminOnly;
 }
 
 class _AppLocalizationsDelegate

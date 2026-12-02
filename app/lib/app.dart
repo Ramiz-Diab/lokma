@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'core/providers.dart';
 import 'core/theme.dart';
 import 'data/models.dart';
+import 'features/admin/admin_screen.dart';
 import 'features/ai/ai_search_screen.dart';
 import 'features/auth/login_screens.dart';
 import 'features/customer/dish_screen.dart';
@@ -51,6 +52,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               int.tryParse(state.uri.queryParameters['day'] ?? '') ?? 0,
         ),
       ),
+      GoRoute(path: '/admin', builder: (_, _) => const AdminScreen()),
       GoRoute(
         path: '/search',
         builder: (_, state) =>

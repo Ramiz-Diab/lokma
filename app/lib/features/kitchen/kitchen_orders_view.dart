@@ -10,6 +10,7 @@ import '../../core/widgets.dart';
 import '../../data/models.dart';
 import '../../data/orders.dart';
 import '../../l10n/app_localizations.dart';
+import '../admin/report_sheet.dart';
 import '../customer/customer_providers.dart';
 import '../customer/menu_widgets.dart';
 import 'kitchen_providers.dart';
@@ -290,6 +291,11 @@ class _KitchenOrderCardState extends ConsumerState<_KitchenOrderCard> {
                     '/order/${o.id}/chat',
                     extra: o.customerName.isEmpty ? l.chat : o.customerName,
                   ),
+                ),
+                IconButton(
+                  tooltip: l.reportProblem,
+                  icon: const Icon(Icons.flag_outlined),
+                  onPressed: () => ReportSheet.show(context, o.id),
                 ),
               ],
             ),
