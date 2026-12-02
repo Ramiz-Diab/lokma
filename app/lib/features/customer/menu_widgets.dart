@@ -163,90 +163,97 @@ class MenuDishCard extends ConsumerWidget {
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
-          child: SizedBox(
-            height: 120,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Opacity(
-                  opacity: left == 0 ? 0.45 : 1,
-                  child: DishImage(path: d.photoPath, width: 112, radius: 0),
-                ),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsetsDirectional.fromSTEB(
-                      14,
-                      12,
-                      12,
-                      10,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          d.name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 120),
+            child: IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Opacity(
+                    opacity: left == 0 ? 0.45 : 1,
+                    child: DishImage(path: d.photoPath, width: 112, radius: 0),
+                  ),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsetsDirectional.fromSTEB(
+                        14,
+                        12,
+                        12,
+                        10,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            d.name,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                              height: 1.3,
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 2),
-                        Row(
-                          children: [
-                            Flexible(
-                              child: Text(
-                                '${k.name} · ${k.town}',
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                  fontSize: 12,
-                                  color: LokmaColors.muted,
+                          const SizedBox(height: 2),
+                          Row(
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  '${k.name} · ${k.town}',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                    color: LokmaColors.muted,
+                                  ),
                                 ),
                               ),
-                            ),
-                            const SizedBox(width: 6),
-                            RatingText(avg: k.ratingAvg, count: k.ratingCount),
-                          ],
-                        ),
-                        if (flag != null) ...[
-                          const SizedBox(height: 4),
-                          FlagLine(text: flag.text, warn: flag.warn),
-                        ],
-                        const Spacer(),
-                        Row(
-                          children: [
-                            Text(
-                              left == 0
-                                  ? l.soldOut
-                                  : formatShekels(d.priceAgorot),
-                              style: TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w800,
-                                color: left == 0
-                                    ? LokmaColors.subtle
-                                    : LokmaColors.accentDeep,
-                              ),
-                            ),
-                            const Spacer(),
-                            if (left > 0) PortionsBadge(left: left),
-                            if (left > 0 && onAdd != null) ...[
-                              const SizedBox(width: 4),
-                              AddButton(
-                                tooltip: l.addToCart(
-                                  formatShekels(d.priceAgorot),
-                                ),
-                                onPressed: onAdd,
+                              const SizedBox(width: 6),
+                              RatingText(
+                                avg: k.ratingAvg,
+                                count: k.ratingCount,
                               ),
                             ],
+                          ),
+                          if (flag != null) ...[
+                            const SizedBox(height: 4),
+                            FlagLine(text: flag.text, warn: flag.warn),
                           ],
-                        ),
-                      ],
+                          const Spacer(),
+                          const SizedBox(height: 4),
+                          Row(
+                            children: [
+                              Text(
+                                left == 0
+                                    ? l.soldOut
+                                    : formatShekels(d.priceAgorot),
+                                style: TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w800,
+                                  color: left == 0
+                                      ? LokmaColors.subtle
+                                      : LokmaColors.accentDeep,
+                                ),
+                              ),
+                              const Spacer(),
+                              if (left > 0) PortionsBadge(left: left),
+                              if (left > 0 && onAdd != null) ...[
+                                const SizedBox(width: 4),
+                                AddButton(
+                                  tooltip: l.addToCart(
+                                    formatShekels(d.priceAgorot),
+                                  ),
+                                  onPressed: onAdd,
+                                ),
+                              ],
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
@@ -290,63 +297,67 @@ class PickCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               DishImage(path: d.photoPath, height: 104, radius: 0),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      d.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    Text(
-                      item.kitchen.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: LokmaColors.muted,
-                      ),
-                    ),
-                    const SizedBox(height: 3),
-                    if (flag != null)
-                      FlagLine(text: flag!.text, warn: flag!.warn)
-                    else if (reason != null && reason!.isNotEmpty)
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
                       Text(
-                        reason!,
+                        d.name,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          height: 1.3,
+                        ),
+                      ),
+                      Text(
+                        item.kitchen.name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          fontSize: 11.5,
-                          fontWeight: FontWeight.w600,
-                          color: LokmaColors.accentDeep,
+                          fontSize: 12,
+                          color: LokmaColors.muted,
                         ),
                       ),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            formatShekels(d.priceAgorot),
-                            style: const TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w800,
-                            ),
+                      const SizedBox(height: 3),
+                      if (flag != null)
+                        FlagLine(text: flag!.text, warn: flag!.warn)
+                      else if (reason != null && reason!.isNotEmpty)
+                        Text(
+                          reason!,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w600,
+                            color: LokmaColors.accentDeep,
                           ),
                         ),
-                        if (onAdd != null)
-                          AddButton(
-                            tooltip: AppLocalizations.of(context)
-                                .addToCart(formatShekels(d.priceAgorot)),
-                            onPressed: onAdd,
+                      const Spacer(),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              formatShekels(d.priceAgorot),
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
                           ),
-                      ],
-                    ),
-                  ],
+                          if (onAdd != null)
+                            AddButton(
+                              tooltip: AppLocalizations.of(context)
+                                  .addToCart(formatShekels(d.priceAgorot)),
+                              onPressed: onAdd,
+                            ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],

@@ -358,8 +358,8 @@ class _DishRowState extends ConsumerState<_DishRow> {
                 child: d.photoPath == null
                     ? const Center(
                         child: Icon(
-                          Icons.ramen_dining_outlined,
-                          color: LokmaColors.aiInk,
+                          Icons.add_a_photo_outlined,
+                          color: LokmaColors.accentDeep,
                         ),
                       )
                     : Image.network(
@@ -380,6 +380,15 @@ class _DishRowState extends ConsumerState<_DishRow> {
                       formatShekels(d.priceAgorot),
                       style: const TextStyle(color: LokmaColors.terracotta),
                     ),
+                    if (d.photoPath == null)
+                      Text(
+                        l.noPhotoYet,
+                        style: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                          color: LokmaColors.accentDeep,
+                        ),
+                      ),
                     if (!d.allergensConfirmed)
                       Text(
                         l.allergensNotConfirmed,

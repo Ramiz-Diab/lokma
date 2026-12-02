@@ -2103,6 +2103,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'واحد كمان'**
   String get oneMore;
+
+  /// No description provided for @photoTip.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأطباق اللي إلها صورة حقيقية بتنطلب أكتر. صوّري الطبق بضو النهار ومن فوق.'**
+  String get photoTip;
+
+  /// No description provided for @noPhotoYet.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون صورة: زيدي صورة'**
+  String get noPhotoYet;
 }
 
 class _AppLocalizationsDelegate

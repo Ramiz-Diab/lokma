@@ -91,7 +91,7 @@ class AiPicksSection extends ConsumerWidget {
               crossAxisCount: 2,
               mainAxisSpacing: 12,
               crossAxisSpacing: 12,
-              mainAxisExtent: 212,
+              mainAxisExtent: 244,
             ),
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),

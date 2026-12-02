@@ -1130,4 +1130,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get oneMore => 'One more';
+
+  @override
+  String get photoTip =>
+      'Dishes with a real photo get ordered more. Shoot in daylight, from above.';
+
+  @override
+  String get noPhotoYet => 'No photo yet: add one';
 }

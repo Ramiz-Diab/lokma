@@ -1115,4 +1115,11 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get oneMore => 'עוד אחד';
+
+  @override
+  String get photoTip =>
+      'מנות עם תמונה אמיתית מוזמנות יותר. צלמי את המנה באור יום ומלמעלה.';
+
+  @override
+  String get noPhotoYet => 'אין תמונה: הוסיפי תמונה';
 }

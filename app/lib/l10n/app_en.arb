@@ -333,5 +333,7 @@
   "subtotalLine": "Food",
   "cartFrom": "From {kitchen} · {day}",
   "oneLess": "One less",
-  "oneMore": "One more"
+  "oneMore": "One more",
+  "photoTip": "Dishes with a real photo get ordered more. Shoot in daylight, from above.",
+  "noPhotoYet": "No photo yet: add one"
 }

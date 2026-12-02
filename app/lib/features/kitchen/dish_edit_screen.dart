@@ -290,6 +290,10 @@ class _DishEditScreenState extends ConsumerState<DishEditScreen> {
           padding: const EdgeInsets.all(16),
           children: [
             _photo(l),
+            if (_newPhoto == null && _photoPath == null) ...[
+              const SizedBox(height: 10),
+              TipNote(text: l.photoTip),
+            ],
             const SizedBox(height: 16),
             TextFormField(
               controller: _name,

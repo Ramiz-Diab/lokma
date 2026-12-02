@@ -146,6 +146,43 @@ class SoftCard extends StatelessWidget {
 }
 
 /// Green "checked" or red "careful" note from the AI.
+/// A friendly hint in the warm tint (no AI badge: nothing was generated).
+class TipNote extends StatelessWidget {
+  final String text;
+  const TipNote({super.key, required this.text});
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: double.infinity,
+    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+    decoration: BoxDecoration(
+      color: LokmaColors.aiTintSoft,
+      borderRadius: BorderRadius.circular(14),
+    ),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Icon(
+          Icons.lightbulb_outline,
+          size: 18,
+          color: LokmaColors.accentDeep,
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(
+            text,
+            style: const TextStyle(
+              fontSize: 13,
+              height: 1.4,
+              color: LokmaColors.aiInk,
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
 class AiNote extends StatelessWidget {
   final String text;
   final bool warn;

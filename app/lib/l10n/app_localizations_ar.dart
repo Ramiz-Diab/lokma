@@ -1125,4 +1125,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get oneMore => 'واحد كمان';
+
+  @override
+  String get photoTip =>
+      'الأطباق اللي إلها صورة حقيقية بتنطلب أكتر. صوّري الطبق بضو النهار ومن فوق.';
+
+  @override
+  String get noPhotoYet => 'بدون صورة: زيدي صورة';
 }
