@@ -8,6 +8,7 @@ import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../data/models.dart';
 import '../../l10n/app_localizations.dart';
+import 'cart_screen.dart';
 import 'customer_providers.dart';
 import 'menu_widgets.dart';
 
@@ -90,6 +91,7 @@ class MenuSection extends ConsumerWidget {
                           day: day,
                           onTap: () =>
                               context.push('/dish/${m.dish.id}?day=$offset'),
+                          onAdd: () => quickAdd(context, ref, m, day),
                         ),
                       )
                       .toList();

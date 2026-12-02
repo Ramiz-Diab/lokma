@@ -1995,6 +1995,114 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'خبّيت {n} أطباق فيها {list}، لأنك بتتجنّبه.'**
   String askHidden(int n, String list);
+
+  /// No description provided for @cartTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سلتك'**
+  String get cartTitle;
+
+  /// No description provided for @viewCart.
+  ///
+  /// In ar, this message translates to:
+  /// **'شوف السلة'**
+  String get viewCart;
+
+  /// No description provided for @cartItems.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, =1{طبق واحد} =2{طبقين} few{{n} أطباق} many{{n} طبق} other{{n} طبق}}'**
+  String cartItems(int n);
+
+  /// No description provided for @cartEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'سلتك فاضية.'**
+  String get cartEmpty;
+
+  /// No description provided for @addToCart.
+  ///
+  /// In ar, this message translates to:
+  /// **'زيد للسلة · {total}'**
+  String addToCart(String total);
+
+  /// No description provided for @addedToCart.
+  ///
+  /// In ar, this message translates to:
+  /// **'انضاف {name} للسلة'**
+  String addedToCart(String name);
+
+  /// No description provided for @newCartTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تبلّش سلة جديدة؟'**
+  String get newCartTitle;
+
+  /// No description provided for @newCartBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'سلتك فيها أكل من {kitchen} ليوم تاني أو من مطبخ تاني. كل طلب بيكون من مطبخ واحد وليوم واحد. بدك تفضّي السلة وتزيد هالطبق؟'**
+  String newCartBody(String kitchen);
+
+  /// No description provided for @newCartYes.
+  ///
+  /// In ar, this message translates to:
+  /// **'آه، سلة جديدة'**
+  String get newCartYes;
+
+  /// No description provided for @cartFull.
+  ///
+  /// In ar, this message translates to:
+  /// **'السلة فيها 20 صنف، هاد الحد للطلب الواحد.'**
+  String get cartFull;
+
+  /// No description provided for @cartWarn.
+  ///
+  /// In ar, this message translates to:
+  /// **'{names}: فيه {list}، وإنت بتتجنّبه.'**
+  String cartWarn(String names, String list);
+
+  /// No description provided for @removeIt.
+  ///
+  /// In ar, this message translates to:
+  /// **'شيله من السلة'**
+  String get removeIt;
+
+  /// No description provided for @cartSafe.
+  ///
+  /// In ar, this message translates to:
+  /// **'الـAI فحص سلتك: ما في {list}.'**
+  String cartSafe(String list);
+
+  /// No description provided for @cartSafeNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'الـAI فحص سلتك. ما في إشي لازم تنتبه عليه.'**
+  String get cartSafeNone;
+
+  /// No description provided for @subtotalLine.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأكل'**
+  String get subtotalLine;
+
+  /// No description provided for @cartFrom.
+  ///
+  /// In ar, this message translates to:
+  /// **'من {kitchen} · {day}'**
+  String cartFrom(String kitchen, String day);
+
+  /// No description provided for @oneLess.
+  ///
+  /// In ar, this message translates to:
+  /// **'واحد أقل'**
+  String get oneLess;
+
+  /// No description provided for @oneMore.
+  ///
+  /// In ar, this message translates to:
+  /// **'واحد كمان'**
+  String get oneMore;
 }
 
 class _AppLocalizationsDelegate

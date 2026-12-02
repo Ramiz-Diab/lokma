@@ -589,5 +589,78 @@
         "type": "String"
       }
     }
-  }
+  },
+  "cartTitle": "سلتك",
+  "viewCart": "شوف السلة",
+  "cartItems": "{n, plural, =1{طبق واحد} =2{طبقين} few{{n} أطباق} many{{n} طبق} other{{n} طبق}}",
+  "@cartItems": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "cartEmpty": "سلتك فاضية.",
+  "addToCart": "زيد للسلة · {total}",
+  "@addToCart": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "addedToCart": "انضاف {name} للسلة",
+  "@addedToCart": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newCartTitle": "تبلّش سلة جديدة؟",
+  "newCartBody": "سلتك فيها أكل من {kitchen} ليوم تاني أو من مطبخ تاني. كل طلب بيكون من مطبخ واحد وليوم واحد. بدك تفضّي السلة وتزيد هالطبق؟",
+  "@newCartBody": {
+    "placeholders": {
+      "kitchen": {
+        "type": "String"
+      }
+    }
+  },
+  "newCartYes": "آه، سلة جديدة",
+  "cartFull": "السلة فيها 20 صنف، هاد الحد للطلب الواحد.",
+  "cartWarn": "{names}: فيه {list}، وإنت بتتجنّبه.",
+  "@cartWarn": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "removeIt": "شيله من السلة",
+  "cartSafe": "الـAI فحص سلتك: ما في {list}.",
+  "@cartSafe": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "cartSafeNone": "الـAI فحص سلتك. ما في إشي لازم تنتبه عليه.",
+  "subtotalLine": "الأكل",
+  "cartFrom": "من {kitchen} · {day}",
+  "@cartFrom": {
+    "placeholders": {
+      "kitchen": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "oneLess": "واحد أقل",
+  "oneMore": "واحد كمان"
 }

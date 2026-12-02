@@ -1048,4 +1048,81 @@ class AppLocalizationsAr extends AppLocalizations {
   String askHidden(int n, String list) {
     return 'خبّيت $n أطباق فيها $list، لأنك بتتجنّبه.';
   }
+
+  @override
+  String get cartTitle => 'سلتك';
+
+  @override
+  String get viewCart => 'شوف السلة';
+
+  @override
+  String cartItems(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n طبق',
+      many: '$n طبق',
+      few: '$n أطباق',
+      two: 'طبقين',
+      one: 'طبق واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cartEmpty => 'سلتك فاضية.';
+
+  @override
+  String addToCart(String total) {
+    return 'زيد للسلة · $total';
+  }
+
+  @override
+  String addedToCart(String name) {
+    return 'انضاف $name للسلة';
+  }
+
+  @override
+  String get newCartTitle => 'تبلّش سلة جديدة؟';
+
+  @override
+  String newCartBody(String kitchen) {
+    return 'سلتك فيها أكل من $kitchen ليوم تاني أو من مطبخ تاني. كل طلب بيكون من مطبخ واحد وليوم واحد. بدك تفضّي السلة وتزيد هالطبق؟';
+  }
+
+  @override
+  String get newCartYes => 'آه، سلة جديدة';
+
+  @override
+  String get cartFull => 'السلة فيها 20 صنف، هاد الحد للطلب الواحد.';
+
+  @override
+  String cartWarn(String names, String list) {
+    return '$names: فيه $list، وإنت بتتجنّبه.';
+  }
+
+  @override
+  String get removeIt => 'شيله من السلة';
+
+  @override
+  String cartSafe(String list) {
+    return 'الـAI فحص سلتك: ما في $list.';
+  }
+
+  @override
+  String get cartSafeNone => 'الـAI فحص سلتك. ما في إشي لازم تنتبه عليه.';
+
+  @override
+  String get subtotalLine => 'الأكل';
+
+  @override
+  String cartFrom(String kitchen, String day) {
+    return 'من $kitchen · $day';
+  }
+
+  @override
+  String get oneLess => 'واحد أقل';
+
+  @override
+  String get oneMore => 'واحد كمان';
 }

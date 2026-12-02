@@ -236,7 +236,10 @@ class _Kitchens extends ConsumerWidget {
                           ),
                         ),
                         Chip(
-                          label: ChipText(label, style: TextStyle(color: color)),
+                          label: ChipText(
+                            label,
+                            style: TextStyle(color: color),
+                          ),
                           visualDensity: VisualDensity.compact,
                         ),
                       ],

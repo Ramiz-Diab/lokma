@@ -13,6 +13,7 @@ import '../../data/models.dart';
 import '../../l10n/app_localizations.dart';
 import '../ai/ai_search_screen.dart';
 import '../ai/for_you.dart';
+import '../customer/cart_provider.dart';
 import '../customer/customer_providers.dart';
 import '../customer/menu_section.dart';
 import '../customer/order_screens.dart';
@@ -78,7 +79,16 @@ class _HomeShellState extends ConsumerState<HomeShell> {
       label: label,
     );
     return Scaffold(
-      body: OrderAlerts(child: SafeArea(child: body)),
+      body: OrderAlerts(
+        child: SafeArea(
+          child: Column(
+            children: [
+              Expanded(child: body),
+              if (tab == _Tab.home || tab == _Tab.ask) const CartBar(),
+            ],
+          ),
+        ),
+      ),
       bottomNavigationBar: DecoratedBox(
         decoration: const BoxDecoration(
           border: Border(top: BorderSide(color: Color(0xFFEDEDED))),
@@ -143,7 +153,13 @@ class _HomeTab extends ConsumerWidget {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
         children: [
-          LokmaLogo(name: l.appName),
+          Row(
+            children: [
+              LokmaLogo(name: l.appName),
+              const Spacer(),
+              const CartButton(),
+            ],
+          ),
           if ((profile?.town ?? '').isNotEmpty) ...[
             const SizedBox(height: 6),
             Row(

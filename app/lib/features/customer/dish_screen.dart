@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-import 'package:uuid/uuid.dart';
 
 import '../../core/avoid.dart';
 import '../../core/errors.dart';
@@ -18,6 +16,8 @@ import '../../data/social.dart';
 import '../ai/explain_sheet.dart';
 import '../orders/chat_screen.dart' show socialRepositoryProvider;
 import '../orders/review_card.dart' show StarsRow;
+import 'cart_provider.dart';
+import 'cart_screen.dart';
 import 'customer_providers.dart';
 import 'menu_widgets.dart';
 
@@ -39,66 +39,10 @@ class DishScreen extends ConsumerStatefulWidget {
 }
 
 class _DishScreenState extends ConsumerState<DishScreen> {
-  // One key per checkout attempt: network retries can't create a duplicate order.
-  String _idempotencyKey = const Uuid().v4();
   late DateTime _day = todayLocal().add(
     Duration(days: widget.initialDayOffset),
   );
-  Fulfilment _fulfilment = Fulfilment.pickup;
   int _qty = 1;
-  final _note = TextEditingController();
-  final _address = TextEditingController();
-  bool _busy = false;
-
-  @override
-  void dispose() {
-    _note.dispose();
-    _address.dispose();
-    super.dispose();
-  }
-
-  Future<void> _order(MenuItem item) async {
-    final l = AppLocalizations.of(context);
-    if (ref.read(sessionProvider) == null) {
-      showSnack(context, l.loginRequired);
-      context.push('/login');
-      return;
-    }
-    if (_fulfilment == Fulfilment.delivery && _address.text.trim().isEmpty) {
-      showSnack(context, l.errAddressRequired);
-      return;
-    }
-    setState(() => _busy = true);
-    try {
-      final order = await ref
-          .read(orderRepositoryProvider)
-          .place(
-            kitchenId: item.kitchen.id,
-            day: _day,
-            fulfilment: _fulfilment,
-            items: {item.dish.id: _qty},
-            idempotencyKey: _idempotencyKey,
-            note: _note.text.trim(),
-            deliveryAddress: _fulfilment == Fulfilment.delivery
-                ? _address.text.trim()
-                : null,
-          );
-      ref.invalidate(myOrdersProvider);
-      ref.invalidate(menuProvider);
-      if (!mounted) return;
-      showSnack(context, l.orderPlaced);
-      context.pushReplacement('/order/${order.id}');
-    } catch (e) {
-      if (!mounted) return;
-      // A definite server rejection (e.g. sold out) ends this attempt; a network
-      // error keeps the key so a retry returns the same order if it went through.
-      if (!isNetworkError(e)) _idempotencyKey = const Uuid().v4();
-      showSnack(context, friendlyError(e, l));
-      ref.invalidate(_dishProvider(widget.dishId));
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -130,8 +74,7 @@ class _DishScreenState extends ConsumerState<DishScreen> {
     final selected = d.dayOf(_day);
     final left = selected?.portionsLeft ?? 0;
     if (_qty > left && left > 0) _qty = left;
-    final fee = _fulfilment == Fulfilment.delivery ? k.deliveryFeeAgorot : 0;
-    final total = d.priceAgorot * _qty + fee;
+    final total = d.priceAgorot * _qty;
     final myUid = ref.watch(sessionProvider)?.user.id;
     final ownKitchen = myUid != null && myUid == k.ownerId;
 
@@ -292,39 +235,6 @@ class _DishScreenState extends ConsumerState<DishScreen> {
                 .toList(),
           ),
           const SizedBox(height: 16),
-          Text(l.howLabel, style: const TextStyle(fontWeight: FontWeight.w700)),
-          const SizedBox(height: 8),
-          if (k.delivers)
-            SegmentedButton<Fulfilment>(
-              segments: [
-                ButtonSegment(
-                  value: Fulfilment.pickup,
-                  label: Text(l.pickFromKitchen),
-                ),
-                ButtonSegment(
-                  value: Fulfilment.delivery,
-                  label: Text(
-                    l.kitchenDelivers(formatShekels(k.deliveryFeeAgorot)),
-                  ),
-                ),
-              ],
-              selected: {_fulfilment},
-              onSelectionChanged: (v) => setState(() => _fulfilment = v.first),
-            )
-          else
-            Text(
-              l.noDeliveryPickupOnly,
-              style: const TextStyle(color: LokmaColors.muted),
-            ),
-          if (_fulfilment == Fulfilment.delivery) ...[
-            const SizedBox(height: 10),
-            TextField(
-              controller: _address,
-              maxLength: 300,
-              decoration: InputDecoration(labelText: l.deliveryAddressLabel),
-            ),
-          ],
-          const SizedBox(height: 16),
           Row(
             children: [
               Text(
@@ -354,14 +264,6 @@ class _DishScreenState extends ConsumerState<DishScreen> {
             ],
           ),
           const SizedBox(height: 12),
-          TextField(
-            controller: _note,
-            maxLength: 300,
-            decoration: InputDecoration(
-              labelText: l.noteLabel,
-              hintText: l.noteHint,
-            ),
-          ),
           Row(
             children: [
               const Icon(
@@ -381,13 +283,35 @@ class _DishScreenState extends ConsumerState<DishScreen> {
       ),
       bottomNavigationBar: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-          child: BusyButton(
-            label: ownKitchen
-                ? l.errOwnKitchen
-                : (left == 0 ? l.soldOut : l.orderCta(formatShekels(total))),
-            busy: _busy,
-            onPressed: left == 0 || ownKitchen ? null : () => _order(item),
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              BusyButton(
+                key: const Key('addToCart'),
+                label: ownKitchen
+                    ? l.errOwnKitchen
+                    : (left == 0
+                          ? l.soldOut
+                          : l.addToCart(formatShekels(total))),
+                busy: false,
+                onPressed: left == 0 || ownKitchen
+                    ? null
+                    : () async {
+                        final added = await addToCart(
+                          context,
+                          ref,
+                          kitchen: k,
+                          day: selected!.day,
+                          dish: d,
+                          qty: _qty,
+                          maxQty: left,
+                        );
+                        if (added && mounted) setState(() => _qty = 1);
+                      },
+              ),
+              const CartBar(),
+            ],
           ),
         ),
       ),

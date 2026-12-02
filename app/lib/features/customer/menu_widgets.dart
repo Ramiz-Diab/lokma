@@ -107,16 +107,45 @@ class RatingText extends StatelessWidget {
   }
 }
 
+/// The round black "+" from the design: adds one portion to the cart.
+class AddButton extends StatelessWidget {
+  final String tooltip;
+  final VoidCallback? onPressed;
+  const AddButton({super.key, required this.tooltip, this.onPressed});
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: 44,
+    height: 44,
+    child: Center(
+      child: IconButton.filled(
+        tooltip: tooltip,
+        style: IconButton.styleFrom(
+          backgroundColor: LokmaColors.ink,
+          foregroundColor: Colors.white,
+          minimumSize: const Size(34, 34),
+          fixedSize: const Size(34, 34),
+          padding: EdgeInsets.zero,
+        ),
+        icon: const Icon(Icons.add, size: 18),
+        onPressed: onPressed,
+      ),
+    ),
+  );
+}
+
 /// A dish in the menu list: photo on the side, name, kitchen, AI verdict, price.
 class MenuDishCard extends ConsumerWidget {
   final MenuItem item;
   final DateTime day;
   final VoidCallback onTap;
+  final VoidCallback? onAdd;
   const MenuDishCard({
     super.key,
     required this.item,
     required this.day,
     required this.onTap,
+    this.onAdd,
   });
 
   @override
@@ -202,6 +231,15 @@ class MenuDishCard extends ConsumerWidget {
                             ),
                             const Spacer(),
                             if (left > 0) PortionsBadge(left: left),
+                            if (left > 0 && onAdd != null) ...[
+                              const SizedBox(width: 4),
+                              AddButton(
+                                tooltip: l.addToCart(
+                                  formatShekels(d.priceAgorot),
+                                ),
+                                onPressed: onAdd,
+                              ),
+                            ],
                           ],
                         ),
                       ],
@@ -223,12 +261,14 @@ class PickCard extends StatelessWidget {
   final String? reason;
   final ({String text, bool warn})? flag;
   final VoidCallback onTap;
+  final VoidCallback? onAdd;
   const PickCard({
     super.key,
     required this.item,
     required this.onTap,
     this.reason,
     this.flag,
+    this.onAdd,
   });
 
   @override
@@ -287,13 +327,24 @@ class PickCard extends StatelessWidget {
                           color: LokmaColors.accentDeep,
                         ),
                       ),
-                    const SizedBox(height: 4),
-                    Text(
-                      formatShekels(d.priceAgorot),
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w800,
-                      ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            formatShekels(d.priceAgorot),
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                        if (onAdd != null)
+                          AddButton(
+                            tooltip: AppLocalizations.of(context)
+                                .addToCart(formatShekels(d.priceAgorot)),
+                            onPressed: onAdd,
+                          ),
+                      ],
                     ),
                   ],
                 ),

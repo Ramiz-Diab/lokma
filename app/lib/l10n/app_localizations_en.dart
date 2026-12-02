@@ -1056,4 +1056,78 @@ class AppLocalizationsEn extends AppLocalizations {
   String askHidden(int n, String list) {
     return 'I hid $n dishes with $list, because you avoid it.';
   }
+
+  @override
+  String get cartTitle => 'Your cart';
+
+  @override
+  String get viewCart => 'View cart';
+
+  @override
+  String cartItems(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cartEmpty => 'Your cart is empty.';
+
+  @override
+  String addToCart(String total) {
+    return 'Add to cart · $total';
+  }
+
+  @override
+  String addedToCart(String name) {
+    return 'Added $name';
+  }
+
+  @override
+  String get newCartTitle => 'Start a new cart?';
+
+  @override
+  String newCartBody(String kitchen) {
+    return 'Your cart has food from $kitchen for another day or kitchen. Each order is from one kitchen for one day. Empty the cart and add this dish?';
+  }
+
+  @override
+  String get newCartYes => 'Yes, new cart';
+
+  @override
+  String get cartFull => 'The cart has 20 dishes, the most one order can take.';
+
+  @override
+  String cartWarn(String names, String list) {
+    return '$names has $list, which you avoid.';
+  }
+
+  @override
+  String get removeIt => 'Remove it';
+
+  @override
+  String cartSafe(String list) {
+    return 'AI checked your cart: no $list.';
+  }
+
+  @override
+  String get cartSafeNone => 'AI checked your cart. Nothing to flag.';
+
+  @override
+  String get subtotalLine => 'Food';
+
+  @override
+  String cartFrom(String kitchen, String day) {
+    return 'From $kitchen · $day';
+  }
+
+  @override
+  String get oneLess => 'One less';
+
+  @override
+  String get oneMore => 'One more';
 }

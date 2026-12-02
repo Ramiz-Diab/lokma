@@ -1041,4 +1041,78 @@ class AppLocalizationsHe extends AppLocalizations {
   String askHidden(int n, String list) {
     return 'הסתרתי $n מנות עם $list, כי אתה נמנע מזה.';
   }
+
+  @override
+  String get cartTitle => 'הסל שלך';
+
+  @override
+  String get viewCart => 'לסל';
+
+  @override
+  String cartItems(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n מנות',
+      one: 'מנה אחת',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cartEmpty => 'הסל ריק.';
+
+  @override
+  String addToCart(String total) {
+    return 'הוסף לסל · $total';
+  }
+
+  @override
+  String addedToCart(String name) {
+    return '$name נוסף לסל';
+  }
+
+  @override
+  String get newCartTitle => 'להתחיל סל חדש?';
+
+  @override
+  String newCartBody(String kitchen) {
+    return 'בסל שלך יש אוכל מ$kitchen ליום אחר או ממטבח אחר. כל הזמנה היא ממטבח אחד וליום אחד. לרוקן את הסל ולהוסיף את המנה הזו?';
+  }
+
+  @override
+  String get newCartYes => 'כן, סל חדש';
+
+  @override
+  String get cartFull => 'בסל יש 20 פריטים, זה המקסימום להזמנה.';
+
+  @override
+  String cartWarn(String names, String list) {
+    return '$names: יש בו $list, שאתה נמנע ממנו.';
+  }
+
+  @override
+  String get removeIt => 'להסיר מהסל';
+
+  @override
+  String cartSafe(String list) {
+    return 'ה-AI בדק את הסל: אין $list.';
+  }
+
+  @override
+  String get cartSafeNone => 'ה-AI בדק את הסל. אין במה להיזהר.';
+
+  @override
+  String get subtotalLine => 'אוכל';
+
+  @override
+  String cartFrom(String kitchen, String day) {
+    return 'מ$kitchen · $day';
+  }
+
+  @override
+  String get oneLess => 'אחד פחות';
+
+  @override
+  String get oneMore => 'עוד אחד';
 }

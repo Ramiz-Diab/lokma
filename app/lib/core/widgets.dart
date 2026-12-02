@@ -235,6 +235,7 @@ class EmptyPanel extends StatelessWidget {
       borderRadius: BorderRadius.circular(16),
     ),
     child: Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
         Text(
           text,
@@ -299,10 +300,6 @@ class ChipText extends StatelessWidget {
   const ChipText(this.text, {super.key, this.style});
 
   @override
-  Widget build(BuildContext context) => Text(
-    text,
-    style: style,
-    softWrap: false,
-    overflow: TextOverflow.visible,
-  );
+  Widget build(BuildContext context) =>
+      Text(text, style: style, softWrap: false, overflow: TextOverflow.visible);
 }

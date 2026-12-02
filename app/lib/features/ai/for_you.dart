@@ -9,6 +9,7 @@ import '../../data/ai.dart';
 import '../../data/models.dart';
 import '../../data/orders.dart';
 import '../../l10n/app_localizations.dart';
+import '../customer/cart_screen.dart';
 import '../customer/customer_providers.dart';
 import '../customer/menu_widgets.dart';
 import 'ai_widgets.dart';
@@ -62,6 +63,7 @@ class AiPicksSection extends ConsumerWidget {
     final picks = ref.watch(aiPicksProvider);
     final avoid = ref.watch(avoidProvider);
     final offset = ref.watch(menuDayProvider);
+    final day = todayLocal().add(Duration(days: offset));
     if (ref.watch(menuProvider).value?.isEmpty ?? true) {
       return const SizedBox.shrink();
     }
@@ -102,6 +104,7 @@ class AiPicksSection extends ConsumerWidget {
                       ? null
                       : reasonText(r.reasons.first, l),
                   onTap: () => context.push('/dish/${m.dish.id}?day=$offset'),
+                  onAdd: () => quickAdd(context, ref, m, day),
                 ),
             ],
           ),
