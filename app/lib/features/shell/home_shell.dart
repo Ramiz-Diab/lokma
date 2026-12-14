@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/avoid.dart';
 import '../../core/errors.dart';
@@ -461,7 +460,7 @@ class _ProfileTab extends ConsumerWidget {
           OutlinedButton.icon(
             icon: const Icon(Icons.logout),
             label: Text(l.signOut),
-            onPressed: () => ref.read(supabaseProvider).auth.signOut(),
+            onPressed: () => ref.read(backendProvider).auth.signOut(),
           ),
           const SizedBox(height: 24),
           TextButton.icon(
@@ -497,20 +496,12 @@ class _ProfileTab extends ConsumerWidget {
       ),
     );
     if (yes != true) return;
-    final db = ref.read(supabaseProvider);
+    final backend = ref.read(backendProvider);
     try {
-      final res = await db.functions.invoke('delete-account');
-      if (res.data is Map && (res.data as Map)['ok'] == true) {
-        await db.auth.signOut();
+      final res = await backend.call('deleteAccount');
+      if (res is Map && res['ok'] == true) {
+        await backend.auth.signOut();
         if (context.mounted) showSnack(context, l.accountDeleted);
-      }
-    } on FunctionException catch (e) {
-      final code = e.details is Map ? (e.details as Map)['error'] : null;
-      if (context.mounted) {
-        showSnack(
-          context,
-          code == 'LOKMA_OPEN_ORDERS' ? l.errOpenOrders : l.errGeneric,
-        );
       }
     } catch (e) {
       if (context.mounted) showSnack(context, friendlyError(e, l));

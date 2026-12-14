@@ -184,7 +184,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get errConfig =>
-      'האפליקציה לא מחוברת לשרת. הריצו עם SUPABASE_URL ו-SUPABASE_ANON_KEY';
+      'האפליקציה לא מחוברת ל-Firebase. הריצו עם env.json (ראו README)';
 
   @override
   String get kitchenSetupTitle => 'פתיחת מטבח';
@@ -1217,7 +1217,10 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
-  String get otpLocked => 'יותר מדי ניסיונות. נסו שוב בעוד שעה.';
+  String get otpLocked => 'יותר מדי ניסיונות. בקשו קוד חדש בעוד כמה דקות.';
+
+  @override
+  String get otpTooSoon => 'חכו רגע לפני שמבקשים קוד חדש';
 
   @override
   String resendIn(int seconds) {

@@ -114,7 +114,7 @@ class LokmaApp extends ConsumerWidget {
   }
 }
 
-/// Shown when the app was built without Supabase settings.
+/// Shown when the app was built without Firebase settings (env.json).
 class ConfigErrorApp extends StatelessWidget {
   const ConfigErrorApp({super.key});
 

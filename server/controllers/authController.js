@@ -1,27 +1,27 @@
 import User from "../models/userModel.js";
 import { fail } from "../middleware/errors.js";
 import { issueToken } from "../middleware/auth.js";
-import { normalizePhone, sendCode, verifyCode } from "../services/otp.js";
+import { normalizeEmail, sendCode, verifyCode } from "../services/otp.js";
 
-const adminPhones = () =>
-  new Set(String(process.env.ADMIN_PHONES ?? "").split(",").map((p) => p.trim()).filter(Boolean));
+const adminEmails = () =>
+  new Set(String(process.env.ADMIN_EMAILS ?? "").split(",").map((e) => e.trim().toLowerCase()).filter(Boolean));
 
-// POST /auth/otp/send { phone }
+// POST /auth/otp/send { email }
 export const sendOtp = async (req, res) => {
-  const phone = normalizePhone(req.body?.phone);
-  if (!phone) fail("LOKMA_BAD_PHONE", 400);
-  const out = await sendCode(phone);
-  res.json({ sent: true, phone, ...out });
+  const email = normalizeEmail(req.body?.email);
+  if (!email) fail("LOKMA_BAD_EMAIL", 400);
+  const out = await sendCode(email);
+  res.json({ sent: true, email, ...out });
 };
 
-// POST /auth/otp/verify { phone, code } → { token, user, isNew }
+// POST /auth/otp/verify { email, code } → { token, user, isNew }
 export const verifyOtp = async (req, res) => {
-  const phone = normalizePhone(req.body?.phone);
-  if (!phone) fail("LOKMA_BAD_PHONE", 400);
-  await verifyCode(phone, req.body?.code);
+  const email = normalizeEmail(req.body?.email);
+  if (!email) fail("LOKMA_BAD_EMAIL", 400);
+  await verifyCode(email, req.body?.code);
 
-  let user = await User.findOne({ phone });
+  let user = await User.findOne({ email });
   const isNew = !user;
-  if (!user) user = await User.create({ phone, isAdmin: adminPhones().has(phone) });
+  if (!user) user = await User.create({ email, isAdmin: adminEmails().has(email) });
   res.json({ token: issueToken(user), user, isNew });
 };

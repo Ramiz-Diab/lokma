@@ -10,7 +10,7 @@ import '../../data/social.dart';
 import '../../l10n/app_localizations.dart';
 
 final socialRepositoryProvider = Provider<SocialRepository>(
-  (ref) => SocialRepository(ref.watch(supabaseProvider)),
+  (ref) => SocialRepository(ref.watch(backendProvider)),
 );
 
 final _messagesProvider = StreamProvider.autoDispose

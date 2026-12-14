@@ -4,7 +4,10 @@ import 'package:lokma/app.dart';
 import 'package:lokma/core/errors.dart';
 import 'package:lokma/core/format.dart';
 import 'package:lokma/l10n/app_localizations.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:cloud_functions/cloud_functions.dart';
+import 'package:lokma/data/models.dart';
+import 'package:lokma/data/orders.dart';
+import 'package:lokma/features/auth/login_screens.dart';
 
 void main() {
   group('normalizeEmail', () {
@@ -60,14 +63,20 @@ void main() {
       final l = await AppLocalizations.delegate.load(const Locale('ar'));
       expect(
         friendlyError(
-          const PostgrestException(message: 'LOKMA_SOLD_OUT:x:0'),
+          FirebaseFunctionsException(
+            code: 'failed-precondition',
+            message: 'LOKMA_SOLD_OUT:x:0',
+          ),
           l,
         ),
         l.errSoldOut,
       );
       expect(
         friendlyError(
-          const PostgrestException(message: 'LOKMA_BELOW_SOLD:4'),
+          FirebaseFunctionsException(
+            code: 'failed-precondition',
+            message: 'LOKMA_BELOW_SOLD:4',
+          ),
           l,
         ),
         l.errBelowSold('4'),
@@ -86,6 +95,70 @@ void main() {
   testWidgets('unconfigured build shows a clear setup message', (tester) async {
     await tester.pumpWidget(const ConfigErrorApp());
     await tester.pumpAndSettle();
-    expect(find.textContaining('SUPABASE_URL'), findsOneWidget);
+    expect(find.textContaining('Firebase'), findsOneWidget);
+  });
+
+  group('Firebase data', () {
+    test('a dish reads its portions from the Firestore days map', () {
+      final d = Dish.fromJson({
+        'id': 'd1',
+        'kitchen_id': 'k1',
+        'name': 'مقلوبة',
+        'price_agorot': 4500,
+        'tags': ['chicken'],
+        'allergens': ['tree_nuts'],
+        'allergens_confirmed_at': '2026-12-14T08:00:00.000Z',
+        'is_active': true,
+        'days': {
+          '2026-12-15': {'total': 5, 'left': 2},
+          '2026-12-14': {'total': 3, 'left': 0},
+        },
+      });
+      expect(d.days.map((x) => dbDate(x.day)), ['2026-12-14', '2026-12-15']);
+      expect(d.dayOf(DateTime(2026, 12, 15))!.sold, 3);
+      expect(d.allergens, {Allergen.treeNuts});
+      expect(d.allergensConfirmed, isTrue);
+    });
+
+    test('an order reads the shape placeOrder returns', () {
+      final o = LokmaOrder.fromJson({
+        'id': 'o1',
+        'number': 7,
+        'customer_id': 'c1',
+        'customer_name': 'سامي',
+        'kitchen_id': 'k1',
+        'kitchen_name': 'مطبخ أم جريس',
+        'for_day': '2026-12-14',
+        'fulfilment': 'pickup',
+        'delivery_address': null,
+        'note': '',
+        'status': 'picked_up',
+        'subtotal_agorot': 9000,
+        'delivery_fee_agorot': 0,
+        'total_agorot': 9000,
+        'created_at': '2026-12-14T08:00:00.000Z',
+        'items': [
+          {
+            'dish_id': 'd1',
+            'dish_name': 'مقلوبة',
+            'qty': 2,
+            'unit_price_agorot': 4500,
+          },
+        ],
+      });
+      expect(o.kitchenName, 'مطبخ أم جريس');
+      expect(o.status, OrderStatus.pickedUp);
+      expect(o.items.single.qty, 2);
+    });
+
+    test('sign-in code errors are translated', () async {
+      final l = await AppLocalizations.delegate.load(const Locale('en'));
+      FirebaseFunctionsException err(String m) =>
+          FirebaseFunctionsException(code: 'failed-precondition', message: m);
+      expect(codeError(err('LOKMA_CODE_WRONG:3'), l), l.otpWrongLeft(3));
+      expect(codeError(err('LOKMA_CODE_LOCKED'), l), l.otpLocked);
+      expect(codeError(err('LOKMA_TOO_SOON'), l), l.otpTooSoon);
+      expect(codeError(err('LOKMA_BAD_EMAIL'), l), l.emailInvalid);
+    });
   });
 }

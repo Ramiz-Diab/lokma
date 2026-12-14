@@ -6,11 +6,11 @@ import '../../data/models.dart';
 import '../../data/orders.dart';
 
 final catalogRepositoryProvider = Provider<CatalogRepository>(
-  (ref) => CatalogRepository(ref.watch(supabaseProvider)),
+  (ref) => CatalogRepository(ref.watch(backendProvider)),
 );
 
 final orderRepositoryProvider = Provider<OrderRepository>(
-  (ref) => OrderRepository(ref.watch(supabaseProvider)),
+  (ref) => OrderRepository(ref.watch(backendProvider)),
 );
 
 /// Which day the customer is browsing (0 = today .. 6).

@@ -1,4 +1,4 @@
-import 'package:supabase_flutter/supabase_flutter.dart';
+import '../core/backend.dart';
 
 import 'models.dart';
 
@@ -42,14 +42,15 @@ class ProblemReport {
   factory ProblemReport.fromJson(Map<String, dynamic> j) => ProblemReport(
     id: j['id'] as String,
     orderId: j['order_id'] as String?,
-    orderNumber: ((j['orders'] as Map<String, dynamic>?)?['number'] as num?)
-        ?.toInt(),
-    kitchenName: (j['kitchens'] as Map<String, dynamic>?)?['name'] as String?,
+    orderNumber: (j['order_number'] as num?)?.toInt(),
+    kitchenName: j['kitchen_name'] as String?,
     reason: ReportReason.fromDb(j['reason'] as String),
     body: (j['body'] as String?) ?? '',
     resolved: j['status'] == 'resolved',
     adminNote: (j['admin_note'] as String?) ?? '',
-    createdAt: DateTime.parse(j['created_at'] as String),
+    createdAt: j['created_at'] == null
+        ? DateTime.now()
+        : DateTime.parse(j['created_at'] as String),
   );
 }
 
@@ -112,24 +113,20 @@ class AdminKitchen {
 }
 
 class AdminRepository {
-  final SupabaseClient _db;
-  AdminRepository(this._db);
+  final Backend _b;
+  AdminRepository(this._b);
 
   /// Any signed-in party of an order can report a problem with it.
   Future<void> report(String orderId, ReportReason reason, String body) async {
-    await _db.rpc(
-      'submit_report',
-      params: {
-        'p_order_id': orderId,
-        'p_reason': reason.db,
-        'p_body': body.trim(),
-      },
-    );
+    await _b.call('submitReport', {
+      'order_id': orderId,
+      'reason': reason.db,
+      'body': body.trim(),
+    });
   }
 
   Future<AdminOverview> overview() async {
-    final rows = await _db.rpc('admin_overview') as List;
-    final r = rows.first as Map<String, dynamic>;
+    final r = await _b.call('adminOverview') as Map<String, dynamic>;
     int n(String k) => (r[k] as num).toInt();
     return AdminOverview(
       n('pending_kitchens'),
@@ -142,54 +139,44 @@ class AdminRepository {
   }
 
   Future<List<AdminKitchen>> kitchens() async {
-    final rows = await _db
-        .from('kitchens')
-        .select('*, kitchen_private(address), dishes(count)')
-        .order('created_at', ascending: false);
-    return rows.map((r) {
-      final priv = r['kitchen_private'];
-      final address = priv is Map
-          ? priv['address'] as String?
-          : (priv is List && priv.isNotEmpty
-                ? priv.first['address'] as String?
-                : null);
-      final dishes = r['dishes'];
-      final count = dishes is List && dishes.isNotEmpty
-          ? (dishes.first['count'] as num).toInt()
-          : 0;
-      return AdminKitchen(Kitchen.fromJson(r), address, count);
+    final rows = await _b.call('adminKitchens') as List;
+    return rows.map((e) {
+      final r = e as Map<String, dynamic>;
+      return AdminKitchen(
+        Kitchen.fromJson(r['kitchen'] as Map<String, dynamic>),
+        r['address'] as String?,
+        (r['dish_count'] as num).toInt(),
+      );
     }).toList();
   }
 
   Future<void> setKitchenStatus(String kitchenId, KitchenStatus status) async {
-    await _db.rpc(
-      'admin_set_kitchen_status',
-      params: {'p_kitchen_id': kitchenId, 'p_status': status.name},
-    );
+    await _b.call('adminSetKitchenStatus', {
+      'kitchen_id': kitchenId,
+      'status': status.name,
+    });
   }
 
+  /// Admins read reports straight from Firestore (the rules allow it).
   Future<List<ProblemReport>> reports({bool includeResolved = false}) async {
-    var q = _db.from('reports').select('*, orders(number), kitchens(name)');
-    if (!includeResolved) q = q.eq('status', 'open');
-    final rows = await q.order('created_at', ascending: false).limit(200);
-    return rows.map(ProblemReport.fromJson).toList();
+    var q = _b.db.collection('reports').orderBy('created_at', descending: true);
+    if (!includeResolved) q = q.where('status', isEqualTo: 'open');
+    final snap = await q.limit(200).get();
+    return snap.docs.map((d) => ProblemReport.fromJson(docJson(d))).toList();
   }
 
   Future<void> resolve(String reportId, String note) async {
-    await _db.rpc(
-      'admin_resolve_report',
-      params: {'p_report_id': reportId, 'p_note': note.trim()},
-    );
+    await _b.call('adminResolveReport', {
+      'report_id': reportId,
+      'note': note.trim(),
+    });
   }
 
   Future<List<StatementRow>> statement(DateTime month, {int feeBps = 0}) async {
-    final rows = await _db.rpc(
-      'admin_monthly_statement',
-      params: {
-        'p_month': dbDate(DateTime(month.year, month.month)),
-        'p_fee_bps': feeBps,
-      },
-    ) as List;
+    final rows = await _b.call('adminMonthlyStatement', {
+      'month': dbDate(DateTime(month.year, month.month)),
+      'fee_bps': feeBps,
+    }) as List;
     return rows
         .map((r) => StatementRow.fromJson(r as Map<String, dynamic>))
         .toList();

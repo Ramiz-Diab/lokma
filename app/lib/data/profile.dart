@@ -1,5 +1,6 @@
-import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
+import '../core/backend.dart';
 import 'models.dart';
 
 class Profile {
@@ -38,16 +39,28 @@ class Profile {
 }
 
 class ProfileRepository {
-  final SupabaseClient _db;
-  ProfileRepository(this._db);
+  final Backend _b;
+  ProfileRepository(this._b);
 
+  DocumentReference<Map<String, dynamic>> _doc(String id) =>
+      _b.db.doc('profiles/$id');
+
+  /// The user's profile. A first sign-in creates an empty one (the app then
+  /// shows onboarding to fill in the name).
   Future<Profile?> fetch(String userId) async {
-    final row = await _db
-        .from('profiles')
-        .select()
-        .eq('id', userId)
-        .maybeSingle();
-    return row == null ? null : Profile.fromJson(row);
+    final ref = _doc(userId);
+    var snap = await ref.get();
+    if (!snap.exists && userId == _b.uid) {
+      await ref.set({
+        'full_name': '',
+        'locale': 'ar',
+        'town': null,
+        'avoid_allergens': <String>[],
+        'created_at': FieldValue.serverTimestamp(),
+      });
+      snap = await ref.get();
+    }
+    return snap.exists ? Profile.fromJson(docJson(snap)) : null;
   }
 
   Future<void> update(
@@ -64,6 +77,6 @@ class ProfileRepository {
       'avoid_allergens': ?avoidAllergens?.map((a) => a.db).toList(),
     };
     if (patch.isEmpty) return;
-    await _db.from('profiles').update(patch).eq('id', userId);
+    await _doc(userId).update(patch);
   }
 }

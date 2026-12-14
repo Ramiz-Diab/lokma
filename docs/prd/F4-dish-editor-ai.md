@@ -6,7 +6,7 @@
 |---|---|
 | **מוצר** | לוקמה (Lokma), שוק אוכל ביתי בנצרת והסביבה |
 | **אחראי/ת אפיון ופיתוח** | {{STUDENT_B}} |
-| **גרסה ותאריך** | 1.0 · 13.12.2026 |
+| **גרסה ותאריך** | 1.1 · 14.12.2026 (מימוש השרת עבר ל-Firebase) |
 | **סטטוס** | ממומש, מוגש בספרינט 01 |
 | **מזהים** | FR-401 עד FR-409 · US-401 עד US-405 |
 | **מסך** | S-10 מנה חדשה / עריכת מנה (מתוך "המטבח שלי") |
@@ -116,8 +116,10 @@
 - הטופס, כפתור ה-AI, ביטול האישור, בדיקות שדות (FR-401 עד FR-409): `app/lib/features/kitchen/dish_edit_screen.dart`
 - קריאה לשירות ה-AI: `app/lib/data/ai.dart`
 - שמירה והעלאת תמונה: `app/lib/data/kitchen_repository.dart`
-- כללי הטיוטה, איחוד אלרגנים והגבלת טווח המחיר (FR-403): `supabase/functions/_shared/rules.ts` (draftRules, clampRange)
-- הכלל "לא מוצג בלי אישור" בשרת: `supabase/migrations/`
+- כללי הטיוטה, איחוד אלרגנים והגבלת טווח המחיר (FR-403): `firebase/functions/src/rules.ts` (draftRules, suggestAllergens, clampRange)
+- הכלל "לא מוצג בלי אישור" בשרת: Cloud Function `saveDish` ב-`firebase/functions/src/kitchens.ts` ו-`isPublicDish` ב-`firebase/functions/src/common.ts`; הרשאות קריאה ב-`firebase/firestore.rules`
+- העלאת תמונה: Cloud Function `photoUploadTicket` ב-`firebase/functions/src/photos.ts`
+- בדיקות: `firebase/functions/test/functions.test.mjs`, `firebase/functions/test/security.test.mjs`
 
 ## 11. מקורות
 - תרגול 1 ותרגול 2 בקורס (בעיקר "התנהגות ה-AI" ו"שום דבר לא נשמר בלי אישור").

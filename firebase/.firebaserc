@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "demo-lokma",
+    "prod": "lokma-31c69"
+  }
+}

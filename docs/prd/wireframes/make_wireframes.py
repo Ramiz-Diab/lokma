@@ -1,183 +1,284 @@
-"""Draws the grey wireframes for the feature PRDs (docs/prd/F*.md).
+"""Draws the wireframes for the feature PRDs (docs/prd/F*.md) in the app's own look.
 
-Run: python docs/prd/wireframes/make_wireframes.py
-Each phone is 300x600. Text is Hebrew, right-aligned (RTL).
+Run: python docs/prd/wireframes/make_wireframes.py   (needs Pillow for the photos)
+
+Colours come from app/lib/core/theme.dart (LokmaColors): white ground, near-black
+buttons, one orange accent, peach for anything the AI says. Dish photos are the
+demo photos in scripts/demo-photos (credits in CREDITS.md there), shrunk and
+embedded so each SVG stands alone. Text is Hebrew, right-aligned (RTL).
+The PDF (build_pdf.py) loads IBM Plex from app/assets/fonts; on its own an SVG
+falls back to Arial. Each phone is 300x600.
 """
+import base64
+import io
 from pathlib import Path
 from xml.sax.saxutils import escape
 
+from PIL import Image
+
 OUT = Path(__file__).parent
+PHOTOS = OUT.parents[2] / "scripts" / "demo-photos"
 W, H = 300, 600
-INK, MID, LIGHT, LINE = "#222", "#777", "#eee", "#999"
-FONT = "font-family='Arial, sans-serif'"
+
+# LokmaColors (app/lib/core/theme.dart)
+INK = "#141414"
+ACCENT = "#EA580C"
+ACCENT_DEEP = "#C2410C"
+AI_TINT = "#FFE8D4"
+AI_SOFT = "#FFF1E6"
+AI_INK = "#7C2D12"
+MUTED = "#5C5C5C"
+LINE = "#E3E3E3"
+FIELD = "#FAFAFA"
+CHIP = "#F2F2F2"
+PANEL = "#F7F7F7"
+SAFE, SAFE_TINT, SAFE_INK = "#067647", "#ECFDF3", "#05603A"
+WARN, WARN_TINT, WARN_LINE, WARN_INK = "#B42318", "#FEF0EF", "#F8C9C4", "#912018"
+FONT = "font-family=\"'IBM Plex Sans Hebrew', 'IBM Plex Sans Arabic', Arial, sans-serif\""
+
+_photo_cache: dict[str, str] = {}
+
+
+def photo_uri(name: str) -> str:
+    """A small JPEG of a demo photo as a data URI (about 10 KB)."""
+    if name not in _photo_cache:
+        im = Image.open(PHOTOS / f"{name}.jpg").convert("RGB")
+        im.thumbnail((260, 260))
+        buf = io.BytesIO()
+        im.save(buf, "JPEG", quality=72, optimize=True)
+        _photo_cache[name] = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+    return _photo_cache[name]
 
 
 class Phone:
-    def __init__(self, x=0, title=""):
-        self.x, self.parts = x, []
-        self.rect(0, 0, W, H, r=28, fill="#fff", stroke=INK, sw=2)
-        self.rect(0, 0, W, 44, r=0, fill=LIGHT, stroke="none")
-        self.text(W - 16, 28, title, size=15, bold=True)
+    _clip = 0
 
-    def rect(self, x, y, w, h, r=8, fill="#fff", stroke=LINE, sw=1, dash=False):
+    def __init__(self, x=0, title="", back=False):
+        self.x, self.parts = x, []
+        self.rect(0, 0, W, H, r=30, fill="#fff", stroke="#D4D4D4", sw=1.5)
+        self.text(W - 18, 32, title, size=16, bold=True)
+        if back:
+            self.text(18, 32, "→", size=16, anchor="start")
+        self.line(0, 46, W, 46)
+
+    # -- primitives ---------------------------------------------------------
+    def rect(self, x, y, w, h, r=12, fill="#fff", stroke=LINE, sw=1, dash=False, shadow=False):
         d = " stroke-dasharray='5 4'" if dash else ""
+        s = " filter='url(#sh)'" if shadow else ""
         self.parts.append(
             f"<rect x='{self.x + x}' y='{y}' width='{w}' height='{h}' rx='{r}' "
-            f"fill='{fill}' stroke='{stroke}' stroke-width='{sw}'{d}/>"
+            f"fill='{fill}' stroke='{stroke}' stroke-width='{sw}'{d}{s}/>"
         )
 
-    def text(self, x, y, s, size=12, bold=False, color=INK, anchor="end"):
-        b = " font-weight='bold'" if bold else ""
+    def line(self, x1, y1, x2, y2, color=LINE):
+        self.parts.append(f"<line x1='{self.x + x1}' y1='{y1}' x2='{self.x + x2}' y2='{y2}' stroke='{color}'/>")
+
+    def text(self, x, y, s, size=12, bold=False, color=INK, anchor="end", weight=None):
+        w = weight or ("700" if bold else "400")
         # With direction='rtl', SVG reads start/end from the right: flip them so
         # "end" keeps meaning "the text ends at x" (right-aligned Hebrew).
         anchor = {"end": "start", "start": "end"}.get(anchor, anchor)
         self.parts.append(
-            f"<text x='{self.x + x}' y='{y}' font-size='{size}' fill='{color}' "
-            f"text-anchor='{anchor}' direction='rtl' {FONT}{b}>{escape(s)}</text>"
+            f"<text x='{self.x + x}' y='{y}' font-size='{size}' fill='{color}' font-weight='{w}' "
+            f"text-anchor='{anchor}' direction='rtl' {FONT}>{escape(s)}</text>"
         )
 
-    def button(self, x, y, w, h, label, filled=True):
-        self.rect(x, y, w, h, r=h / 2, fill=MID if filled else "#fff", stroke=INK if not filled else MID)
-        self.text(x + w / 2, y + h / 2 + 4, label, size=12, bold=True,
-                  color="#fff" if filled else INK, anchor="middle")
+    # -- app widgets --------------------------------------------------------
+    def card(self, x, y, w, h, r=14, stroke=LINE, sw=1):
+        self.rect(x, y, w, h, r=r, stroke=stroke, sw=sw, shadow=True)
 
-    def image(self, x, y, w, h):
-        self.rect(x, y, w, h, r=6, fill=LIGHT)
+    def button(self, x, y, w, h, label, kind="primary", size=12):
+        fill, stroke, color = {
+            "primary": (INK, INK, "#fff"),
+            "outline": ("#fff", LINE, INK),
+            "ai": (AI_TINT, AI_TINT, AI_INK),
+            "safe": (SAFE_TINT, SAFE_TINT, SAFE_INK),
+            "warn": ("#fff", WARN_LINE, WARN_INK),
+        }[kind]
+        self.rect(x, y, w, h, r=h / 2, fill=fill, stroke=stroke)
+        self.text(x + w / 2, y + h / 2 + size / 3 + 1, label, size=size, bold=True, color=color, anchor="middle")
+
+    def chip(self, x, y, w, label, on=False, h=24, ai=False):
+        if ai:
+            self.rect(x, y, w, h, r=h / 2, fill=AI_SOFT, stroke=AI_TINT)
+            color = AI_INK
+        else:
+            self.rect(x, y, w, h, r=h / 2, fill=INK if on else CHIP, stroke=INK if on else CHIP)
+            color = "#fff" if on else INK
+        self.text(x + w / 2, y + h / 2 + 4, label, size=11, weight="600", color=color, anchor="middle")
+
+    def field(self, x, y, w, h, label, value=""):
+        self.rect(x, y, w, h, r=10, fill=FIELD)
+        if value:
+            self.text(x + w - 12, y + 14, label, size=9, color=MUTED)
+            self.text(x + w - 12, y + h - 9, value, size=12)
+        else:
+            self.text(x + w - 12, y + h / 2 + 4, label, color=MUTED)
+
+    def photo(self, x, y, w, h, name, r=10):
+        Phone._clip += 1
+        cid = f"c{Phone._clip}"
+        X = self.x + x
         self.parts.append(
-            f"<path d='M{self.x + x} {y} L{self.x + x + w} {y + h} M{self.x + x + w} {y} L{self.x + x} {y + h}' "
-            f"stroke='#ccc'/>"
+            f"<clipPath id='{cid}'><rect x='{X}' y='{y}' width='{w}' height='{h}' rx='{r}'/></clipPath>"
+            f"<image href='{photo_uri(name)}' x='{X}' y='{y}' width='{w}' height='{h}' "
+            f"preserveAspectRatio='xMidYMid slice' clip-path='url(#{cid})'/>"
         )
+
+    def nav(self, active=0):
+        self.line(0, 548, W, 548)
+        for i, label in enumerate(["בית", "שאל AI", "ההזמנות שלי", "חשבון"]):
+            cx = W - 38 - i * 75
+            color = ACCENT if i == active else MUTED
+            self.parts.append(f"<circle cx='{self.x + cx}' cy='566' r='6' fill='none' stroke='{color}' stroke-width='1.6'/>")
+            self.text(cx, 588, label, size=9, weight="600" if i == active else "400", color=color, anchor="middle")
 
     def svg(self):
         return "".join(self.parts)
 
 
+def defs(uid: str) -> str:
+    return (f"<defs><filter id='sh-{uid}' x='-10%' y='-10%' width='120%' height='130%'>"
+            "<feDropShadow dx='0' dy='2' stdDeviation='3' flood-color='#000' flood-opacity='0.07'/></filter>"
+            f"<marker id='ar-{uid}' markerWidth='10' markerHeight='8' refX='9' refY='4' orient='auto'>"
+            f"<path d='M0,0 L10,4 L0,8 z' fill='{MUTED}'/></marker></defs>")
+
+
 def save(name, phones, width=None, caption=""):
+    """Writes one SVG. Ids get the file name in them: the PDF puts all SVGs in one page."""
+    uid = name.split(".")[0]
     width = width or max(p.x for p in phones) + W + 10
     h = H + (30 if caption else 10)
     body = "".join(p.svg() for p in phones)
-    cap = (f"<text x='{width / 2}' y='{H + 22}' font-size='12' fill='{MID}' text-anchor='middle' "
+    body = body.replace("url(#sh)", f"url(#sh-{uid})").replace("id='c", f"id='{uid}-c").replace("url(#c", f"url(#{uid}-c")
+    cap = (f"<text x='{width / 2}' y='{H + 22}' font-size='12' fill='{MUTED}' text-anchor='middle' "
            f"direction='rtl' {FONT}>{escape(caption)}</text>") if caption else ""
     (OUT / name).write_text(
         f"<svg xmlns='http://www.w3.org/2000/svg' width='{width}' height='{h}' viewBox='-5 -5 {width + 5} {h + 5}'>"
-        f"{body}{cap}</svg>", encoding="utf-8")
+        f"{defs(uid)}{body}{cap}</svg>", encoding="utf-8")
 
 
 # F1: Ask AI ------------------------------------------------------------------
 p = Phone(title="שאל AI")
-p.text(284, 66, "כל תשובה נבדקת מול: גלוטן.", color=MID)
-p.rect(110, 80, 174, 36, r=14, fill=MID, stroke="none")
-p.text(274, 103, "משהו קליל עד 40 שקל", color="#fff")
-p.rect(16, 126, 268, 70, r=12, fill=LIGHT)
-p.text(272, 146, "הבנתי שמחפשים:", bold=True)
+p.rect(16, 58, 268, 26, r=13, fill=SAFE_TINT, stroke=SAFE_TINT)
+p.text(272, 75, "✓ כל תשובה נבדקת מול: גלוטן.", size=11, color=SAFE_INK)
+p.rect(118, 94, 166, 34, r=17, fill=INK, stroke=INK)
+p.text(272, 116, "משהו קליל עד 40 שקל", color="#fff")
+p.rect(16, 138, 268, 64, r=14, fill=AI_TINT, stroke=AI_TINT)
+p.text(272, 158, "✦ הבנתי שמחפשים:", bold=True, color=AI_INK)
 for i, t in enumerate(["עד 40 ₪", "קליל", "בלי גלוטן"]):
-    p.rect(196 - i * 80, 158, 72, 24, r=12)
-    p.text(232 - i * 80, 175, t, anchor="middle")
-p.rect(16, 204, 268, 26, r=6, dash=True)
-p.text(272, 222, "הסתרתי 2 מנות עם גלוטן", size=11, color=MID)
-p.text(284, 250, "מצאתי 3 מנות", bold=True)
-for i in range(3):
-    y = 260 + i * 78
-    p.rect(16, y, 268, 58)
-    p.image(24, y + 6, 46, 46)
-    p.text(272, y + 22, f"שם מנה {i + 1}", bold=True)
-    p.text(272, y + 42, "מטבח · ₪35 · נשארו 4", size=11, color=MID)
-    p.text(272, y + 72, "✓ 35 ₪ בתקציב · קליל", size=10, color=MID)
+    p.chip(206 - i * 78, 168, 70, t, ai=True)
+p.text(284, 222, "הסתרתי 2 מנות עם גלוטן, כי אתה נמנע מזה.", size=10, color=MUTED)
+p.text(284, 244, "מצאתי 3 מנות", bold=True)
+results = [("fattoush", "פתוש", "בית הסת' האלה", 32, 5, "קליל"),
+           ("lentil_soup", "מרק עדשים", "מטבח אום ג'ריס", 28, 4, "קליל · צמחוני"),
+           ("warak_enab", "עלי גפן", "מטבח אום ג'ריס", 38, 3, "צמחוני")]
+for i, (ph, name, kit, price, left, why) in enumerate(results):
+    y = 254 + i * 80
+    p.card(16, y, 268, 72)
+    p.photo(24, y + 8, 56, 56, ph)
+    p.text(272, y + 22, name, bold=True)
+    p.text(272, y + 40, f"{kit} · ₪{price} · נשארו {left}", size=10, color=MUTED)
+    p.text(272, y + 60, f"✓ {price} ₪ בתקציב · {why}", size=10, weight="600", color=SAFE)
 for i, t in enumerate(["קליל ובריא", "ביתי ומשביע", "מתוק בלי אגוזים"]):
-    p.button(196 - i * 90, 500, 84, 28, t, filled=False)
-p.rect(70, 540, 214, 44, r=22)
-p.text(270, 567, "כתבו כמו שמדברים עם חבר", color=MID)
+    p.chip(196 - i * 90, 500, 84, t, ai=True, h=28)
+p.rect(70, 540, 214, 44, r=22, fill=FIELD)
+p.text(270, 567, "כתבו כמו שמדברים עם חבר", color=MUTED)
 p.button(16, 540, 46, 44, "➤")
 save("f1-ai-search.svg", [p])
 
 # F2: Cart --------------------------------------------------------------------
-p = Phone(title="הסל שלך")
-p.text(284, 68, "ממטבח אם ג'ריס · מחר", color=MID)
-p.rect(16, 80, 268, 44, r=8, dash=True)
-p.text(272, 107, "מנה X: יש בו שומשום", size=11, bold=True)
-p.button(24, 92, 90, 22, "להסיר מהסל", filled=False)
-for i in range(2):
-    y = 134 + i * 60
-    p.rect(16, y, 268, 50)
-    p.text(272, y + 20, f"מנה {i + 1}", bold=True)
-    p.text(272, y + 38, "₪55", size=11, color=MID)
-    p.button(24, y + 13, 24, 24, "+", filled=False)
-    p.text(64, y + 30, "1", anchor="middle")
-    p.button(80, y + 13, 24, 24, "−", filled=False)
-p.text(284, 274, "איך לקבל?", bold=True)
-p.button(150, 284, 134, 32, "איסוף מהמטבח")
-p.button(16, 284, 128, 32, "משלוח (+15 ₪)", filled=False)
-p.rect(16, 326, 268, 38)
-p.text(272, 350, "כתובת למשלוח", color=MID)
-p.rect(16, 372, 268, 38)
-p.text(272, 396, "הערה למטבח (לא חובה)", color=MID)
-for i, (a, b) in enumerate([("אוכל", "₪110"), ("משלוח", "₪0"), ('סה"כ', "₪110")]):
-    p.text(272, 436 + i * 22, a, bold=(i == 2))
-    p.text(28, 436 + i * 22, b, bold=(i == 2), anchor="start")
-p.text(284, 516, "תשלום במזומן או ב-Bit באיסוף", size=11, color=MID)
-p.button(16, 536, 268, 48, "הזמנה · ₪110")
+p = Phone(title="הסל שלך", back=True)
+p.text(284, 70, "ממטבח אום ג'ריס · מחר", color=MUTED)
+p.rect(16, 80, 268, 46, r=12, fill=WARN_TINT, stroke=WARN_LINE)
+p.text(272, 99, "מסחן: יש בו אגוזי עץ,", size=11, bold=True, color=WARN_INK)
+p.text(272, 116, "שאתה נמנע מהם.", size=11, color=WARN_INK)
+p.button(24, 92, 86, 24, "להסיר מהסל", kind="warn", size=11)
+for i, (ph, name, price) in enumerate([("maqluba", "מקלובה עם עוף", 55), ("musakhan", "מסחן", 60)]):
+    y = 136 + i * 62
+    p.card(16, y, 268, 54)
+    p.photo(240, y + 7, 40, 40, ph, r=8)
+    p.text(230, y + 22, name, bold=True)
+    p.text(230, y + 40, f"₪{price}", size=11, color=MUTED)
+    p.button(24, y + 15, 24, 24, "+", kind="outline")
+    p.text(64, y + 31, "1", bold=True, anchor="middle")
+    p.button(80, y + 15, 24, 24, "−", kind="outline")
+p.text(284, 278, "איך לקבל?", bold=True)
+p.button(150, 288, 134, 32, "איסוף מהמטבח")
+p.button(16, 288, 128, 32, "משלוח (+15 ₪)", kind="outline")
+p.field(16, 330, 268, 38, "כתובת למשלוח")
+p.field(16, 376, 268, 38, "הערה למטבח (לא חובה)")
+p.rect(16, 422, 268, 78, r=12, fill=PANEL, stroke=PANEL)
+for i, (a, b) in enumerate([("אוכל", "₪115"), ("משלוח", "₪0"), ('סה"כ', "₪115")]):
+    p.text(272, 442 + i * 22, a, bold=(i == 2), color=INK if i == 2 else MUTED)
+    p.text(28, 442 + i * 22, b, bold=(i == 2), anchor="start")
+p.text(150, 522, "תשלום במזומן או ב-Bit באיסוף", size=11, color=MUTED, anchor="middle")
+p.button(16, 536, 268, 48, "הזמנה · ₪115", size=14)
 save("f2-cart.svg", [p])
 
 # F3: Nearby kitchens + kitchen page -------------------------------------------
-a = Phone(x=320, title="בית")
-a.text(284, 70, "מטבחים קרובים אליך", size=14, bold=True)
-a.button(16, 56, 90, 24, "נצרת ▾", filled=False)
-for i in range(3):
-    y = 92 + i * 66
-    a.rect(16, y, 268, 56)
-    a.image(228, y + 6, 46, 44)
-    a.text(218, y + 22, f"מטבח {i + 1}", bold=True)
-    a.text(218, y + 42, f"★4.8 · {1.2 + i:.1f} ק״מ · 3 מנות", size=11, color=MID)
-a.text(150, 320, "מצב ריק:", size=11, color=MID, anchor="middle")
-a.rect(16, 330, 268, 70, r=10, dash=True)
-a.text(272, 354, "אין מטבחים פתוחים כרגע ברדיוס 10 ק״מ.", size=11)
-a.button(150, 366, 124, 26, "הרחבה ל־25 ק״מ", filled=False)
-a.text(150, 440, "לחיצה על מטבח ← דף מטבח", size=11, color=MID, anchor="middle")
-b = Phone(x=0, title="דף מטבח")
-b.image(16, 56, 268, 90)
-b.text(284, 170, "מטבח אם ג'ריס", size=16, bold=True)
-b.text(284, 190, "★4.8 (37) · 1.2 ק״מ", color=MID)
-b.text(284, 212, "אוכל ביתי מהמטבח של סבתא...", size=11, color=MID)
-b.text(284, 240, "תפריט", bold=True)
-for i in range(2):
-    y = 250 + i * 64
-    b.rect(16, y, 268, 54)
-    b.image(24, y + 6, 42, 42)
-    b.text(272, y + 22, f"מנה {i + 1}", bold=True)
-    b.text(272, y + 42, "₪45 · נשארו 6", size=11, color=MID)
-b.text(284, 400, "ביקורות", bold=True)
-for i in range(2):
-    y = 410 + i * 56
-    b.rect(16, y, 268, 46)
-    b.text(272, y + 20, "★★★★★", size=11)
-    b.text(272, y + 38, "טעים מאוד!", size=11, color=MID)
-b.button(16, 540, 268, 44, "לסל · 2 מנות · ₪90")
+a = Phone(x=320, title="לוקמה")
+a.text(284, 72, "מטבחים קרובים אליך", size=14, bold=True)
+a.chip(16, 56, 90, "📍 נצרת ▾")
+kitchens = [("maqluba", "מטבח אום ג'ריס", 4.8, 1.2, 4),
+            ("mujaddara", "בית הסת' האלה", 4.6, 2.4, 4),
+            ("knafeh", "חלוויאת סמא", 4.9, 3.1, 2)]
+for i, (ph, name, rating, km, n) in enumerate(kitchens):
+    y = 90 + i * 70
+    a.card(16, y, 268, 60)
+    a.photo(228, y + 7, 46, 46, ph)
+    a.text(218, y + 25, name, bold=True)
+    a.text(218, y + 45, f"★{rating} · {km} ק״מ · {n} מנות", size=11, color=MUTED)
+a.text(150, 326, "מצב ריק:", size=11, color=MUTED, anchor="middle")
+a.rect(16, 336, 268, 78, r=14, fill=PANEL, stroke=LINE, dash=True)
+a.text(150, 362, "אין מטבחים פתוחים כרגע ברדיוס 10 ק״מ.", size=11, anchor="middle")
+a.button(88, 374, 124, 28, "הרחבה ל־25 ק״מ", kind="outline", size=11)
+a.text(150, 446, "לחיצה על מטבח ← דף מטבח", size=11, color=ACCENT_DEEP, anchor="middle")
+a.nav(active=0)
+b = Phone(x=0, title="דף מטבח", back=True)
+b.photo(16, 56, 268, 96, "maqluba", r=14)
+b.text(284, 176, "מטבח אום ג'ריס", size=16, bold=True)
+b.text(284, 196, "★4.8 (37) · 1.2 ק״מ", color=MUTED)
+b.text(284, 216, "אוכל ביתי מהמטבח של סבתא, כל יום משהו אחר.", size=10, color=MUTED)
+b.text(284, 242, "תפריט היום", bold=True)
+for i, (ph, name, price, left) in enumerate([("maqluba", "מקלובה עם עוף", 55, 6), ("mujaddara", "מג'דרה", 40, 4)]):
+    y = 252 + i * 64
+    b.card(16, y, 268, 56)
+    b.photo(232, y + 7, 42, 42, ph, r=8)
+    b.text(222, y + 23, name, bold=True)
+    b.text(222, y + 42, f"₪{price} · נשארו {left}", size=11, color=MUTED)
+    b.button(24, y + 16, 26, 26, "+")
+b.text(284, 404, "ביקורות", bold=True)
+for i, (stars, t) in enumerate([("★★★★★", "טעים מאוד, בדיוק כמו בבית!"), ("★★★★☆", "מנות גדולות, היה חם.")]):
+    y = 414 + i * 56
+    b.rect(16, y, 268, 48, r=12, fill=PANEL, stroke=PANEL)
+    b.text(272, y + 20, stars, size=11, color=ACCENT)
+    b.text(272, y + 38, t, size=11, color=MUTED)
+b.button(16, 540, 268, 44, "לסל · 2 מנות · ₪95", size=13)
 save("f3-kitchens.svg", [b, a])
 
 # F4: Dish editor -------------------------------------------------------------
-p = Phone(title="מנה חדשה")
-p.image(16, 54, 268, 70)
-p.text(150, 140, "מנות עם תמונה אמיתית מוזמנות יותר", size=10, color=MID, anchor="middle")
-for i, t in enumerate(["שם המנה", "רכיבים"]):
-    p.rect(16, 150 + i * 44, 268, 36)
-    p.text(272, 173 + i * 44, t, color=MID)
-p.button(16, 240, 268, 32, "✦ תכתוב לי תיאור ותציע מחיר")
-p.rect(16, 280, 268, 48, r=8, dash=True)
-p.text(272, 298, "מחיר מוצע: ₪45–₪60", size=11, bold=True)
-p.text(272, 316, "מנות דומות באזור נמכרות בערך ב-₪50", size=10, color=MID)
-p.rect(16, 336, 268, 46)
-p.text(272, 356, "תיאור", color=MID)
-p.rect(184, 390, 100, 32)
-p.text(272, 411, "מחיר ₪", color=MID)
-p.text(284, 444, "קטגוריות", bold=True)
+p = Phone(title="מנה חדשה", back=True)
+p.photo(16, 54, 268, 60, "maqluba")
+p.text(150, 129, "מנות עם תמונה אמיתית מוזמנות יותר", size=10, color=MUTED, anchor="middle")
+p.field(16, 142, 268, 38, "שם המנה", "מקלובה עם עוף")
+p.field(16, 186, 268, 38, "רכיבים", "אורז, עוף, חציל, שקדים")
+p.button(16, 232, 268, 32, "✦ תכתוב לי תיאור ותציע מחיר", kind="ai")
+p.rect(16, 270, 268, 46, r=12, fill=AI_SOFT, stroke=AI_TINT)
+p.text(272, 288, "מחיר מוצע: ₪45–₪60", size=11, bold=True, color=AI_INK)
+p.text(272, 306, "מנות דומות באזור נמכרות בערך ב-₪50", size=10, color=AI_INK)
+p.field(16, 322, 268, 42, "תיאור", "מקלובה ביתית הפוכה עם עוף וחציל מטוגן...")
+p.field(184, 370, 100, 36, "מחיר ₪", "55")
+p.text(284, 426, "קטגוריות", bold=True)
 for i, t in enumerate(["עוף", "ביתי", "משביע"]):
-    p.button(226 - i * 64, 452, 58, 22, t, filled=(i < 2))
-p.rect(16, 482, 268, 74, r=8, stroke=INK, sw=2)
-p.text(272, 500, "אלרגנים", bold=True)
+    p.chip(226 - i * 64, 434, 58, t, on=(i < 2), h=22)
+p.rect(16, 464, 268, 92, r=12, fill="#fff", stroke=ACCENT, sw=1.5)
+p.text(272, 482, "אלרגנים", bold=True)
+p.text(222, 482, "✦ ה-AI הציע. בדקי ואשרי בעצמך.", size=9, color=AI_INK)
 for i, t in enumerate(["גלוטן", "אגוזים", "חלב", "ביצים"]):
-    p.button(222 - i * 64, 508, 56, 20, t, filled=(i < 2))
-p.rect(256, 536, 14, 14, r=2)
-p.text(248, 548, "אני מאשרת שרשימת האלרגנים נכונה ומלאה", size=10, bold=True)
+    p.chip(222 - i * 64, 492, 56, t, on=(i < 2), h=22)
+p.rect(256, 528, 16, 16, r=4, stroke="#A3A3A3", sw=1.5)
+p.text(248, 541, "אני מאשרת שרשימת האלרגנים נכונה ומלאה", size=10, bold=True)
 p.button(16, 562, 268, 30, "שמירה")
 save("f4-dish-editor.svg", [p])
 
@@ -185,89 +286,95 @@ save("f4-dish-editor.svg", [p])
 parts = []
 
 
-def node(x, y, label, final=False):
-    sw = 3 if final else 1.5
-    parts.append(f"<rect x='{x}' y='{y}' width='120' height='40' rx='20' fill='{LIGHT if final else '#fff'}' "
-                 f"stroke='{INK}' stroke-width='{sw}'/>")
-    parts.append(f"<text x='{x + 60}' y='{y + 25}' font-size='13' text-anchor='middle' direction='rtl' "
-                 f"{FONT} font-weight='bold'>{escape(label)}</text>")
+def node(x, y, label, kind="step"):
+    fill, stroke, color = {
+        "step": ("#fff", INK, INK),
+        "start": (AI_SOFT, ACCENT, ACCENT_DEEP),
+        "done": (SAFE_TINT, SAFE, SAFE_INK),
+        "stop": (WARN_TINT, WARN, WARN_INK),
+    }[kind]
+    sw = 1.5 if kind in ("step", "start") else 2.5
+    parts.append(f"<rect x='{x}' y='{y}' width='120' height='40' rx='20' fill='{fill}' "
+                 f"stroke='{stroke}' stroke-width='{sw}'/>")
+    parts.append(f"<text x='{x + 60}' y='{y + 25}' font-size='13' fill='{color}' text-anchor='middle' direction='rtl' "
+                 f"{FONT} font-weight='700'>{escape(label)}</text>")
 
 
 def arrow(x1, y1, x2, y2, label="", lx=None, ly=None):
-    parts.append(f"<line x1='{x1}' y1='{y1}' x2='{x2}' y2='{y2}' stroke='{INK}' stroke-width='1.5' "
-                 f"marker-end='url(#a)'/>")
+    parts.append(f"<line x1='{x1}' y1='{y1}' x2='{x2}' y2='{y2}' stroke='{MUTED}' stroke-width='1.5' "
+                 f"marker-end='url(#ar-f5-order-states)'/>")
     if label:
         parts.append(f"<text x='{lx if lx is not None else (x1 + x2) / 2}' y='{ly if ly is not None else (y1 + y2) / 2 - 6}' "
-                     f"font-size='11' fill='{MID}' text-anchor='middle' direction='rtl' {FONT}>{escape(label)}</text>")
+                     f"font-size='11' fill='{MUTED}' text-anchor='middle' direction='rtl' {FONT}>{escape(label)}</text>")
 
 
-node(500, 30, "נשלחה")
+node(500, 30, "נשלחה", "start")
 node(500, 150, "אושרה")
 node(500, 270, "מוכנה לאיסוף")
-node(500, 390, "נאספה", final=True)
-node(240, 30, "נדחתה", final=True)
-node(240, 270, "בוטלה", final=True)
-arrow(560, 70, 560, 148, "טבחית: אישור", 610, 112)
-arrow(560, 190, 560, 268, "טבחית: מוכן ✓", 612, 232)
-arrow(560, 310, 560, 388, "טבחית: הלקוח אסף", 620, 352)
+node(500, 390, "נאספה", "done")
+node(240, 30, "נדחתה", "stop")
+node(240, 270, "בוטלה", "stop")
+arrow(560, 70, 560, 148, "טבחית: אישור", 612, 112)
+arrow(560, 190, 560, 268, "טבחית: מוכן ✓", 614, 232)
+arrow(560, 310, 560, 388, "טבחית: הלקוח אסף", 624, 352)
 arrow(498, 50, 362, 50, "טבחית: דחייה")
 arrow(498, 290, 362, 290, "טבחית: הלקוח לא הגיע", 430, 282)
 arrow(510, 180, 340, 270, "טבחית: ביטול", 420, 214)
 arrow(520, 70, 330, 268, "לקוח: ביטול", 395, 150)
-parts.append(f"<text x='300' y='470' font-size='11' fill='{MID}' text-anchor='middle' direction='rtl' {FONT}>"
-             "מסגרת עבה = מצב סיום. מנות חוזרות לתפריט רק בדחייה או בביטול לפני \"מוכנה\".</text>")
+parts.append(f"<text x='360' y='470' font-size='11' fill='{MUTED}' text-anchor='middle' direction='rtl' {FONT}>"
+             "ירוק/אדום = מצב סיום. מנות חוזרות לתפריט רק בדחייה או בביטול לפני \"מוכנה\".</text>")
 (OUT / "f5-order-states.svg").write_text(
     "<svg xmlns='http://www.w3.org/2000/svg' width='700' height='490' viewBox='0 0 700 490'>"
-    "<defs><marker id='a' markerWidth='10' markerHeight='8' refX='9' refY='4' orient='auto'>"
-    f"<path d='M0,0 L10,4 L0,8 z' fill='{INK}'/></marker></defs>"
-    "<g transform='translate(-60,0)'>" + "".join(parts) + "</g></svg>",
+    + defs("f5-order-states")
+    + "<g transform='translate(-60,0)'>" + "".join(parts) + "</g></svg>",
     encoding="utf-8")
 
 # F5: Kitchen orders list -----------------------------------------------------
 p = Phone(title="המטבח שלי · הזמנות")
 for i, (lab, val) in enumerate([("הזמנות היום", "5"), ("הכנסה צפויה", "₪420")]):
     x = 152 - i * 136
-    p.rect(x, 56, 132, 56, r=10, fill=LIGHT)
-    p.text(x + 120, 78, lab, size=11, color=MID)
+    p.rect(x, 56, 132, 56, r=12, fill=PANEL, stroke=PANEL)
+    p.text(x + 120, 78, lab, size=11, color=MUTED)
     p.text(x + 120, 102, val, size=18, bold=True)
 p.text(284, 138, "הזמנות חדשות (1)", bold=True)
-p.rect(16, 148, 268, 112, r=10, stroke=INK, sw=2)
+p.card(16, 148, 268, 112, stroke=ACCENT, sw=1.5)
+p.chip(24, 156, 44, "חדש", ai=True, h=20)
 p.text(272, 170, "#1042 · סאמי · מחר", bold=True)
-p.text(272, 190, "2× מקלובה, 1× פתוש", size=11, color=MID)
-p.text(272, 208, "איסוף מהמטבח · ₪135", size=11, color=MID)
+p.text(272, 190, "2× מקלובה, 1× פתוש", size=11, color=MUTED)
+p.text(272, 208, "איסוף מהמטבח · ₪135", size=11, color=MUTED)
 p.button(152, 220, 120, 30, "אישור")
-p.button(26, 220, 120, 30, "דחייה", filled=False)
+p.button(26, 220, 120, 30, "דחייה", kind="outline")
 p.text(284, 286, "בהכנה (2)", bold=True)
-for i in range(2):
+for i, (num, who, item) in enumerate([("1038", "רנא", "1× כובה"), ("1039", "ג'ורג'", "2× מג'דרה")]):
     y = 296 + i * 96
-    p.rect(16, y, 268, 86)
-    p.text(272, y + 22, f"#10{38 + i} · לקוח · היום", bold=True)
-    p.text(272, y + 42, "1× קובה", size=11, color=MID)
+    p.card(16, y, 268, 86)
+    p.text(272, y + 22, f"#{num} · {who} · היום", bold=True)
+    p.text(272, y + 42, item, size=11, color=MUTED)
     p.button(152, y + 50, 120, 28, "מוכן ✓")
-    p.button(26, y + 50, 120, 28, "לכתוב ללקוח", filled=False)
-p.text(284, 500, "הסתיימו (4) ▾", bold=True, color=MID)
+    p.button(26, y + 50, 120, 28, "לכתוב ללקוח", kind="outline")
+p.text(284, 504, "הסתיימו (4) ▾", bold=True, color=MUTED)
 save("f5-kitchen-orders.svg", [p])
 
 # F6: Forecast ----------------------------------------------------------------
 p = Phone(title="המטבח שלי · תחזית")
-p.rect(16, 56, 268, 330, r=12, fill=LIGHT)
-p.text(272, 82, "מה להכין ליום שלישי?", size=14, bold=True)
-rows = [("מקלובה: להכין 7 מנות", "באותו יום בשבועות הקודמים מכרת בממוצע 6", None),
-        ("פתוש: להכין 11 מנות", "באותו יום מכרת בממוצע 9.5 · נשארות בממוצע 2", None),
-        ("קובה: להכין 3 מנות", "בממוצע את מוכרת 2.4 ביום · הערכה ראשונית", "done")]
-for i, (t, s, st) in enumerate(rows):
-    y = 100 + i * 90
-    p.rect(26, y, 248, 78)
-    p.text(262, y + 24, t, bold=True)
-    p.text(262, y + 44, s, size=9, color=MID)
+p.text(284, 78, "מה להכין ליום שלישי?", size=15, bold=True)
+rows = [("maqluba", "מקלובה: להכין 7 מנות", "באותו יום בשבועות הקודמים מכרת בממוצע 6", None),
+        ("fattoush", "פתוש: להכין 11 מנות", "באותו יום מכרת בממוצע 9.5 · נשארות בממוצע 2", None),
+        ("kubbeh", "כובה: להכין 3 מנות", "בממוצע את מוכרת 2.4 ביום · הערכה ראשונית", "done")]
+for i, (ph, t, s, st) in enumerate(rows):
+    y = 92 + i * 92
+    p.card(16, y, 268, 82)
+    p.photo(238, y + 10, 36, 36, ph, r=8)
+    p.text(228, y + 24, t, bold=True)
+    p.text(228, y + 42, s, size=9.5, color=MUTED)
     if st:
-        p.text(80, y + 68, "בוצע ✓", size=12, bold=True, anchor="middle")
+        p.button(26, y + 52, 84, 22, "בוצע ✓", kind="safe", size=11)
     else:
-        p.button(36, y + 52, 84, 22, "לאמץ", filled=False)
-p.rect(16, 398, 268, 70, r=12, fill=LIGHT)
-p.text(272, 420, "💡", size=13)
-p.text(272, 444, "בשלישי נשארו 2 פתוש: נסי 10 במקום 12.", size=11)
-p.text(150, 500, "התחזית משתפרת ככל שיש יותר הזמנות.", size=11, color=MID, anchor="middle")
+        p.button(26, y + 52, 84, 22, "לאמץ", size=11)
+p.rect(16, 372, 268, 70, r=14, fill=AI_TINT, stroke=AI_TINT)
+p.text(272, 394, "✦ טיפ מה-AI", size=12, bold=True, color=AI_INK)
+p.text(272, 420, "בשלישי נשארו 2 פתוש: נסי 10 במקום 12.", size=11, color=AI_INK)
+p.text(150, 472, "התחזית משתפרת ככל שיש יותר הזמנות.", size=11, color=MUTED, anchor="middle")
 save("f6-forecast.svg", [p])
 
 print("wireframes written to", OUT)

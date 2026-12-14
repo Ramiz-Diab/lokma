@@ -1,5 +1,6 @@
-import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
+import '../core/backend.dart';
 import 'models.dart';
 
 enum OrderStatus {
@@ -36,8 +37,8 @@ class OrderItem {
   factory OrderItem.fromJson(Map<String, dynamic> j) => OrderItem(
     dishId: j['dish_id'] as String,
     dishName: j['dish_name'] as String,
-    qty: j['qty'] as int,
-    unitPriceAgorot: j['unit_price_agorot'] as int,
+    qty: (j['qty'] as num).toInt(),
+    unitPriceAgorot: (j['unit_price_agorot'] as num).toInt(),
   );
 }
 
@@ -86,17 +87,21 @@ class LokmaOrder {
     customerId: j['customer_id'] as String?,
     customerName: (j['customer_name'] as String?) ?? '',
     kitchenId: j['kitchen_id'] as String,
-    kitchenName: (j['kitchens'] as Map<String, dynamic>?)?['name'] as String?,
+    kitchenName:
+        j['kitchen_name'] as String? ??
+        (j['kitchens'] as Map<String, dynamic>?)?['name'] as String?,
     forDay: DateTime.parse(j['for_day'] as String),
     fulfilment: Fulfilment.values.byName(j['fulfilment'] as String),
     deliveryAddress: j['delivery_address'] as String?,
     note: (j['note'] as String?) ?? '',
     status: OrderStatus.fromDb(j['status'] as String),
-    subtotalAgorot: j['subtotal_agorot'] as int,
-    deliveryFeeAgorot: j['delivery_fee_agorot'] as int,
-    totalAgorot: j['total_agorot'] as int,
-    createdAt: DateTime.parse(j['created_at'] as String),
-    items: ((j['order_items'] as List?) ?? const [])
+    subtotalAgorot: (j['subtotal_agorot'] as num).toInt(),
+    deliveryFeeAgorot: (j['delivery_fee_agorot'] as num).toInt(),
+    totalAgorot: (j['total_agorot'] as num).toInt(),
+    createdAt: j['created_at'] == null
+        ? DateTime.now()
+        : DateTime.parse(j['created_at'] as String),
+    items: ((j['items'] ?? j['order_items']) as List? ?? const [])
         .map((e) => OrderItem.fromJson(e as Map<String, dynamic>))
         .toList(),
   );
@@ -128,31 +133,43 @@ class MenuItem {
   const MenuItem(this.dish, this.kitchen);
 }
 
-const _kitchenCols =
-    'id,owner_id,name,bio,town,delivers,delivery_fee_agorot,status,rating_avg,rating_count,photo_path,approx_lat,approx_lng';
-
+/// The public menu, kitchens and dishes, read straight from Firestore.
+/// The rules only let anyone see approved kitchens and orderable dishes
+/// (`is_public`: active, allergens confirmed, kitchen approved).
 class CatalogRepository {
-  final SupabaseClient _db;
-  CatalogRepository(this._db);
+  final Backend _b;
+  CatalogRepository(this._b);
+
+  /// Approved kitchens by id (missing or hidden ones are left out).
+  Future<Map<String, Kitchen>> _kitchens(Iterable<String> ids) async {
+    final all = ids.toSet().toList();
+    final out = <String, Kitchen>{};
+    for (var i = 0; i < all.length; i += 30) {
+      final snap = await _b.db
+          .collection('kitchens')
+          .where('status', isEqualTo: 'approved')
+          .where(FieldPath.documentId, whereIn: all.skip(i).take(30).toList())
+          .get();
+      for (final d in snap.docs) {
+        out[d.id] = Kitchen.fromJson(docJson(d));
+      }
+    }
+    return out;
+  }
 
   /// Orderable dishes with portions published for [day] (sold-out ones included, sorted last).
   Future<List<MenuItem>> menuFor(DateTime day) async {
-    final rows = await _db
-        .from('dishes')
-        .select('*, kitchens!inner($_kitchenCols), dish_days!inner(*)')
-        .eq('is_active', true)
-        .not('allergens_confirmed_at', 'is', null)
-        .eq('kitchens.status', 'approved')
-        .eq('dish_days.day', dbDate(day))
-        .gt('dish_days.portions_total', 0);
-    final items = rows
-        .map(
-          (r) => MenuItem(
-            Dish.fromJson(r),
-            Kitchen.fromJson(r['kitchens'] as Map<String, dynamic>),
-          ),
-        )
-        .toList();
+    final snap = await _b.db
+        .collection('dishes')
+        .where('is_public', isEqualTo: true)
+        .where('open_days', arrayContains: dbDate(day))
+        .get();
+    final dishes = snap.docs.map((d) => Dish.fromJson(docJson(d))).toList();
+    final kitchens = await _kitchens(dishes.map((d) => d.kitchenId));
+    final items = [
+      for (final d in dishes)
+        if (kitchens[d.kitchenId] != null) MenuItem(d, kitchens[d.kitchenId]!),
+    ];
     items.sort((a, b) {
       final la = a.dish.dayOf(day)?.portionsLeft ?? 0;
       final lb = b.dish.dayOf(day)?.portionsLeft ?? 0;
@@ -164,35 +181,39 @@ class CatalogRepository {
 
   /// One kitchen's public details (null if it isn't visible to this user).
   Future<Kitchen?> kitchen(String id) async {
-    final row = await _db
-        .from('kitchens')
-        .select(_kitchenCols)
-        .eq('id', id)
-        .maybeSingle();
-    return row == null ? null : Kitchen.fromJson(row);
+    try {
+      final snap = await _b.db.doc('kitchens/$id').get();
+      return snap.exists ? Kitchen.fromJson(docJson(snap)) : null;
+    } on FirebaseException catch (e) {
+      if (e.code == 'permission-denied') return null;
+      rethrow;
+    }
   }
 
   /// One dish with its kitchen and the next 7 days of portions.
   Future<MenuItem?> dish(String dishId) async {
-    final row = await _db
-        .from('dishes')
-        .select('*, kitchens!inner($_kitchenCols), dish_days(*)')
-        .eq('id', dishId)
-        .gte('dish_days.day', dbDate(todayLocal()))
-        .maybeSingle();
-    if (row == null) return null;
-    return MenuItem(
-      Dish.fromJson(row),
-      Kitchen.fromJson(row['kitchens'] as Map<String, dynamic>),
-    );
+    final DocumentSnapshot<Map<String, dynamic>> snap;
+    try {
+      snap = await _b.db.doc('dishes/$dishId').get();
+    } on FirebaseException catch (e) {
+      if (e.code == 'permission-denied') return null;
+      rethrow;
+    }
+    if (!snap.exists) return null;
+    final d = Dish.fromJson(docJson(snap));
+    final k = await kitchen(d.kitchenId);
+    if (k == null) return null;
+    final today = todayLocal();
+    return MenuItem(d.withDays(d.days.where((x) => !x.day.isBefore(today))), k);
   }
 }
 
 class OrderRepository {
-  final SupabaseClient _db;
-  OrderRepository(this._db);
+  final Backend _b;
+  OrderRepository(this._b);
 
-  static const _select = '*, order_items(*), kitchens(name)';
+  CollectionReference<Map<String, dynamic>> get _orders =>
+      _b.db.collection('orders');
 
   /// Places an order atomically on the server. Reusing [idempotencyKey] on retry
   /// returns the same order instead of creating a duplicate.
@@ -205,97 +226,77 @@ class OrderRepository {
     String note = '',
     String? deliveryAddress,
   }) async {
-    final row = await _db.rpc(
-      'place_order',
-      params: {
-        'p_kitchen_id': kitchenId,
-        'p_for_day': dbDate(day),
-        'p_fulfilment': fulfilment.name,
-        'p_items': [
-          for (final e in items.entries) {'dish_id': e.key, 'qty': e.value},
-        ],
-        'p_idempotency_key': idempotencyKey,
-        'p_note': note,
-        'p_delivery_address': deliveryAddress,
-      },
-    );
-    return get((row as Map<String, dynamic>)['id'] as String);
+    final row = await _b.call('placeOrder', {
+      'kitchen_id': kitchenId,
+      'for_day': dbDate(day),
+      'fulfilment': fulfilment.name,
+      'items': [
+        for (final e in items.entries) {'dish_id': e.key, 'qty': e.value},
+      ],
+      'idempotency_key': idempotencyKey,
+      'note': note,
+      'delivery_address': deliveryAddress,
+    });
+    return LokmaOrder.fromJson(row as Map<String, dynamic>);
   }
 
-  Future<LokmaOrder> get(String id) async {
-    final row = await _db.from('orders').select(_select).eq('id', id).single();
-    return LokmaOrder.fromJson(row);
-  }
+  Future<LokmaOrder> get(String id) async =>
+      LokmaOrder.fromJson(docJson(await _orders.doc(id).get()));
 
   Future<List<LokmaOrder>> mine() async {
-    final uid = _db.auth.currentUser?.id;
+    final uid = _b.uid;
     if (uid == null) return const [];
-    final rows = await _db
-        .from('orders')
-        .select(_select)
-        .eq('customer_id', uid)
-        .order('created_at', ascending: false)
-        .limit(50);
-    return rows.map(LokmaOrder.fromJson).toList();
+    final snap = await _orders
+        .where('customer_id', isEqualTo: uid)
+        .orderBy('created_at', descending: true)
+        .limit(50)
+        .get();
+    return snap.docs.map((d) => LokmaOrder.fromJson(docJson(d))).toList();
   }
 
-  /// Live status updates for one order (Supabase Realtime).
-  Stream<OrderStatus> statusStream(String id) => _db
-      .from('orders')
-      .stream(primaryKey: ['id'])
-      .eq('id', id)
-      .where((rows) => rows.isNotEmpty)
-      .map((rows) => OrderStatus.fromDb(rows.first['status'] as String));
+  /// Live status updates for one order.
+  Stream<OrderStatus> statusStream(String id) => _orders
+      .doc(id)
+      .snapshots()
+      .where((s) => s.exists)
+      .map((s) => OrderStatus.fromDb(s.get('status') as String));
 
   /// The kitchen's recent and still-open orders, newest first.
   Future<List<LokmaOrder>> forKitchen(String kitchenId) async {
-    final since = dbDate(todayLocal().subtract(const Duration(days: 1)));
-    final rows = await _db
-        .from('orders')
-        .select(_select)
-        .eq('kitchen_id', kitchenId)
-        .or('for_day.gte.$since,status.in.(sent,accepted,ready)')
-        .order('created_at', ascending: false)
-        .limit(100);
-    return rows.map(LokmaOrder.fromJson).toList();
+    final since = todayLocal().subtract(const Duration(days: 1));
+    final snap = await _orders
+        .where('kitchen_id', isEqualTo: kitchenId)
+        .orderBy('created_at', descending: true)
+        .limit(100)
+        .get();
+    return snap.docs
+        .map((d) => LokmaOrder.fromJson(docJson(d)))
+        .where((o) => !o.forDay.isBefore(since) || !o.status.isFinal)
+        .toList();
   }
 
-  /// Raw realtime rows (id + status) for a kitchen's orders.
+  /// Live id → status for a kitchen's orders.
   Stream<Map<String, OrderStatus>> kitchenStatuses(String kitchenId) =>
-      _statuses(
-        _db
-            .from('orders')
-            .stream(primaryKey: ['id'])
-            .eq('kitchen_id', kitchenId),
-      );
+      _statuses(_orders.where('kitchen_id', isEqualTo: kitchenId));
 
-  /// Raw realtime rows (id + status) for the signed-in customer's orders.
+  /// Live id → status for the signed-in customer's orders.
   Stream<Map<String, OrderStatus>> customerStatuses(String customerId) =>
-      _statuses(
-        _db
-            .from('orders')
-            .stream(primaryKey: ['id'])
-            .eq('customer_id', customerId),
-      );
+      _statuses(_orders.where('customer_id', isEqualTo: customerId));
 
-  Stream<Map<String, OrderStatus>> _statuses(
-    Stream<List<Map<String, dynamic>>> s,
-  ) => s.map(
-    (rows) => {
-      for (final r in rows)
-        r['id'] as String: OrderStatus.fromDb(r['status'] as String),
-    },
-  );
+  Stream<Map<String, OrderStatus>> _statuses(Query<Map<String, dynamic>> q) =>
+      q.snapshots().map(
+        (s) => {
+          for (final d in s.docs)
+            d.id: OrderStatus.fromDb(d.get('status') as String),
+        },
+      );
 
   Future<void> setStatus(String id, OrderStatus to) async {
-    await _db.rpc(
-      'set_order_status',
-      params: {'p_order_id': id, 'p_to': to.db},
-    );
+    await _b.call('setOrderStatus', {'order_id': id, 'to': to.db});
   }
 
   Future<String?> pickupAddress(String id) async {
-    final r = await _db.rpc('get_pickup_address', params: {'p_order_id': id});
-    return r as String?;
+    final r = await _b.call('getPickupAddress', {'order_id': id});
+    return (r as Map<String, dynamic>)['address'] as String?;
   }
 }

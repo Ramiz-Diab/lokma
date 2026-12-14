@@ -6,7 +6,7 @@
 |---|---|
 | **מוצר** | לוקמה (Lokma), שוק אוכל ביתי בנצרת והסביבה |
 | **אחראי/ת אפיון ופיתוח** | {{STUDENT_B}} |
-| **גרסה ותאריך** | 1.0 · 13.12.2026 |
+| **גרסה ותאריך** | 1.1 · 14.12.2026 (מימוש השרת עבר ל-Firebase) |
 | **סטטוס** | ממומש, מוגש בספרינט 01 |
 | **מזהים** | FR-501 עד FR-509 · US-501 עד US-505 |
 | **מסך** | S-09 המטבח שלי · לשונית "הזמנות" |
@@ -110,7 +110,9 @@
 - רשימה, קבוצות, מספרים וכפתורים (FR-501, FR-502, FR-504, FR-505): `app/lib/features/kitchen/kitchen_orders_view.dart`
 - הודעה על הזמנה חדשה ועדכון חי (FR-503): `app/lib/features/orders/order_alerts.dart`
 - שינוי מצב וקריאות לשרת: `app/lib/data/orders.dart`
-- כללי המעברים, החזרת מנות ותיעוד (FR-504, FR-506 עד FR-508): `supabase/migrations/` (הפונקציה set_order_status)
+- כללי המעברים, החזרת מנות ותיעוד (FR-504, FR-506 עד FR-508): Cloud Function `setOrderStatus` ב-`firebase/functions/src/orders.ts` (טרנזקציה של Firestore, תת-אוסף `events`)
+- מי רואה הזמנה וצ'אט (רק שני הצדדים): `firebase/firestore.rules`
+- בדיקות: `firebase/functions/test/functions.test.mjs`, `firebase/functions/test/security.test.mjs`
 - צ'אט ודיווח (FR-509): `app/lib/features/orders/chat_screen.dart`, `app/lib/features/admin/report_sheet.dart`
 
 ## 11. מקורות

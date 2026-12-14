@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 import '../../core/env.dart';
 import '../../core/errors.dart';
@@ -14,7 +14,38 @@ import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
 
-/// Sign-in: a 6-digit code by email, or Google. Both are free (no SMS provider).
+/// Sign-in: a 6-digit code by email, or Google. Both are free; there is no
+/// phone-number sign-in. The code is sent and checked by Cloud Functions
+/// (sendLoginCode / verifyLoginCode), which return a Firebase sign-in token.
+Future<void> sendLoginCode(WidgetRef ref, String email) =>
+    ref.read(backendProvider).call('sendLoginCode', {'email': email});
+
+/// Checks the code and signs in. Returns where to go next.
+Future<String> signInWithCode(WidgetRef ref, String email, String code) async {
+  final b = ref.read(backendProvider);
+  final r = await b.call('verifyLoginCode', {'email': email, 'code': code});
+  final cred = await b.auth.signInWithCustomToken(r['token'] as String);
+  final profile = await ref
+      .read(profileRepositoryProvider)
+      .fetch(cred.user!.uid);
+  return profile == null || profile.needsOnboarding ? '/onboarding' : '/';
+}
+
+/// The message for a code that didn't work (wrong, locked, expired, too soon).
+String codeError(Object e, AppLocalizations l) {
+  final err = e is FirebaseException ? LokmaError.parse(e.message ?? '') : null;
+  return switch (err?.code) {
+    'CODE_WRONG' => l.otpWrongLeft(
+      int.tryParse(err!.details.firstOrNull ?? '') ?? 0,
+    ),
+    'CODE_LOCKED' || 'TOO_MANY' => l.otpLocked,
+    'CODE_EXPIRED' => l.otpInvalid,
+    'TOO_SOON' => l.otpTooSoon,
+    'BAD_EMAIL' => l.emailInvalid,
+    _ => friendlyError(e, l),
+  };
+}
+
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
 
@@ -45,28 +76,40 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       _busy = true;
     });
     try {
-      await ref.read(supabaseProvider).auth.signInWithOtp(email: email);
+      await sendLoginCode(ref, email);
       if (mounted) context.push('/login/otp', extra: email);
     } catch (e) {
-      if (mounted) setState(() => _error = friendlyError(e, l));
+      if (mounted) setState(() => _error = codeError(e, l));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
   }
 
-  /// Opens Google's sign-in page. On return the session arrives through the
-  /// auth stream and the router moves on (to onboarding for a new user).
+  /// Google sign-in through Firebase Authentication. The router then moves on
+  /// (to onboarding for a new user).
   Future<void> _google() async {
     final l = AppLocalizations.of(context);
     setState(() => _error = null);
     try {
-      await ref
-          .read(supabaseProvider)
-          .auth
-          .signInWithOAuth(
-            OAuthProvider.google,
-            redirectTo: kIsWeb ? Uri.base.origin : Env.authRedirectMobile,
-          );
+      final auth = ref.read(backendProvider).auth;
+      final provider = GoogleAuthProvider();
+      final cred = kIsWeb
+          ? await auth.signInWithPopup(provider)
+          : await auth.signInWithProvider(provider);
+      final profile = await ref
+          .read(profileRepositoryProvider)
+          .fetch(cred.user!.uid);
+      if (!mounted) return;
+      context.go(
+        profile == null || profile.needsOnboarding ? '/onboarding' : '/',
+      );
+    } on FirebaseAuthException catch (e) {
+      // Closing Google's window is not an error worth showing.
+      if (e.code == 'popup-closed-by-user' ||
+          e.code == 'web-context-canceled') {
+        return;
+      }
+      if (mounted) setState(() => _error = friendlyError(e, l));
     } catch (e) {
       if (mounted) setState(() => _error = friendlyError(e, l));
     }
@@ -80,22 +123,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       _busy = true;
     });
     try {
-      final auth = ref.read(supabaseProvider).auth;
-      await auth.signInWithOtp(phone: a.phone);
-      final res = await auth.verifyOTP(
-        type: OtpType.sms,
-        phone: a.phone,
-        token: a.code,
-      );
-      final user = res.user;
-      if (user == null) throw const AuthException('no user');
-      final profile = await ref.read(profileRepositoryProvider).fetch(user.id);
-      if (!mounted) return;
-      context.go(
-        profile == null || profile.needsOnboarding ? '/onboarding' : '/',
-      );
+      await sendLoginCode(ref, a.email);
+      final next = await signInWithCode(ref, a.email, a.code);
+      if (mounted) context.go(next);
     } catch (e) {
-      if (mounted) setState(() => _error = friendlyError(e, l));
+      if (mounted) setState(() => _error = codeError(e, l));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -291,22 +323,21 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
       _busy = true;
     });
     try {
-      final res = await ref
-          .read(supabaseProvider)
-          .auth
-          .verifyOTP(type: OtpType.email, email: widget.email, token: code);
-      final user = res.user;
-      if (user == null) throw const AuthException('no user');
-      final profile = await ref.read(profileRepositoryProvider).fetch(user.id);
-      if (!mounted) return;
-      context.go(
-        profile == null || profile.needsOnboarding ? '/onboarding' : '/',
-      );
-    } on AuthException {
+      final next = await signInWithCode(ref, widget.email, code);
+      if (mounted) context.go(next);
+    } on FirebaseException catch (e) {
+      final err = LokmaError.parse(e.message ?? '');
       if (mounted) {
         setState(() {
-          _wrong++;
-          _error = _locked ? l.otpLocked : l.otpWrongLeft(maxAttempts - _wrong);
+          // The server counts the tries; mirror it so the screen locks too.
+          if (err?.code == 'CODE_WRONG') {
+            _wrong =
+                maxAttempts -
+                (int.tryParse(err!.details.firstOrNull ?? '') ?? 0);
+          } else if (err?.code == 'CODE_LOCKED') {
+            _wrong = maxAttempts;
+          }
+          _error = codeError(e, l);
         });
       }
     } catch (e) {
@@ -320,10 +351,16 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
     final l = AppLocalizations.of(context);
     if (_resendIn > 0) return;
     try {
-      await ref.read(supabaseProvider).auth.signInWithOtp(email: widget.email);
-      if (mounted) _startCountdown();
+      await sendLoginCode(ref, widget.email);
+      if (mounted) {
+        setState(() {
+          _wrong = 0;
+          _error = null;
+        });
+        _startCountdown();
+      }
     } catch (e) {
-      if (mounted) showSnack(context, friendlyError(e, l));
+      if (mounted) showSnack(context, codeError(e, l));
     }
   }
 

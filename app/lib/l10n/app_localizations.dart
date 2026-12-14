@@ -439,7 +439,7 @@ abstract class AppLocalizations {
   /// No description provided for @errConfig.
   ///
   /// In ar, this message translates to:
-  /// **'التطبيق مش موصول بالسيرفر. شغّله مع SUPABASE_URL وSUPABASE_ANON_KEY'**
+  /// **'التطبيق مش موصول بـ Firebase. شغّله مع env.json (شوف README)'**
   String get errConfig;
 
   /// No description provided for @kitchenSetupTitle.
@@ -2251,8 +2251,14 @@ abstract class AppLocalizations {
   /// No description provided for @otpLocked.
   ///
   /// In ar, this message translates to:
-  /// **'محاولات كتير. جرّب كمان ساعة.'**
+  /// **'محاولات كتير. اطلب رمز جديد بعد شوي.'**
   String get otpLocked;
+
+  /// No description provided for @otpTooSoon.
+  ///
+  /// In ar, this message translates to:
+  /// **'استنّى شوي قبل ما تطلب رمز جديد'**
+  String get otpTooSoon;
 
   /// No description provided for @resendIn.
   ///

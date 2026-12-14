@@ -70,7 +70,7 @@
       }
     }
   },
-  "errConfig": "التطبيق مش موصول بالسيرفر. شغّله مع SUPABASE_URL وSUPABASE_ANON_KEY",
+  "errConfig": "التطبيق مش موصول بـ Firebase. شغّله مع env.json (شوف README)",
   "kitchenSetupTitle": "افتحي مطبخك",
   "kitchenEditTitle": "معلومات المطبخ",
   "kitchenName": "اسم المطبخ",
@@ -736,7 +736,8 @@
       }
     }
   },
-  "otpLocked": "محاولات كتير. جرّب كمان ساعة.",
+  "otpLocked": "محاولات كتير. اطلب رمز جديد بعد شوي.",
+  "otpTooSoon": "استنّى شوي قبل ما تطلب رمز جديد",
   "resendIn": "إعادة الإرسال بعد {seconds} ث",
   "@resendIn": {
     "placeholders": {

@@ -1,0 +1,18 @@
+rules_version = '2';
+
+// Photos live at photos/{kitchenId}/{file}. A kitchen's id is its owner's uid,
+// so only the cook can upload or remove their own photos. Anyone can view them.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /photos/{kitchenId}/{file} {
+      allow read: if true;
+      allow create, update: if request.auth != null && request.auth.uid == kitchenId
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)');
+      allow delete: if request.auth != null && request.auth.uid == kitchenId;
+    }
+    match /{all=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,4 +1,6 @@
-import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:cloud_functions/cloud_functions.dart';
+
+import '../core/backend.dart';
 
 import 'models.dart';
 
@@ -128,27 +130,19 @@ class AiException implements Exception {
   String toString() => code; // contains LOKMA_* so friendlyError() can translate it
 }
 
-/// Client for the `ai` Edge Function. The Gemini key lives only on the server.
+/// Client for the `ai` Cloud Function. The Gemini key lives only on the server.
 class AiRepository {
-  final SupabaseClient _db;
-  AiRepository(this._db);
+  final Backend _b;
+  AiRepository(this._b);
 
   Future<Map<String, dynamic>> _call(Map<String, dynamic> body) async {
     try {
-      final res = await _db.functions.invoke('ai', body: body);
-      final data = res.data;
-      if (data is Map<String, dynamic>) {
-        if (data['error'] != null) throw AiException(data['error'] as String);
-        return data;
-      }
+      final data = await _b.call('ai', body);
+      if (data is Map<String, dynamic>) return data;
       throw AiException('LOKMA_INTERNAL');
-    } on FunctionException catch (e) {
-      final d = e.details;
-      throw AiException(
-        d is Map && d['error'] is String
-            ? d['error'] as String
-            : 'LOKMA_INTERNAL',
-      );
+    } on FirebaseFunctionsException catch (e) {
+      final m = e.message ?? '';
+      throw AiException(m.startsWith('LOKMA_') ? m : 'LOKMA_INTERNAL');
     }
   }
 

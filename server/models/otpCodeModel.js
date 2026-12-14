@@ -1,9 +1,9 @@
 import mongoose from "mongoose";
 
-// One pending sign-in code per phone. Only a hash of the code is stored.
+// One pending sign-in code per email address. Only a hash of the code is stored.
 // MongoDB removes the document by itself once it expires (TTL index).
 const otpCodeSchema = new mongoose.Schema({
-  phone: { type: String, required: true, unique: true },
+  email: { type: String, required: true, unique: true },
   codeHash: { type: String, required: true },
   attempts: { type: Number, default: 0 },
   sentAt: { type: Date, default: Date.now },

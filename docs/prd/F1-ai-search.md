@@ -6,7 +6,7 @@
 |---|---|
 | **מוצר** | לוקמה (Lokma), שוק אוכל ביתי בנצרת והסביבה |
 | **אחראי/ת אפיון ופיתוח** | {{STUDENT_A}} |
-| **גרסה ותאריך** | 1.0 · 13.12.2026 |
+| **גרסה ותאריך** | 1.1 · 14.12.2026 (מימוש השרת עבר ל-Firebase) |
 | **סטטוס** | ממומש, מוגש בספרינט 01 |
 | **מזהים** | FR-101 עד FR-108 · US-101 עד US-104 |
 | **מסך** | S-06 "שאל AI" (לשונית בסרגל התחתון) |
@@ -109,8 +109,8 @@
 - מסך: `app/lib/features/ai/ai_search_screen.dart`
 - חיפוש רגיל כגיבוי (FR-106) ומינימום 2 תווים (FR-108): `app/lib/core/search.dart`
 - סינון לפי רשימת ההימנעות (FR-103): `app/lib/core/avoid.dart`
-- הבנת הבקשה, איחוד אלרגנים ודירוג (FR-102 עד FR-105): `supabase/functions/_shared/rules.ts`, `supabase/functions/ai/index.ts`
-- בדיקות: `app/test/integration/avoid_it_test.dart`, `app/test/prd_gaps_test.dart`
+- הבנת הבקשה, איחוד אלרגנים ודירוג (FR-102 עד FR-105): `firebase/functions/src/rules.ts` (parseQueryRules, mergeIntents, rankMenu), Cloud Function `ai` ב-`firebase/functions/src/ai.ts`
+- בדיקות: `firebase/functions/test/rules.test.mjs`, `app/test/prd_gaps_test.dart`
 
 ## 11. מקורות
 - תרגול 1 ותרגול 2 בקורס (מבנה PRD לפיצ'ר, MoSCoW, התנהגות AI).

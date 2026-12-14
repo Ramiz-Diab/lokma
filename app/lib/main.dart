@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app.dart';
+import 'core/backend.dart';
 import 'core/env.dart';
 
 Future<void> main() async {
@@ -16,9 +16,6 @@ Future<void> main() async {
     runApp(const ConfigErrorApp());
     return;
   }
-  await Supabase.initialize(
-    url: Env.supabaseUrl,
-    publishableKey: Env.supabaseAnonKey,
-  );
+  await initFirebase();
   runApp(const ProviderScope(child: LokmaApp()));
 }

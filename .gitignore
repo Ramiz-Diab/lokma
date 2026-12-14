@@ -2,8 +2,8 @@
 .env
 .env.*
 !.env.example
-supabase/.temp/
-supabase/functions/.env
+firebase/functions/.secret.local
+firebase/functions/.env
 # flutter
 **/build/
 **/.dart_tool/
@@ -19,3 +19,12 @@ app/env.json
 
 # generated submission files
 docs/prd/out/
+
+# firebase emulators
+firebase/.emulator-data/
+*-debug.log
+firebase/functions/lib/
+firebase/functions/node_modules/
+
+# Vercel CLI link (firebase/functions)
+.vercel

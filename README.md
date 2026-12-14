@@ -19,37 +19,35 @@
 קובץ ההגשה המאוחד (PDF) נבנה עם `python docs/prd/build_pdf.py`.
 
 ## טכנולוגיות
-Flutter / Dart (Riverpod, go_router) · Supabase (PostgreSQL, Auth, Realtime, Storage, Edge Functions) · Gemini (לא חובה; בלעדיו האפליקציה עובדת עם כללים קבועים).
+Flutter / Dart (Riverpod, go_router) · Firebase (Firestore, Authentication, Cloud Functions, Storage) · Gemini (לא חובה; בלעדיו האפליקציה עובדת עם כללים קבועים).
 
 ## הרצה מקומית
-דרישות: Flutter SDK, Docker Desktop, Node.js.
+דרישות: Flutter SDK, Node.js 22+, Java 21+ (לאמולטורים של Firebase; ה-Java של Android Studio מתאים), Firebase CLI (`npm i -g firebase-tools`). לא צריך חשבון Firebase.
 
-1. הפעלת Supabase מקומי: `npx supabase start`, ואז `npx supabase status -o env` כדי לקבל את `API_URL` ו-`ANON_KEY`.
-2. יצירת הקובץ `app/env.json` (לא נשמר ב-git):
-   `{"SUPABASE_URL": "http://127.0.0.1:54321", "SUPABASE_ANON_KEY": "<ANON_KEY>"}`
-   (באמולטור אנדרואיד: `http://10.0.2.2:54321`)
+1. אמולטורים: `cd firebase/functions && npm install && npm run build && cd .. && firebase emulators:start --project demo-lokma` (ממשק: `http://127.0.0.1:4000`).
+2. הקובץ `app/env.json` (לא נשמר ב-git): `{"FIREBASE_EMULATOR_HOST": "127.0.0.1"}` (באמולטור אנדרואיד: `10.0.2.2`).
 3. נתוני דמו עם תמונות: `node scripts/seed-demo.mjs`
-4. פונקציות ה-AI (בחלון נפרד): `npx supabase functions serve`. מפתח Gemini לא חובה (`supabase/functions/.env.example`).
-5. הרצת האפליקציה: `cd app` ואז `flutter run -d chrome --dart-define-from-file=env.json`
+4. הרצת האפליקציה: `cd app` ואז `flutter run -d chrome --dart-define-from-file=env.json`
 
-**כניסה:** קוד בן 6 ספרות במייל, או Google (חינם, בלי SMS). בהרצה מקומית המיילים לא נשלחים באמת: רואים אותם ב-`http://127.0.0.1:54324`. הגדרת Google ושליחת מיילים בפרויקט מתארח: [docs/auth.md](docs/auth.md).
+**כניסה:** קוד בן 6 ספרות במייל, או Google. אין כניסה עם מספר טלפון. בהרצה מקומית לא נשלח מייל: הקוד מופיע ביומן של הפונקציות. הגדרה בפרויקט אמיתי: [docs/auth.md](docs/auth.md).
 
 **חשבונות בדיקה מקומיים** (כפתורי כניסה מהירה במסך הכניסה, בלי מייל):
-| תפקיד | טלפון | קוד |
+| תפקיד | מייל | קוד |
 |---|---|---|
-| טבחית (מטבח מאושר עם מנות) | 050-0000101 | 101101 |
-| לקוח | 050-0000002 | 222222 |
+| טבחית (מטבח מאושר עם מנות) | cook@lokma.test | 101101 |
+| לקוח | shopper@lokma.test | 222222 |
+| מנהל | admin@lokma.test | 999999 |
 
 ## בדיקות
-`cd app && flutter test` (בדיקות האפליקציה) · `bash scripts/test-all.sh` (הכול, עם Supabase מקומי).
+`cd app && flutter test` (בדיקות האפליקציה) · `cd firebase/functions && npm test` (פונקציות וחוקי אבטחה על האמולטורים) · `bash scripts/test-all.sh` (הכול).
 
 ## מבנה המאגר
 | תיקייה | תוכן |
 |---|---|
 | `app/` | אפליקציית Flutter |
-| `supabase/` | מסד הנתונים (migrations), הרשאות, פונקציות AI |
+| `firebase/` | חוקי אבטחה (`firestore.rules`, `storage.rules`), אינדקסים, Cloud Functions (`functions/`) |
 | `docs/prd/` | מסמכי ה-PRD לפי פיצ'ר, Wireframes |
-| `server/` | גרסת שרת Express + MongoDB בפיתוח (עוד לא מחוברת לאפליקציה) |
+| `server/` | גרסת שרת Express + MongoDB (כניסה בקוד במייל; לא מחוברת לאפליקציה) |
 | `prototype/` | אב טיפוס לתצוגה בלבד |
 
 אין במאגר סיסמאות או מפתחות: קבצי `.env` ו-`app/env.json` מוחרגים ב-`.gitignore`.
@@ -60,55 +58,57 @@ Flutter / Dart (Riverpod, go_router) · Supabase (PostgreSQL, Auth, Realtime, St
 
 # لُقمة (Lokma)
 
-سوق إلكتروني للأكل البيتي بالناصرة والمنطقة. **Flutter + Supabase + Gemini**.
+سوق إلكتروني للأكل البيتي بالناصرة والمنطقة. **Flutter + Firebase + Gemini**.
 
 | المجلد | شو فيه |
 |---|---|
 | `app/` | التطبيق الحقيقي (Android وiOS وويب للإدارة) |
-| `supabase/` | قاعدة البيانات (migrations)، والفحوصات، والـEdge Functions |
+| `firebase/` | قواعد الحماية (`firestore.rules` و`storage.rules`)، والفهارس، والـCloud Functions مع فحوصاتها |
 | `prototype/` | نموذج أولي للعرض بس، **مش للبناء عليه** |
 | `docs/company/` | الـBrief، وبحث المرحلة 0، وخطة البناء |
 
 ## التشغيل محلياً (بدون أي حساب)
-المتطلبات: Flutter وDocker Desktop وNode.js.
+المتطلبات: Flutter، وNode.js 22، وJava 21+ (الـJava تبع Android Studio بتزبط)، وFirebase CLI (`npm i -g firebase-tools`).
 
 ```bash
-# 1) شغّل Supabase محلياً (أول مرة بتنزّل صور Docker)
-npx supabase start
-npx supabase status -o env      # بيطبع API_URL وANON_KEY
+# 1) شغّل محاكيات Firebase (قاعدة بيانات وتسجيل دخول ودوال وصور، كلها على جهازك)
+cd firebase/functions && npm install && npm run build && cd ..
+firebase emulators:start --project demo-lokma      # الواجهة: http://127.0.0.1:4000
 
 # 2) اعمل app/env.json (ما بينرفع على git):
-#    {"SUPABASE_URL": "http://127.0.0.1:54321", "SUPABASE_ANON_KEY": "<ANON_KEY>"}
-#    لتلفون أندرويد على المحاكي استخدم http://10.0.2.2:54321
+#    {"FIREBASE_EMULATOR_HOST": "127.0.0.1"}        لمحاكي أندرويد: "10.0.2.2"
 
-# 3) شغّل دوال الـAI (بشباك تاني)
-#    مفتاح Gemini (اختياري): انسخ supabase/functions/.env.example لـ supabase/functions/.env وحط المفتاح.
-#    بدون مفتاح كل إشي بيشتغل بقواعد بسيطة (بحث سريع) بدل Gemini.
-npx supabase functions serve
+# 3) بيانات تجربة مع صور (بشباك تاني، والمحاكيات شغّالة)
+node scripts/seed-demo.mjs
 
 # 4) شغّل التطبيق
 cd app
 flutter run -d chrome --dart-define-from-file=env.json
 ```
 
-**أرقام الفحص المحلية** (ما بيوصل SMS حقيقي):
-| الدور | الرقم | الكود |
+مفتاح Gemini اختياري: حطّه بـ `firebase/functions/.secret.local` (`GEMINI_API_KEY=...`). بدونه كل إشي بيشتغل بقواعد بسيطة.
+
+**الدخول:** كود من 6 أرقام على الإيميل أو Google. **ما في دخول برقم تلفون.** محلياً ما بيوصل إيميل: الكود بيطلع بسجلّ الدوال.
+
+**حسابات الفحص المحلية** (أزرار الدخول السريع):
+| الدور | الإيميل | الكود |
 |---|---|---|
-| طبّاخة | 050-0000001 | 111111 |
-| زبون | 050-0000002 | 222222 |
-| إدارة | 050-0000009 | 999999 |
+| طبّاخة (أم جريس) | cook@lokma.test | 101101 |
+| زبون | shopper@lokma.test | 222222 |
+| إدارة | admin@lokma.test | 999999 |
 
 ## الفحوصات
 ```bash
-bash scripts/test-all.sh        # كل الفحوصات (بدها Supabase المحلي + functions serve شغّالين)
-bash scripts/test-db.sh         # قاعدة البيانات لحالها: الحماية ومنع البيع الزايد (Docker)
-cd app && flutter test          # فحوصات التطبيق لحالها
+bash scripts/test-all.sh                    # كل الفحوصات
+cd firebase/functions && npm test           # الدوال وقواعد الحماية ومنع البيع الزايد (على المحاكيات)
+cd app && flutter test                      # فحوصات التطبيق لحالها
 ```
 
 ## القواعد اللي ما بتنكسر
-1. **ما بيتباع أكتر من الكمية:** `place_order` بيقفل صف الكمية قبل ما ينقص.
+1. **ما بيتباع أكتر من الكمية:** `placeOrder` بيفحص وبينقّص الكمية جوّا transaction وحدة بـ Firestore.
 2. **ما بيضيع طلب:** كل تغيير حالة بيتسجّل، والطلب المكرّر ما بينحسب مرتين.
 3. **الحساسية:** الطبق ما بيبين قبل ما الطبّاخة تأكّد الحساسية.
 4. **الخصوصية:** العنوان الدقيق بيبين للزبون بس بعد ما المطبخ يقبل الطلب.
 5. **الـAI ما بيقرّر بالأمان:** استثناء الحساسية بالبحث، وحدود الأسعار، والقيم المسموحة، كلها بتنفحص بقواعد ثابتة فوق رد Gemini، والطبّاخة لازم تأكّد الحساسية.
-6. **الأسرار:** مفتاح Gemini ومفتاح `service_role` بالسيرفر بس، وأبداً ما بيدخلوا بالتطبيق.
+6. **الأسرار:** مفتاح Gemini ومفتاح Brevo على السيرفر بس (متغيرات Vercel)، وأبداً ما بيدخلوا بالتطبيق.
+7. **الحماية:** التطبيق بيقرأ من Firestore حسب `firestore.rules`، وكل كتابة إلها قاعدة عمل (طلبات، كميات، أطباق، مطابخ، تقييمات، إدارة) بتمرق من Cloud Functions بس.

@@ -56,7 +56,7 @@ void main() {
     final j = base.toJson();
     expect(j['name'], 'كبة');
     expect(j['allergens'], containsAll(['gluten', 'tree_nuts']));
-    expect(j['allergens_confirmed_at'], isNull);
+    expect(j['allergens_confirmed'], isFalse);
 
     const confirmed = DishInput(
       name: 'كبة',
@@ -67,6 +67,6 @@ void main() {
       allergens: {},
       allergensConfirmed: true,
     );
-    expect(confirmed.toJson()['allergens_confirmed_at'], isNotNull);
+    expect(confirmed.toJson()['allergens_confirmed'], isTrue);
   });
 }

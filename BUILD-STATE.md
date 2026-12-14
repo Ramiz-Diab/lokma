@@ -4,7 +4,7 @@
 - Track: Startup (K → 0 → 9, no stages skipped)
 - Stage: 0 Founder Office
 - Next step: CEO decides go / pivot / stop on 00-validation.md; CEO runs the interviews (until 2026-12-14) and books a lawyer
-- Last updated: 2026-11-30
+- Last updated: 2026-12-14
 - Model policy: auto routing (haiku / sonnet / opus) · Fable: off (default; the CEO can turn it on)
 - Main-session model: the CEO picks it with /model. Recommended: opus for stages 0–2, sonnet from stage 3
 - Spec mode: native
@@ -33,7 +33,11 @@
 - 2026-11-30: Pickup, or the kitchen delivers. No couriers in the beta.
 - 2026-11-30: Allergens: AI suggests them, the kitchen must confirm, and the customer sees a warning.
 - 2026-11-30: Chat inside the app; phone numbers stay hidden.
-- 2026-12-13: Sign-in is free: a 6-digit email code or Google, no SMS provider (CEO). Local test accounts keep fixed phone codes. Setup: docs/auth.md.
+- 2026-12-13: Sign-in is free: a 6-digit email code or Google, no SMS provider (CEO). Setup: docs/auth.md.
+- 2026-12-14: **Backend moved from Supabase to Firebase** (Firestore, Auth, Cloud Functions, Storage; CEO). Branch `feat/firebase`. Firebase needs the Blaze plan for Cloud Functions. The old Supabase code stays in git history.
+- 2026-12-14: Real Firebase project created: **lokma-31c69** (Firestore `(default)` in europe-west1, production-mode rules; Auth: Google only, no phone; web app "Lokma Web" registered; Analytics off). Public config in `app/env.prod.json`, alias `prod` in `firebase/.firebaserc`. Service-account key kept at `%USERPROFILE%\.lokma\service-account.json` (outside the repo). Demo data seeded into the real Firestore (kitchens demo-1..3, 10 dishes, no photos). Still waiting on the CEO: the steps in docs/deploy-free.md.
+- 2026-12-14: **Everything free, no card** (CEO: "بدي اشي مجاني 100%"). Firebase stays on the free Spark plan (Firestore, Auth, Hosting); the same function code runs on **Vercel Hobby** through `firebase/functions/src/http.ts` (Firebase callable protocol, ID-token check, daily Vercel Cron for stale orders); photos on **Cloudinary Free** with signed upload tickets. Emulators unchanged for local work. Login codes are emailed with **Brevo** (free, 300 a day, no own domain; replaced Resend, CEO "آه، بدّل لـ Brevo"). Setup: docs/deploy-free.md. Note: Vercel Hobby is for non-commercial use, so move to a paid plan before charging money.
+- 2026-12-14: **Phone-number sign-in removed everywhere** (app, test accounts, `server/`) (CEO). Test accounts are `@lokma.test` emails with fixed codes on the emulators only.
 - 2026-11-30: Three languages (Arabic, Hebrew, English), with right-to-left and left-to-right layouts.
 - 2026-11-30: Home-food licensing is researched in stage 0 with a lawyer. This blocks stage 7.
 - 2026-11-30: Mobile framework: **Flutter** (CEO's choice; Flutter 3.47 is installed). It replaces the Expo assumption in the brief; confirm in stage 2.
@@ -52,6 +56,8 @@
 ## Approvals log (level B)
 | Date | Action | Scope | User's words |
 |---|---|---|---|
+| 2026-12-14 | Change the stage-2 backend decision | Supabase → Firebase, whole backend | "انقل كل إشي لـ Firebase" |
+| 2026-12-14 | Hosting of server functions and photos | Firebase Spark + Vercel + Cloudinary (all free, no card) | "Firebase + خدمات مجانية (Recommended)" |
 
 ## Model log
 | Stage | Main work done by | Notes |

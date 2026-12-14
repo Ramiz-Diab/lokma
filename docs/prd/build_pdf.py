@@ -18,6 +18,8 @@ HERE = Path(__file__).parent
 OUT = HERE / "out"
 FEATURES = sorted(HERE.glob("F*.md"))
 team = json.loads((HERE / "team.json").read_text(encoding="utf-8"))
+FONTS = HERE.parents[1] / "app" / "assets" / "fonts"
+CREDITS = HERE.parents[1] / "scripts" / "demo-photos" / "credits.json"
 
 
 def fill(text: str) -> str:
@@ -112,6 +114,7 @@ li { margin: 2px 0; }
 figure.wf { text-align: center; margin: 10px 0; page-break-inside: avoid; }
 figure.wf svg { max-width: 100%; height: auto; max-height: 150mm; }
 figcaption { font-size: 9pt; color: #555; }
+.credits { page-break-before: always; font-size: 9pt; }
 .feature { page-break-before: always; }
 .cover { text-align: center; padding-top: 4mm; }
 .cover h1 { border: none; font-size: 24pt; margin-bottom: 4px; }
@@ -151,12 +154,37 @@ def cover() -> str:
 """
 
 
+def fonts() -> str:
+    """The app's font (IBM Plex) for the wireframes, from app/assets/fonts."""
+    out = []
+    for script in ("Hebrew", "Arabic"):
+        for weight, name in ((400, "Regular"), (500, "Medium"), (600, "SemiBold"), (700, "Bold")):
+            f = FONTS / f"IBMPlexSans{script}-{name}.ttf"
+            if f.exists():
+                out.append(f"@font-face {{ font-family: 'IBM Plex Sans {script}'; font-weight: {weight}; "
+                           f"src: url('{f.resolve().as_uri()}'); }}")
+    return "\n".join(out)
+
+
+def photo_credits() -> str:
+    """Wireframe photos are from Wikimedia Commons: their licences ask for credit."""
+    if not CREDITS.exists():
+        return ""
+    items = "".join(
+        f"<li>{html.escape(c['title'].removeprefix('File:'))}: {html.escape(c['artist'])}, {html.escape(c['license'])}</li>"
+        for c in json.loads(CREDITS.read_text(encoding="utf-8")).values()
+    )
+    return (f'<section class="box credits"><h2>קרדיט לתמונות ב-Wireframes</h2>'
+            f"<p>תמונות המנות לקוחות מ-Wikimedia Commons ומשמשות לפי הרישיון של כל תמונה:</p><ul>{items}</ul></section>")
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     parts = [cover()]
     for f in FEATURES:
         parts.append(f'<section class="feature">{md_to_html(fill(f.read_text(encoding="utf-8")))}</section>')
-    doc = f"<!DOCTYPE html><html lang='he' dir='rtl'><head><meta charset='utf-8'><title>Lokma Sprint 01 PRDs</title><style>{CSS}</style></head><body>{''.join(parts)}</body></html>"
+    parts.append(photo_credits())
+    doc = f"<!DOCTYPE html><html lang='he' dir='rtl'><head><meta charset='utf-8'><title>Lokma Sprint 01 PRDs</title><style>{fonts()}{CSS}</style></head><body>{''.join(parts)}</body></html>"
     html_path = OUT / "sprint01.html"
     html_path.write_text(doc, encoding="utf-8")
     print("wrote", html_path)

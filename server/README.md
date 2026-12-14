@@ -1,6 +1,6 @@
 # Lokma server (Express + MongoDB)
 
-The Lokma backend, ported from the Supabase version (`../supabase`) to Express + MongoDB
+The Lokma backend as an Express + MongoDB API (the app itself runs on Firebase, `../firebase`),
 in the same layout as the course server: `routes → controllers → models`.
 The error codes (`LOKMA_*`) are the same ones the app already handles.
 
@@ -16,7 +16,8 @@ npm run dev                 # http://localhost:3000/health
 npm test                    # 19 API tests on an in-memory MongoDB (no Docker needed)
 ```
 
-Sign-in codes are printed in the console (`SMS_PROVIDER=console`). The test phones in
+Sign-in is a 6-digit code by email (no phone numbers). Codes are printed in the console
+(`EMAIL_PROVIDER=console`); `EMAIL_PROVIDER=resend` sends real emails. The test addresses in
 `OTP_TEST_CODES` have fixed codes (ignored when `NODE_ENV=production`).
 `GEMINI_API_KEY` is optional: without it every AI route answers from the built-in rules (`ai: false`).
 
@@ -37,7 +38,7 @@ Send `Authorization: Bearer <token>` where a route needs a user. Money is in ago
 
 | Route | |
 |---|---|
-| `POST /auth/otp/send` `{phone}` · `POST /auth/otp/verify` `{phone, code}` → `{token, user, isNew}` | sign-in |
+| `POST /auth/otp/send` `{email}` · `POST /auth/otp/verify` `{email, code}` → `{token, user, isNew}` | sign-in |
 | `GET/PATCH/DELETE /me` | profile; delete is refused while orders are open, then personal data is erased |
 | `GET /menu?day=` | what can be ordered that day |
 | `GET /kitchens` · `GET /kitchens/:id` · `/:id/dishes?day=` · `/:id/reviews` | public kitchens |
@@ -52,6 +53,6 @@ Send `Authorization: Bearer <token>` where a route needs a user. Money is in ago
 
 ## Not here yet
 
-- Live updates (Supabase Realtime): the app polls for now; Socket.IO can come later.
-- A real SMS provider (the place for it is `sendSms` in `services/otp.js`).
-- The Flutter app still talks to Supabase; moving it to this API is the next step.
+- Live updates: polling for now; Socket.IO can come later.
+- A verified sending domain in Resend for real sign-in emails (`sendEmail` in `services/otp.js`).
+- The Flutter app talks to Firebase, not to this API.

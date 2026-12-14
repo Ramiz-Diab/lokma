@@ -7,17 +7,18 @@
 - [ ] 🧑‍💼 **سياسة الخصوصية وشروط الاستخدام** بالعربي والعبري. المحامي بيراجعهم. المتاجر بتطلب رابط لسياسة الخصوصية.
 - [ ] 🧑‍💼 المقابلات (5 ستات و10 زباين) حسب [00-interviews.md](00-interviews.md).
 
-## 2. السيرفر (Supabase الحقيقي)
-- [ ] 🧑‍💼 افتح حساب Supabase ومشروع جديد، بمنطقة **eu-central-1 (Frankfurt)**.
-- [ ] ⏳ أنا بربط المشروع وبرفع الـmigrations والـfunctions (`supabase link` و`db push` و`functions deploy`).
-- [ ] 🧑‍💼 حطّ مفتاح Gemini كـsecret بالسيرفر: `npx supabase secrets set GEMINI_API_KEY=...`
-- [ ] 🧑‍💼 **إيميل الكود:** الصق `supabase/templates/login_code.html` بقالبَي Magic Link و Confirm signup، وركّب مرسل مجاني (Resend) من Supabase Dashboard ← Auth ← Emails ← SMTP.
-- [ ] 🧑‍💼 **Google:** OAuth Client بـ Google Cloud، وفعّل Google بـ Supabase Dashboard ← Auth ← Providers، وزيد `com.lokma.lokma://login-callback` للـ Redirect URLs، وحط `GOOGLE_SIGN_IN=true` بإعدادات التطبيق. الخطوات: `docs/auth.md`.
-- [ ] 🧑‍💼 **أطفي دخول التلفون** بالمشروع المستضاف (Auth ← Providers ← Phone)، لأنه ما في مزوّد SMS.
-- [ ] 🧑‍💼 أول حساب أدمن: سجّل دخول بالتطبيق برقمك، وبعدين من SQL Editor:
-      `update profiles set is_admin = true where id = '<your user id>';`
-- [ ] ✅ الحماية جوّا قاعدة البيانات (RLS) مفحوصة. ✅ الإلغاء التلقائي للطلبات اللي ما حدا ردّ عليها (pg_cron) شغّال.
-- [ ] 🧑‍💼 فعّل النسخ الاحتياطي (Backups) من إعدادات المشروع.
+## 2. السيرفر (Firebase الحقيقي)
+- [x] مشروع Firebase مجاني `lokma-31c69`، Firestore بـ `europe-west1`، الدخول بـ Google بس.
+- [ ] 🧑‍💼 الحسابات المجانية والمفاتيح وأول رفع: اتبع docs/deploy-free.md (Vercel وCloudinary وBrevo وGemini).
+- [ ] 🧑‍💼 زيد تطبيق ويب وأندرويد (`com.lokma.lokma`) وآيفون بالمشروع، وابعتلي إعداداتهم العامة (مش أسرار) لـ `app/env.json`.
+- [ ] ⏳ أنا بجهّز أوامر الرفع (`firebase deploy --only firestore,storage,functions`)، وإنت بتشغّلها أول مرة.
+- [ ] 🧑‍💼 حطّ الأسرار بنفسك بـ Vercel: `GEMINI_API_KEY` و`BREVO_API_KEY` و`LOGIN_EMAIL_FROM` (الأوامر بـ docs/deploy-free.md).
+- [ ] 🧑‍💼 **إيميل الكود:** حساب Brevo مجاني، وتأكيد عنوان المُرسل (مثلاً الجيميل). لاحقاً دومين لقمة عشان ما يروح للسبام. الخطوات: `docs/auth.md`.
+- [ ] 🧑‍💼 **Google:** فعّل Google بـ Authentication ← Sign-in method، وزيد بصمات SHA لأندرويد، وحط `GOOGLE_SIGN_IN=true` بإعدادات التطبيق.
+- [ ] ✅ **ما في دخول برقم تلفون** بالكود. 🧑‍💼 خلّي Phone مطفي بـ Authentication ← Sign-in method.
+- [ ] 🧑‍💼 أول حساب أدمن: سجّل دخول بالتطبيق بإيميلك، وبعدين `node scripts/make-admin.mjs <your email> --project <id>`.
+- [ ] ✅ قواعد الحماية (`firestore.rules` و`storage.rules`) مفحوصة. ✅ الإلغاء التلقائي للطلبات اللي ما حدا ردّ عليها (كل 15 دقيقة) جاهز.
+- [ ] 🧑‍💼 فعّل النسخ الاحتياطي لـ Firestore (Backups / Point-in-time recovery).
 
 ## 3. التطبيق
 - [ ] ✅ الاسم "لُقمة" على أندرويد وآيفون والويب.
@@ -25,7 +26,7 @@
 - [ ] ✅ حذف الحساب من جوّا التطبيق (المتاجر بتطلبه).
 - [ ] ✅ بناء أندرويد بينجح (`flutter build apk --release`). **بس هلّق موقّع بمفتاح تطوير.**
 - [ ] 🧑‍💼 **مفتاح توقيع أندرويد (keystore):** بعمله معك، وإنت بتحفظه بمكان آمن. إذا ضاع، ما بتقدر تحدّث التطبيق أبداً.
-- [ ] ⏳ إشعارات التلفون (FCM): 🧑‍💼 افتح مشروع Firebase وابعتلي `google-services.json` و`GoogleService-Info.plist`.
+- [ ] ⏳ إشعارات التلفون (FCM): بنفس مشروع Firebase، بعد ما يجهز القسم 2.
 - [ ] ⏳ آيفون: البناء بده جهاز Mac مع Xcode (أو خدمة بناء سحابية زي Codemagic).
 
 ## 4. المتاجر

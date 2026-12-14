@@ -1,28 +1,40 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../data/profile.dart';
+import 'backend.dart';
 
-final supabaseProvider = Provider<SupabaseClient>(
-  (ref) => Supabase.instance.client,
+final backendProvider = Provider<Backend>((ref) => Backend.instance());
+
+/// Emits on every sign-in / sign-out.
+final authStateProvider = StreamProvider<User?>(
+  (ref) => ref.watch(backendProvider).auth.authStateChanges(),
 );
 
-/// Emits on every sign-in / sign-out / token refresh.
-final authStateProvider = StreamProvider<AuthState>(
-  (ref) => ref.watch(supabaseProvider).auth.onAuthStateChange,
-);
+/// The signed-in user (`session.user.id`), or null for a guest.
+class SessionUser {
+  final String id;
+  final String? email;
+  const SessionUser(this.id, this.email);
+}
+
+class Session {
+  final SessionUser user;
+  const Session(this.user);
+}
 
 final sessionProvider = Provider<Session?>((ref) {
   ref.watch(authStateProvider);
-  return ref.watch(supabaseProvider).auth.currentSession;
+  final u = ref.watch(backendProvider).auth.currentUser;
+  return u == null ? null : Session(SessionUser(u.uid, u.email));
 });
 
 final profileRepositoryProvider = Provider<ProfileRepository>(
-  (ref) => ProfileRepository(ref.watch(supabaseProvider)),
+  (ref) => ProfileRepository(ref.watch(backendProvider)),
 );
 
-/// The signed-in user's profile, or null when browsing as a guest.
+/// The signed-in user's profile (created on first sign-in), or null for a guest.
 final myProfileProvider = FutureProvider<Profile?>((ref) async {
   final session = ref.watch(sessionProvider);
   if (session == null) return null;

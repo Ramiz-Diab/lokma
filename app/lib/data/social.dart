@@ -1,4 +1,6 @@
-import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+
+import '../core/backend.dart';
 
 class ChatMessage {
   final String id;
@@ -19,7 +21,9 @@ class ChatMessage {
     id: j['id'] as String,
     senderId: j['sender_id'] as String?,
     body: j['body'] as String,
-    createdAt: DateTime.parse(j['created_at'] as String),
+    createdAt: j['created_at'] == null
+        ? DateTime.now()
+        : DateTime.parse(j['created_at'] as String),
   );
 }
 
@@ -45,53 +49,56 @@ class Review {
 }
 
 /// Order chat (one thread per order, only the two parties) and reviews.
+/// Messages are written straight to Firestore; firestore.rules checks the sender.
 class SocialRepository {
-  final SupabaseClient _db;
-  SocialRepository(this._db);
+  final Backend _b;
+  SocialRepository(this._b);
 
-  /// Live, ordered thread for an order (Realtime + RLS).
-  Stream<List<ChatMessage>> messages(String orderId) => _db
-      .from('messages')
-      .stream(primaryKey: ['id'])
-      .eq('order_id', orderId)
-      .order('created_at')
-      .map((rows) => rows.map(ChatMessage.fromJson).toList());
+  CollectionReference<Map<String, dynamic>> _thread(String orderId) =>
+      _b.db.collection('orders/$orderId/messages');
+
+  /// Live, ordered thread for an order.
+  Stream<List<ChatMessage>> messages(String orderId) => _thread(orderId)
+      .orderBy('created_at')
+      .snapshots()
+      .map((s) => s.docs.map((d) => ChatMessage.fromJson(docJson(d))).toList());
 
   Future<void> send(String orderId, String body) async {
     final text = body.trim();
     if (text.isEmpty) return;
-    await _db.from('messages').insert({'order_id': orderId, 'body': text});
+    await _thread(orderId).add({
+      'sender_id': _b.uid,
+      'body': text,
+      'created_at': FieldValue.serverTimestamp(),
+    });
   }
 
   Future<Review?> reviewFor(String orderId) async {
-    final row = await _db
-        .from('reviews')
-        .select('order_id, stars, comment, created_at')
-        .eq('order_id', orderId)
-        .maybeSingle();
-    return row == null ? null : Review.fromJson(row);
+    final snap = await _b.db.doc('reviews/$orderId').get();
+    return snap.exists
+        ? Review.fromJson(docJson(snap, idField: 'order_id'))
+        : null;
   }
 
   Future<Review> submitReview(String orderId, int stars, String comment) async {
-    final row = await _db.rpc(
-      'submit_review',
-      params: {
-        'p_order_id': orderId,
-        'p_stars': stars,
-        'p_comment': comment.trim(),
-      },
-    );
+    final row = await _b.call('submitReview', {
+      'order_id': orderId,
+      'stars': stars,
+      'comment': comment.trim(),
+    });
     return Review.fromJson(row as Map<String, dynamic>);
   }
 
-  /// Latest reviews of a kitchen, for the dish page. No customer identity is exposed.
+  /// Latest reviews of a kitchen, for the dish page. No customer identity is stored.
   Future<List<Review>> kitchenReviews(String kitchenId, {int limit = 5}) async {
-    final rows = await _db
-        .from('reviews')
-        .select('order_id, stars, comment, created_at')
-        .eq('kitchen_id', kitchenId)
-        .order('created_at', ascending: false)
-        .limit(limit);
-    return rows.map(Review.fromJson).toList();
+    final snap = await _b.db
+        .collection('reviews')
+        .where('kitchen_id', isEqualTo: kitchenId)
+        .orderBy('created_at', descending: true)
+        .limit(limit)
+        .get();
+    return snap.docs
+        .map((d) => Review.fromJson(docJson(d, idField: 'order_id')))
+        .toList();
   }
 }

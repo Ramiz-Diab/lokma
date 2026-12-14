@@ -7,7 +7,7 @@ import '../../data/orders.dart';
 import '../customer/customer_providers.dart';
 
 final kitchenRepositoryProvider = Provider<KitchenRepository>(
-  (ref) => KitchenRepository(ref.watch(supabaseProvider)),
+  (ref) => KitchenRepository(ref.watch(backendProvider)),
 );
 
 /// The signed-in user's kitchen, or null if they haven't opened one.

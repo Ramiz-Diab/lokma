@@ -19,11 +19,11 @@ export const overview = async (req, res) => {
   res.json({ pendingKitchens, approvedKitchens, ordersToday, openOrders, openReports, customers });
 };
 
-// GET /admin/kitchens?status=pending → with address and the owner's phone, for checking
+// GET /admin/kitchens?status=pending → with address and the owner's email, for checking
 export const listKitchens = async (req, res) => {
   const filter = KITCHEN_STATUSES.includes(req.query.status) ? { status: req.query.status } : {};
   res.json(
-    await Kitchen.find(filter).select("+privateInfo").populate("owner", "phone fullName").sort({ createdAt: -1 }).limit(500),
+    await Kitchen.find(filter).select("+privateInfo").populate("owner", "email fullName").sort({ createdAt: -1 }).limit(500),
   );
 };
 

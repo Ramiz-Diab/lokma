@@ -26,11 +26,7 @@ class DishImage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final url = path == null
         ? null
-        : ref
-              .watch(supabaseProvider)
-              .storage
-              .from('photos')
-              .getPublicUrl(path!);
+        : ref.watch(backendProvider).photoUrl(path!);
     final placeholder = Center(
       child: Icon(
         Icons.ramen_dining_outlined,

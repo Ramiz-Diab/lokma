@@ -6,7 +6,7 @@
 |---|---|
 | **מוצר** | לוקמה (Lokma), שוק אוכל ביתי בנצרת והסביבה |
 | **אחראי/ת אפיון ופיתוח** | {{STUDENT_A}} |
-| **גרסה ותאריך** | 1.0 · 13.12.2026 |
+| **גרסה ותאריך** | 1.1 · 14.12.2026 (מימוש השרת עבר ל-Firebase) |
 | **סטטוס** | ממומש, מוגש בספרינט 01 |
 | **מזהים** | FR-201 עד FR-209 · US-201 עד US-205 |
 | **מסכים** | S-04 דף מנה (הוספה לסל) · S-07 הסל שלך · S-08 מעקב הזמנה |
@@ -113,7 +113,8 @@
 - מצב הסל וכפתורי הסל: `app/lib/features/customer/cart_provider.dart`
 - מסך הסל, בדיקת אלרגנים, מפתח נגד כפילות (FR-205 עד FR-209): `app/lib/features/customer/cart_screen.dart`
 - הוספה מדף המנה: `app/lib/features/customer/dish_screen.dart`
-- נעילת מלאי בשרת: `supabase/migrations/` (הפונקציה place_order)
+- נעילת מלאי ומניעת כפילות בשרת: Cloud Function `placeOrder` ב-`firebase/functions/src/orders.ts` (טרנזקציה של Firestore, אוסף `idempotency`)
+- בדיקות שרת: `firebase/functions/test/functions.test.mjs` (הזמנה כפולה, מכירת יתר, 6 לקוחות על 3 מנות)
 - בדיקות: `app/test/prd_gaps_test.dart`
 
 ## 11. מקורות

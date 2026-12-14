@@ -1,4 +1,5 @@
-/// Plain data models mirroring the Supabase schema (snake_case JSON).
+/// Plain data models. Firestore documents use the same snake_case field names
+/// (see firebase/functions/src and firestore.rules).
 library;
 
 enum KitchenStatus { pending, approved, suspended }
@@ -80,11 +81,11 @@ class Kitchen {
     name: j['name'] as String,
     bio: (j['bio'] as String?) ?? '',
     town: j['town'] as String,
-    delivers: j['delivers'] as bool,
-    deliveryFeeAgorot: j['delivery_fee_agorot'] as int,
+    delivers: (j['delivers'] as bool?) ?? false,
+    deliveryFeeAgorot: (j['delivery_fee_agorot'] as num? ?? 0).toInt(),
     status: KitchenStatus.values.byName(j['status'] as String),
-    ratingAvg: (j['rating_avg'] as num).toDouble(),
-    ratingCount: j['rating_count'] as int,
+    ratingAvg: ((j['rating_avg'] as num?) ?? 0).toDouble(),
+    ratingCount: (j['rating_count'] as num? ?? 0).toInt(),
     photoPath: j['photo_path'] as String?,
     approxLat: (j['approx_lat'] as num?)?.toDouble(),
     approxLng: (j['approx_lng'] as num?)?.toDouble(),
@@ -109,8 +110,8 @@ class DishDay {
   factory DishDay.fromJson(Map<String, dynamic> j) => DishDay(
     dishId: j['dish_id'] as String,
     day: DateTime.parse(j['day'] as String),
-    portionsTotal: j['portions_total'] as int,
-    portionsLeft: j['portions_left'] as int,
+    portionsTotal: (j['portions_total'] as num).toInt(),
+    portionsLeft: (j['portions_left'] as num).toInt(),
   );
 }
 
@@ -145,6 +146,21 @@ class Dish {
 
   bool get allergensConfirmed => allergensConfirmedAt != null;
 
+  Dish withDays(Iterable<DishDay> d) => Dish(
+    id: id,
+    kitchenId: kitchenId,
+    name: name,
+    description: description,
+    ingredients: ingredients,
+    priceAgorot: priceAgorot,
+    tags: tags,
+    allergens: allergens,
+    allergensConfirmedAt: allergensConfirmedAt,
+    photoPath: photoPath,
+    isActive: isActive,
+    days: d.toList(),
+  );
+
   DishDay? dayOf(DateTime d) {
     for (final x in days) {
       final same =
@@ -160,7 +176,7 @@ class Dish {
     name: j['name'] as String,
     description: (j['description'] as String?) ?? '',
     ingredients: (j['ingredients'] as String?) ?? '',
-    priceAgorot: j['price_agorot'] as int,
+    priceAgorot: (j['price_agorot'] as num).toInt(),
     tags: ((j['tags'] as List?) ?? const [])
         .map((e) => DishTag.fromDb(e as String))
         .toSet(),
@@ -172,10 +188,30 @@ class Dish {
         : DateTime.parse(j['allergens_confirmed_at'] as String),
     photoPath: j['photo_path'] as String?,
     isActive: (j['is_active'] as bool?) ?? true,
-    days: ((j['dish_days'] as List?) ?? const [])
-        .map((e) => DishDay.fromJson(e as Map<String, dynamic>))
-        .toList(),
+    days: _daysOf(j),
   );
+
+  /// Portions per day: Firestore keeps them as `days: {"YYYY-MM-DD": {total, left}}`.
+  static List<DishDay> _daysOf(Map<String, dynamic> j) {
+    final map = j['days'];
+    if (map is Map) {
+      final out = [
+        for (final e in map.entries)
+          if (e.value is Map)
+            DishDay(
+              dishId: j['id'] as String,
+              day: DateTime.parse(e.key as String),
+              portionsTotal: ((e.value as Map)['total'] as num).toInt(),
+              portionsLeft: ((e.value as Map)['left'] as num).toInt(),
+            ),
+      ];
+      out.sort((a, b) => a.day.compareTo(b.day));
+      return out;
+    }
+    return ((j['dish_days'] as List?) ?? const [])
+        .map((e) => DishDay.fromJson(e as Map<String, dynamic>))
+        .toList();
+  }
 }
 
 /// Today's date in Israel (the server uses Asia/Jerusalem for "today").

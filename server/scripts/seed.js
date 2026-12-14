@@ -26,7 +26,7 @@ const uploads = path.resolve(process.env.UPLOAD_DIR ?? path.join(here, "../uploa
 
 const demo = [
   {
-    phone: "972500000101",
+    email: "cook@lokma.test",
     cook: "أم جريس",
     kitchen: {
       name: "مطبخ أم جريس",
@@ -65,7 +65,7 @@ const demo = [
     ],
   },
   {
-    phone: "972500000102",
+    email: "cook2@lokma.test",
     cook: "هالة",
     kitchen: {
       name: "بيت الستّ هالة",
@@ -104,7 +104,7 @@ const demo = [
     ],
   },
   {
-    phone: "972500000103",
+    email: "cook3@lokma.test",
     cook: "سما",
     kitchen: {
       name: "حلويات ومعجنات سما",
@@ -136,7 +136,7 @@ await connectToDatabase(uri);
 let dishCount = 0;
 for (const cook of demo) {
   const user = await User.findOneAndUpdate(
-    { phone: cook.phone },
+    { email: cook.email },
     { $set: { fullName: cook.cook, town: "الناصرة" } },
     { upsert: true, returnDocument: "after", setDefaultsOnInsert: true },
   );

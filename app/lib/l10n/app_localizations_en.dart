@@ -186,7 +186,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errConfig =>
-      'The app isn\'t connected to a server. Run it with SUPABASE_URL and SUPABASE_ANON_KEY';
+      'The app isn\'t connected to Firebase. Run it with env.json (see README)';
 
   @override
   String get kitchenSetupTitle => 'Open your kitchen';
@@ -1234,7 +1234,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get otpLocked => 'Too many tries. Try again in an hour.';
+  String get otpLocked =>
+      'Too many tries. Ask for a new code in a few minutes.';
+
+  @override
+  String get otpTooSoon => 'Wait a moment before asking for a new code';
 
   @override
   String resendIn(int seconds) {

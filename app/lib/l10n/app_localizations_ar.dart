@@ -184,7 +184,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errConfig =>
-      'التطبيق مش موصول بالسيرفر. شغّله مع SUPABASE_URL وSUPABASE_ANON_KEY';
+      'التطبيق مش موصول بـ Firebase. شغّله مع env.json (شوف README)';
 
   @override
   String get kitchenSetupTitle => 'افتحي مطبخك';
@@ -1228,7 +1228,10 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get otpLocked => 'محاولات كتير. جرّب كمان ساعة.';
+  String get otpLocked => 'محاولات كتير. اطلب رمز جديد بعد شوي.';
+
+  @override
+  String get otpTooSoon => 'استنّى شوي قبل ما تطلب رمز جديد';
 
   @override
   String resendIn(int seconds) {

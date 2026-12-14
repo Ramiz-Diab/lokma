@@ -11,7 +11,7 @@ import '../../data/models.dart';
 import '../../l10n/app_localizations.dart';
 
 final aiRepositoryProvider = Provider<AiRepository>(
-  (ref) => AiRepository(ref.watch(supabaseProvider)),
+  (ref) => AiRepository(ref.watch(backendProvider)),
 );
 
 /// Translates a server reason code into a short line for the user.

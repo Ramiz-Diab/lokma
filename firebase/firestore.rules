@@ -1,0 +1,108 @@
+rules_version = '2';
+
+// Lokma Firestore security rules.
+// Reads: each user sees only what they should (replaces Postgres Row Level Security).
+// Writes: only the profile (limited fields) and chat messages are written from the app.
+// Everything with a business rule (orders, portions, dishes, kitchens, reviews, reports,
+// admin actions) is written by Cloud Functions with the Admin SDK, which bypasses these
+// rules; clients are denied those writes here.
+//
+// A kitchen's document id is its owner's uid, so "owns kitchen K" is `K == request.auth.uid`.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function isAdmin() {
+      return signedIn()
+        && get(/databases/$(database)/documents/profiles/$(me())).data.get('is_admin', false) == true;
+    }
+    function isOrderParty(orderId) {
+      let o = get(/databases/$(database)/documents/orders/$(orderId)).data;
+      return signedIn() && (o.customer_id == me() || o.kitchen_id == me());
+    }
+
+    // ------------------------------------------------------------ profiles
+    // You see and edit only yourself (admins see everyone). is_admin is never set from the app.
+    match /profiles/{uid} {
+      function validProfile(d) {
+        return d.full_name is string && d.full_name.size() <= 80
+          && d.locale in ['ar', 'he', 'en']
+          && (d.town == null || (d.town is string && d.town.size() <= 60))
+          && d.avoid_allergens is list && d.avoid_allergens.size() <= 12
+          && d.avoid_allergens.hasOnly(['gluten', 'dairy', 'eggs', 'fish', 'shellfish', 'peanuts',
+               'tree_nuts', 'soy', 'sesame', 'celery', 'mustard', 'sulphites']);
+      }
+      allow read: if signedIn() && (uid == me() || isAdmin());
+      allow create: if signedIn() && uid == me()
+        && request.resource.data.keys().hasOnly(['full_name', 'locale', 'town', 'avoid_allergens', 'is_admin', 'created_at'])
+        && request.resource.data.get('is_admin', false) == false
+        && validProfile(request.resource.data);
+      allow update: if signedIn() && uid == me()
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['full_name', 'locale', 'town', 'avoid_allergens', 'updated_at'])
+        && validProfile(request.resource.data);
+    }
+
+    // ------------------------------------------------------------ kitchens
+    // Approved kitchens are public; owners and admins see the rest. Written by functions.
+    match /kitchens/{kitchenId} {
+      allow read: if resource.data.status == 'approved'
+        || (signedIn() && resource.data.owner_id == me())
+        || isAdmin();
+
+      // Exact address: the owner and admins only. Customers get it from getPickupAddress.
+      match /private/{doc} {
+        allow read: if (signedIn() && kitchenId == me()) || isAdmin();
+      }
+    }
+
+    // ------------------------------------------------------------ dishes
+    // Public when orderable (is_public); owners and admins see all of theirs.
+    match /dishes/{dishId} {
+      allow read: if resource.data.is_public == true
+        || (signedIn() && resource.data.kitchen_id == me())
+        || isAdmin();
+    }
+
+    // ------------------------------------------------------------ orders
+    // Only the two parties (and admins). Placed and changed through functions only.
+    match /orders/{orderId} {
+      allow read: if signedIn()
+        && (resource.data.customer_id == me() || resource.data.kitchen_id == me() || isAdmin());
+
+      match /events/{eventId} {
+        allow read: if isOrderParty(orderId) || isAdmin();
+      }
+
+      // Chat: one thread per order, only the two parties. Server time only.
+      match /messages/{messageId} {
+        allow read: if isOrderParty(orderId) || isAdmin();
+        allow create: if isOrderParty(orderId)
+          && request.resource.data.keys().hasOnly(['sender_id', 'body', 'created_at'])
+          && request.resource.data.sender_id == me()
+          && request.resource.data.body is string
+          && request.resource.data.body.trim().size() >= 1
+          && request.resource.data.body.size() <= 1000
+          && request.resource.data.created_at == request.time;
+      }
+    }
+
+    // ------------------------------------------------------------ reviews
+    // Public to read (they never hold who wrote them). Written by submitReview.
+    match /reviews/{orderId} {
+      allow read: if true;
+    }
+
+    // ------------------------------------------------------------ reports
+    match /reports/{reportId} {
+      allow read: if signedIn() && (resource.data.reporter_id == me() || isAdmin());
+    }
+
+    // Everything else (counters, idempotency keys, login codes, AI usage) is server-only.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

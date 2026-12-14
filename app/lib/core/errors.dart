@@ -1,8 +1,9 @@
-import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:cloud_functions/cloud_functions.dart';
+import 'package:firebase_core/firebase_core.dart';
 
 import '../l10n/app_localizations.dart';
 
-/// Server errors are raised as `LOKMA_<CODE>[:detail...]` by the database RPCs.
+/// Server errors are raised as `LOKMA_<CODE>[:detail...]` by the Cloud Functions.
 class LokmaError {
   final String code;
   final List<String> details;
@@ -20,13 +21,19 @@ class LokmaError {
 }
 
 String _rawMessage(Object e) => switch (e) {
-  PostgrestException p => p.message,
-  AuthException a => a.message,
+  FirebaseFunctionsException f => f.message ?? f.code,
+  // Firestore refused a read or write (security rules).
+  FirebaseException f when f.code == 'permission-denied' => 'LOKMA_FORBIDDEN',
+  FirebaseException f => f.message ?? f.code,
   _ => e.toString(),
 };
 
 bool isNetworkError(Object e) {
   final s = e.toString();
+  if (e is FirebaseException &&
+      (e.code == 'unavailable' || e.code == 'network-request-failed')) {
+    return true;
+  }
   return s.contains('SocketException') ||
       s.contains('ClientException') ||
       s.contains('Failed host lookup') ||

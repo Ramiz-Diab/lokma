@@ -7,12 +7,17 @@ import { connectToDatabase, disconnectFromDatabase } from "../config/database.js
 import { createApp } from "../app.js";
 import { ilDay } from "../services/dates.js";
 
+/** Test address number i (0..29). */
+export function testEmail(i) {
+  return `user${String(i).padStart(2, "0")}@lokma.test`;
+}
+
 process.env.NODE_ENV = "test";
 process.env.JWT_SECRET = "test-secret";
-process.env.ADMIN_PHONES = "972500000001";
+process.env.ADMIN_EMAILS = "admin@lokma.test";
 process.env.GEMINI_API_KEY = ""; // AI must work without Gemini
-process.env.OTP_TEST_CODES = Array.from({ length: 30 }, (_, i) => `9725000001${String(i).padStart(2, "0")}:1111${String(i).padStart(2, "0")}`)
-  .concat("972500000001:999999")
+process.env.OTP_TEST_CODES = Array.from({ length: 30 }, (_, i) => `${testEmail(i)}:1111${String(i).padStart(2, "0")}`)
+  .concat("admin@lokma.test:999999")
   .join(",");
 
 export const app = createApp({ log: false });
@@ -37,12 +42,12 @@ export function useDatabase() {
   });
 }
 
-/** Signs in a test phone (index 0..29) and returns { token, user, auth }. */
+/** Signs in a test email (index 0..29, or "admin") and returns { token, user, auth }. */
 export async function signIn(i) {
-  const phone = i === "admin" ? "972500000001" : `9725000001${String(i).padStart(2, "0")}`;
+  const email = i === "admin" ? "admin@lokma.test" : testEmail(i);
   const code = i === "admin" ? "999999" : `1111${String(i).padStart(2, "0")}`;
-  await api().post("/auth/otp/send").send({ phone }).expect(200);
-  const res = await api().post("/auth/otp/verify").send({ phone, code }).expect(200);
+  await api().post("/auth/otp/send").send({ email }).expect(200);
+  const res = await api().post("/auth/otp/verify").send({ email, code }).expect(200);
   return { ...res.body, auth: { Authorization: `Bearer ${res.body.token}` } };
 }
 

@@ -6,7 +6,7 @@
 |---|---|
 | **מוצר** | לוקמה (Lokma), שוק אוכל ביתי בנצרת והסביבה |
 | **אחראי/ת אפיון ופיתוח** | {{STUDENT_B}} |
-| **גרסה ותאריך** | 1.0 · 13.12.2026 |
+| **גרסה ותאריך** | 1.1 · 14.12.2026 (מימוש השרת עבר ל-Firebase) |
 | **סטטוס** | ממומש, מוגש בספרינט 01 |
 | **מזהים** | FR-601 עד FR-607 · US-601 עד US-604 |
 | **מסך** | S-11 המטבח שלי · לשונית "תחזית" |
@@ -104,9 +104,11 @@
 ## 10. מימוש בקוד
 - המסך, ההסבר וכפתור "לאמץ" (FR-603 עד FR-606): `app/lib/features/ai/forecast_view.dart`
 - קריאה לשירות: `app/lib/data/ai.dart`
-- הנוסחה, הבסיס ורמת הביטחון (FR-601, FR-602, FR-605): `supabase/functions/_shared/rules.ts` (forecast)
-- נתוני המכירות ל-28 יום, רק למטבח של הטבחית: `supabase/migrations/20261201000300_ai_quota.sql` (kitchen_sales_stats)
-- הטיפ (FR-607): `supabase/functions/ai/index.ts`
+- הנוסחה, הבסיס ורמת הביטחון (FR-601, FR-602, FR-605): `firebase/functions/src/rules.ts` (forecast)
+- נתוני המכירות ל-28 יום, רק למטבח של הטבחית: `salesStats` ב-`firebase/functions/src/ai.ts`
+- הטיפ (FR-607): Cloud Function `ai` ב-`firebase/functions/src/ai.ts`
+- שמירת הכמות למחר (FR-604, FR-606): Cloud Function `setDishDay` ב-`firebase/functions/src/kitchens.ts`
+- בדיקות: `firebase/functions/test/rules.test.mjs`, `firebase/functions/test/functions.test.mjs`
 
 ## 11. מקורות
 - תרגול 1 ותרגול 2 בקורס.

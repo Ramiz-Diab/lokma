@@ -1,39 +1,75 @@
-// Seeds DEMO kitchens and dishes (with real photos) into the LOCAL Supabase stack,
-// so the app looks like it will in real use. Safe to run again: it replaces the demo data.
-// Refuses to run against anything other than a local stack.
-// Usage: node scripts/seed-demo.mjs   (photos come from scripts/fetch-demo-photos.mjs)
-import { execSync } from 'node:child_process';
+// Seeds DEMO kitchens and dishes (with real photos), so the app looks like it will in real use.
+// Safe to run again: it replaces the demo data.
+//
+// Local emulators (default):  node scripts/seed-demo.mjs
+//   The demo cooks sign in from the login screen's test buttons (cook@lokma.test = Um Jiris).
+//
+// Real project:  node scripts/seed-demo.mjs --real <service-account-key.json>
+//   Writes to the project the key belongs to. No sign-in accounts are created: the demo
+//   kitchens have fixed ids (demo-1..3) and `demo: true`. Photos go to Cloudinary when
+//   CLOUDINARY_URL is set, otherwise the dishes have no photo.
+import { createRequire } from 'node:module';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const env = JSON.parse(execSync('npx -y supabase@latest status -o json', { encoding: 'utf8' }));
-const API = env.API_URL;
-const KEY = env.SERVICE_ROLE_KEY;
-if (!/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(API)) {
-  throw new Error(`Refusing to seed demo data into ${API}: local stack only.`);
+const here = dirname(fileURLToPath(import.meta.url));
+const require = createRequire(join(here, '../firebase/functions/package.json'));
+const realIdx = process.argv.indexOf('--real');
+const REAL = realIdx !== -1;
+if (!REAL) {
+  process.env.FIRESTORE_EMULATOR_HOST = '127.0.0.1:8080';
+  process.env.FIREBASE_AUTH_EMULATOR_HOST = '127.0.0.1:9099';
+  process.env.FIREBASE_STORAGE_EMULATOR_HOST = '127.0.0.1:9199';
 }
-const photos = join(dirname(fileURLToPath(import.meta.url)), 'demo-photos');
+const { initializeApp, cert } = require('firebase-admin/app');
+const { getFirestore, FieldValue } = require('firebase-admin/firestore');
+const { getAuth } = require('firebase-admin/auth');
+const { getStorage } = require('firebase-admin/storage');
 
-async function call(path, { method = 'GET', body, headers = {} } = {}) {
-  const res = await fetch(`${API}${path}`, {
-    method,
-    headers: {
-      apikey: KEY,
-      Authorization: `Bearer ${KEY}`,
-      ...(body instanceof Uint8Array ? {} : { 'Content-Type': 'application/json' }),
-      ...headers,
-    },
-    body: body === undefined ? undefined : body instanceof Uint8Array ? body : JSON.stringify(body),
-  });
-  const text = await res.text();
-  const json = text ? JSON.parse(text) : null;
-  if (!res.ok) throw new Error(`${method} ${path}: ${res.status} ${text}`);
-  return json;
+let PROJECT = 'demo-lokma'; // "demo-" projects exist only in the emulators
+if (REAL) {
+  const keyFile = process.argv[realIdx + 1];
+  if (!keyFile) throw new Error('usage: node scripts/seed-demo.mjs --real <service-account-key.json>');
+  const key = JSON.parse(readFileSync(keyFile, 'utf8'));
+  PROJECT = key.project_id;
+  initializeApp({ credential: cert(key), projectId: PROJECT });
+  console.log(`REAL project: ${PROJECT}`);
+} else {
+  initializeApp({ projectId: PROJECT, storageBucket: `${PROJECT}.appspot.com` });
 }
-const rep = { Prefer: 'return=representation' };
+const db = getFirestore();
+const auth = getAuth();
+const bucket = REAL ? null : getStorage().bucket();
 
-// Days in Israel time, like the server's il_today().
+// CLOUDINARY_URL = cloudinary://<key>:<secret>@<cloud> (real project only).
+const cld = /^cloudinary:\/\/([^:]+):([^@]+)@(.+)$/.exec(process.env.CLOUDINARY_URL ?? '');
+
+/** Saves a demo photo and returns the dish's photo_path, or null when there is nowhere to put it. */
+async function savePhoto(uid, name) {
+  const bytes = readFileSync(join(photos, `${name}.jpg`));
+  if (!REAL) {
+    const path = `${uid}/${name}.jpg`;
+    await bucket.file(`photos/${path}`).save(bytes, { contentType: 'image/jpeg' });
+    return path;
+  }
+  if (!cld) return null;
+  const [, apiKey, secret, cloud] = cld;
+  const params = { overwrite: 'true', public_id: `photos/${uid}/${name}`, timestamp: Math.floor(Date.now() / 1000) };
+  const toSign = Object.keys(params).sort().map((k) => `${k}=${params[k]}`).join('&');
+  const form = new FormData();
+  for (const [k, v] of Object.entries(params)) form.append(k, String(v));
+  form.append('api_key', apiKey);
+  form.append('signature', createHash('sha1').update(toSign + secret).digest('hex'));
+  form.append('file', new Blob([bytes], { type: 'image/jpeg' }), `${name}.jpg`);
+  const res = await fetch(`https://api.cloudinary.com/v1_1/${cloud}/image/upload`, { method: 'POST', body: form });
+  if (!res.ok) throw new Error(`cloudinary upload ${name}: ${res.status} ${await res.text()}`);
+  return `${uid}/${name}`;
+}
+const photos = join(here, 'demo-photos');
+
+// Days in Israel time, like the server's ilToday().
 const ilDay = (offset) => {
   const d = new Date(Date.now() + offset * 86400000);
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(d);
@@ -41,7 +77,7 @@ const ilDay = (offset) => {
 
 const demo = [
   {
-    phone: '972500000101',
+    email: 'cook@lokma.test',
     cook: 'أم جريس',
     kitchen: {
       name: 'مطبخ أم جريس',
@@ -80,7 +116,7 @@ const demo = [
     ],
   },
   {
-    phone: '972500000102',
+    email: 'cook2@lokma.test',
     cook: 'هالة',
     kitchen: {
       name: 'بيت الستّ هالة',
@@ -119,7 +155,7 @@ const demo = [
     ],
   },
   {
-    phone: '972500000103',
+    email: 'cook3@lokma.test',
     cook: 'سما',
     kitchen: {
       name: 'حلويات ومعجنات سما',
@@ -147,57 +183,61 @@ const demo = [
   },
 ];
 
-// Users that already exist, by phone.
-const existing = new Map();
-for (let page = 1; ; page++) {
-  const { users } = await call(`/auth/v1/admin/users?page=${page}&per_page=200`);
-  for (const u of users) existing.set(u.phone, u.id);
-  if (users.length < 200) break;
-}
-
 let dishCount = 0;
-for (const cook of demo) {
-  let userId = existing.get(cook.phone);
-  if (!userId) {
-    const u = await call('/auth/v1/admin/users', { method: 'POST', body: { phone: cook.phone, phone_confirm: true } });
-    userId = u.id;
+let photoCount = 0;
+for (const [i, cook] of demo.entries()) {
+  let uid;
+  if (REAL) {
+    uid = `demo-${i + 1}`;
+  } else {
+    try {
+      uid = (await auth.getUserByEmail(cook.email)).uid;
+    } catch {
+      uid = (await auth.createUser({ email: cook.email, emailVerified: true })).uid;
+    }
+    await db.doc(`profiles/${uid}`).set(
+      { full_name: cook.cook, town: 'الناصرة', locale: 'ar', avoid_allergens: [] }, { merge: true });
   }
-  await call(`/rest/v1/profiles?id=eq.${userId}`, { method: 'PATCH', body: { full_name: cook.cook, town: 'الناصرة' } });
 
-  // Start each cook's kitchen fresh (orders would block this; demo kitchens have none unless you made some).
-  await call(`/rest/v1/kitchens?owner_id=eq.${userId}`, { method: 'DELETE' });
-  const [k] = await call('/rest/v1/kitchens', {
-    method: 'POST', headers: rep,
-    body: { owner_id: userId, town: 'الناصرة', status: 'approved', ...cook.kitchen },
+  // Start each cook's kitchen fresh. A kitchen's id is its owner's uid.
+  const old = await db.collection('dishes').where('kitchen_id', '==', uid).get();
+  for (const d of old.docs) await d.ref.delete();
+  const { address, kitchen } = cook;
+  await db.doc(`kitchens/${uid}`).set({
+    owner_id: uid, town: 'الناصرة', status: 'approved', photo_path: null, approx_lat: null, approx_lng: null,
+    ...(REAL ? { demo: true } : {}), ...kitchen, created_at: FieldValue.serverTimestamp(), updated_at: FieldValue.serverTimestamp(),
   });
-  await call('/rest/v1/kitchen_private', { method: 'POST', body: { kitchen_id: k.id, address: cook.address } });
+  await db.doc(`kitchens/${uid}/private/info`).set({ address, pickup_notes: '' });
 
   for (const d of cook.dishes) {
-    const path = `${k.id}/${d.photo}.jpg`;
-    await call(`/storage/v1/object/photos/${path}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'image/jpeg', 'x-upsert': 'true' },
-      body: new Uint8Array(readFileSync(join(photos, `${d.photo}.jpg`))),
-    });
-    const [dish] = await call('/rest/v1/dishes', {
-      method: 'POST', headers: rep,
-      body: {
-        kitchen_id: k.id, name: d.name, description: d.description, ingredients: d.ingredients,
-        price_agorot: d.price, tags: d.tags, allergens: d.allergens,
-        allergens_confirmed_at: new Date().toISOString(), photo_path: path,
-      },
-    });
-    await call('/rest/v1/dish_days', {
-      method: 'POST',
-      body: d.portions.map((n, i) => ({ dish_id: dish.id, day: ilDay(i), portions_total: n, portions_left: n })),
+    const path = await savePhoto(uid, d.photo);
+    if (path) photoCount++;
+    const days = Object.fromEntries(d.portions.map((n, i) => [ilDay(i), { total: n, left: n }]));
+    await db.collection('dishes').add({
+      kitchen_id: uid, name: d.name, description: d.description, ingredients: d.ingredients,
+      price_agorot: d.price, tags: d.tags, allergens: d.allergens, photo_path: path, is_active: true,
+      allergens_confirmed_at: FieldValue.serverTimestamp(), kitchen_approved: true, is_public: true,
+      days, open_days: Object.keys(days).filter((k) => days[k].total > 0).sort(),
+      created_at: FieldValue.serverTimestamp(), updated_at: FieldValue.serverTimestamp(),
     });
     dishCount++;
   }
   console.log(`ok   ${cook.kitchen.name}: ${cook.dishes.length} dishes`);
 }
 
-// The integration tests leave timestamped dishes behind ("مقلوبة 1764…"); hide them from the demo menu.
-const hidden = await call('/rest/v1/dishes?name=match.%5B0-9%5D%7B10%2C%7D%24&is_active=eq.true', {
-  method: 'PATCH', headers: rep, body: { is_active: false },
-});
-console.log(`done: ${demo.length} kitchens, ${dishCount} dishes with photos; hid ${hidden.length} test dishes.`);
+if (REAL) {
+  console.log(`done: ${demo.length} demo kitchens, ${dishCount} dishes, ${photoCount} photos in ${PROJECT}.`);
+  process.exit(0);
+}
+
+// An admin for trying the admin panel: admin@lokma.test (test code 999999).
+let adminUid;
+try {
+  adminUid = (await auth.getUserByEmail('admin@lokma.test')).uid;
+} catch {
+  adminUid = (await auth.createUser({ email: 'admin@lokma.test', emailVerified: true })).uid;
+}
+await db.doc(`profiles/${adminUid}`).set(
+  { full_name: 'مدير لقمة', town: 'الناصرة', locale: 'ar', avoid_allergens: [], is_admin: true }, { merge: true });
+
+console.log(`done: ${demo.length} kitchens, ${dishCount} dishes with photos, admin@lokma.test is an admin.`);

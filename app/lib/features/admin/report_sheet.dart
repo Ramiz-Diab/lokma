@@ -8,7 +8,7 @@ import '../../data/admin.dart';
 import '../../l10n/app_localizations.dart';
 
 final adminRepositoryProvider = Provider<AdminRepository>(
-  (ref) => AdminRepository(ref.watch(supabaseProvider)),
+  (ref) => AdminRepository(ref.watch(backendProvider)),
 );
 
 extension ReportReasonLabel on ReportReason {

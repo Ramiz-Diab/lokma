@@ -2,6 +2,26 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "firebase-emulators",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": [
+        "-NoProfile",
+        "-Command",
+        "$env:JAVA_HOME='C:\\Program Files\\Android\\Android Studio\\jbr'; $env:Path=\"$env:JAVA_HOME\\bin;$env:Path\"; cd firebase/functions; npm run build; cd ..; $imp = @(); if (Test-Path .emulator-data) { $imp = @('--import', './.emulator-data') }; firebase emulators:start --project demo-lokma @imp --export-on-exit ./.emulator-data"
+      ],
+      "port": 4000
+    },
+    {
+      "name": "lokma-api-local",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": [
+        "-NoProfile",
+        "-Command",
+        "cd firebase/functions; npm run build; node scripts/serve-http.mjs"
+      ],
+      "port": 3001
+    },
+    {
       "name": "lokma-web",
       "runtimeExecutable": "powershell",
       "runtimeArgs": [
@@ -10,6 +30,16 @@
         "cd app; flutter run -d web-server --release --web-port 8097 --dart-define-from-file=env.json"
       ],
       "port": 8097
+    },
+    {
+      "name": "lokma-web-api",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": [
+        "-NoProfile",
+        "-Command",
+        "cd app; flutter run -d web-server --release --web-port 8096 --dart-define-from-file=env.json --dart-define=API_BASE_URL=http://127.0.0.1:3001"
+      ],
+      "port": 8096
     },
     {
       "name": "lokma-tailwind",
