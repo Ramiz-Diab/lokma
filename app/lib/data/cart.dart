@@ -1,4 +1,5 @@
 import 'models.dart';
+import 'orders.dart';
 
 /// One dish in the cart. [maxQty] is the portions left when it was added;
 /// the server re-checks at checkout, so this only stops obvious overselling.
@@ -87,6 +88,44 @@ class Cart {
 
   /// dish_id → qty, as place_order expects.
   Map<String, int> get items => {for (final x in lines) x.dish.id: x.qty};
+}
+
+/// What "order again" puts in the cart (PRD FR-21, US-10).
+class ReorderPlan {
+  final Cart cart;
+
+  /// Names of the dishes that can't be ordered on that day.
+  final List<String> unavailable;
+  const ReorderPlan(this.cart, this.unavailable);
+}
+
+/// Rebuilds a past order for [day]. [current] holds each dish as it is now,
+/// by id (missing = deleted or hidden). A dish goes in only if its kitchen is
+/// approved and it has portions left that day; quantities are capped at what
+/// is left.
+ReorderPlan planReorder(
+  List<OrderItem> items,
+  Map<String, MenuItem> current,
+  DateTime day,
+) {
+  var cart = Cart.empty;
+  final unavailable = <String>[];
+  for (final i in items) {
+    final m = current[i.dishId];
+    final left = m?.dish.dayOf(day)?.portionsLeft ?? 0;
+    final ok =
+        m != null &&
+        m.kitchen.status == KitchenStatus.approved &&
+        m.dish.isActive &&
+        m.dish.allergensConfirmed &&
+        left > 0;
+    if (!ok) {
+      unavailable.add(i.dishName);
+      continue;
+    }
+    cart = cart.add(m.kitchen, day, m.dish, i.qty, maxQty: left);
+  }
+  return ReorderPlan(cart, unavailable);
 }
 
 bool _sameDay(DateTime a, DateTime b) =>

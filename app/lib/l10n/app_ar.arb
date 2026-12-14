@@ -9,16 +9,19 @@
   "retry": "جرّب مرة تانية",
   "loading": "لحظة...",
   "loginTitle": "سجّل دخولك",
-  "loginSubtitle": "رح نبعتلك كود برسالة SMS",
-  "phoneLabel": "رقم التلفون",
-  "phoneHint": "050-1234567",
-  "phoneInvalid": "الرقم مش صحيح. اكتب رقم إسرائيلي زي 050-1234567",
+  "loginSubtitle": "رح نبعتلك كود على الإيميل",
+  "emailLabel": "الإيميل",
+  "emailHint": "name@gmail.com",
+  "emailInvalid": "الإيميل مش صحيح. اكتب إيميل زي name@gmail.com",
+  "orWord": "أو",
+  "continueWithGoogle": "كمّل مع Google",
+  "changeEmail": "غيّر الإيميل",
   "sendCode": "ابعتلي الكود",
   "otpTitle": "اكتب الكود",
-  "otpSubtitle": "بعتنا كود من 6 أرقام على {phone}",
+  "otpSubtitle": "بعتنا كود من 6 أرقام على {email}. إذا مش لاقيه، شوف بالـ Spam.",
   "@otpSubtitle": {
     "placeholders": {
-      "phone": {
+      "email": {
         "type": "String"
       }
     }
@@ -27,7 +30,6 @@
   "verify": "تأكيد",
   "otpInvalid": "الكود غلط أو انتهت صلاحيته",
   "resendCode": "ابعت الكود من جديد",
-  "changeNumber": "غيّر الرقم",
   "onboardingTitle": "أهلاً فيك بلُقمة",
   "nameLabel": "اسمك",
   "nameHint": "الاسم اللي بيشوفه المطبخ مع طلبك",
@@ -664,5 +666,86 @@
   "oneLess": "واحد أقل",
   "oneMore": "واحد كمان",
   "photoTip": "الأطباق اللي إلها صورة حقيقية بتنطلب أكتر. صوّري الطبق بضو النهار ومن فوق.",
-  "noPhotoYet": "بدون صورة: زيدي صورة"
+  "noPhotoYet": "بدون صورة: زيدي صورة",
+  "nearbyKitchens": "مطابخ قريبة منك",
+  "kmAway": "{km} كم",
+  "@kmAway": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "noKitchensInRadius": "ما في مطابخ فاتحة هلأ ضمن {km} كم.",
+  "@noKitchensInRadius": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "widenRadius": "وسّع البحث لـ{km} كم",
+  "@widenRadius": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseTown": "اختار بلدك",
+  "townUnknownHint": "اختار بلدك لنرتّب المطابخ حسب المسافة.",
+  "dishesCount": "{count, plural, =1{طبق واحد} =2{طبقين} other{{count} أطباق}}",
+  "@dishesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "upToPrice": "لحد {price}",
+  "@upToPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "kitchenNotTakingOrders": "المطبخ مش مستقبل طلبات هلأ.",
+  "kitchenUnavailable": "المطبخ مش موجود أو مش متاح.",
+  "menuTitle": "المنيو",
+  "noDishesThisDay": "ما في أطباق بهاليوم.",
+  "reviewsTitle": "التقييمات",
+  "noReviewsYet": "لسا ما في تقييمات.",
+  "orderAgain": "اطلب مرة ثانية",
+  "reorderUnavailable": "مش متوفر اليوم: {names}",
+  "@reorderUnavailable": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "reorderNothing": "ولا طبق من هالطلب متوفر اليوم.",
+  "smartSearchFallback": "البحث الذكي مش متاح هلأ، هاي نتايج بحث عادي.",
+  "continueAsGuest": "كمّل كضيف",
+  "otpWrongLeft": "{count, plural, =1{الكود غلط، ضلّت محاولة وحدة} other{الكود غلط، ضلّ {count} محاولات}}",
+  "@otpWrongLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "otpLocked": "محاولات كتير. جرّب كمان ساعة.",
+  "resendIn": "إعادة الإرسال بعد {seconds} ث",
+  "@resendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "devAccountsTitle": "حسابات للتجربة (بس على الجهاز المحلي)",
+  "loginAsSeller": "دخول كبائع",
+  "loginAsShopper": "دخول كمتسوق"
 }

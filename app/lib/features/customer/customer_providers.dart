@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/geo.dart';
 import '../../core/providers.dart';
 import '../../data/models.dart';
 import '../../data/orders.dart';
@@ -32,6 +33,55 @@ class HomeTagController extends Notifier<DishTag?> {
 
 final homeTagProvider = NotifierProvider<HomeTagController, DishTag?>(
   HomeTagController.new,
+);
+
+/// The "up to ₪40" chip on the home screen (wireframe S-03).
+const cheapLimitAgorot = 4000;
+
+class HomeCheapController extends Notifier<bool> {
+  @override
+  bool build() => false;
+  void toggle() => state = !state;
+}
+
+final homeCheapProvider = NotifierProvider<HomeCheapController, bool>(
+  HomeCheapController.new,
+);
+
+/// The home filters (category chip and price chip) as one test.
+bool passesHomeFilters(MenuItem m, {DishTag? tag, bool cheap = false}) =>
+    (tag == null || m.dish.tags.contains(tag)) &&
+    (!cheap || m.dish.priceAgorot <= cheapLimitAgorot);
+
+/// The town distances are measured from: the one picked on the home screen,
+/// else the profile's town. Null for guests who haven't picked one yet.
+class BrowseTownController extends Notifier<String?> {
+  @override
+  String? build() {
+    final t = ref.watch(myProfileProvider).value?.town;
+    return t != null && townCentres.containsKey(t) ? t : null;
+  }
+
+  void set(String town) => state = town;
+}
+
+final browseTownProvider = NotifierProvider<BrowseTownController, String?>(
+  BrowseTownController.new,
+);
+
+/// Kitchen radius in km: 10 by default, 25 after "widen" (FR-7).
+class RadiusController extends Notifier<double> {
+  @override
+  double build() => defaultRadiusKm;
+  void widen() => state = widerRadiusKm;
+}
+
+final radiusProvider = NotifierProvider<RadiusController, double>(
+  RadiusController.new,
+);
+
+final kitchenProvider = FutureProvider.autoDispose.family<Kitchen?, String>(
+  (ref, id) => ref.watch(catalogRepositoryProvider).kitchen(id),
 );
 
 final menuProvider = FutureProvider<List<MenuItem>>((ref) {

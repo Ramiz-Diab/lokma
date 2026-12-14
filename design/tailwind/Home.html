@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="tailwind.css">
+</head>
+<body class="m-0 bg-panel">
+<div class="w-[390px] h-[844px] box-border bg-white font-sans text-ink flex flex-col" dir="rtl">
+  <div class="grow pt-[18px] pb-0 px-0 flex flex-col gap-3.5 overflow-hidden">
+    <div class="flex items-center justify-between py-0 px-5">
+      <div class="flex flex-col">
+        <span class="text-[12px] text-muted">التوصيل لـ</span>
+        <span class="flex items-center gap-1 text-[15px] font-bold">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          الناصرة ▾
+        </span>
+      </div>
+      <a class="relative w-11 h-11 rounded-[22px] bg-chip-soft flex items-center justify-center" href="Cart.html" aria-label="السلة">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.8" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="absolute -top-0.5 -left-0.5 min-w-[18px] h-[18px] rounded-[9px] bg-accent text-white text-[11px] font-bold flex items-center justify-center">2</span>
+      </a>
+    </div>
+    <h1 class="m-0 py-0 px-5 text-[24px] font-bold">مسا الخير، شو بدك تاكل اليوم؟</h1>
+    <a class="my-0 mx-5 flex items-center gap-2.5 h-[52px] rounded-[26px] bg-ai-soft py-0 px-4 no-underline" href="Search.html">
+      <span class="text-[18px] text-accent-deep">✦</span>
+      <span class="grow text-[14px] text-ai-ink">احكيلي شو بخاطرك… "إشي حار لشخصين"</span>
+    </a>
+    <div class="flex gap-2 py-0 px-5 overflow-hidden">
+      <span class="shrink-0 h-[34px] flex items-center py-0 px-3.5 rounded-[17px] bg-ink text-white text-[13px] font-semibold">الكل</span>
+      <span class="shrink-0 h-[34px] flex items-center py-0 px-3.5 rounded-[17px] bg-chip text-[13px] font-semibold">لحد ₪40</span>
+      <span class="shrink-0 h-[34px] flex items-center py-0 px-3.5 rounded-[17px] bg-chip text-[13px] font-semibold">🌱 نباتي</span>
+      <span class="shrink-0 h-[34px] flex items-center py-0 px-3.5 rounded-[17px] bg-chip text-[13px] font-semibold">🍲 مشبع</span>
+      <span class="shrink-0 h-[34px] flex items-center py-0 px-3.5 rounded-[17px] bg-chip text-[13px] font-semibold">🍰 حلو</span>
+    </div>
+    <div class="flex items-baseline justify-between py-0 px-5">
+      <h2 class="m-0 text-[17px] font-bold">طبخات اليوم</h2>
+      <span class="text-[13px] font-semibold text-accent-deep">الكل</span>
+    </div>
+    <div class="flex gap-3 py-0 px-5 overflow-hidden">
+      <a class="shrink-0 w-[150px] flex flex-col gap-1.5 no-underline" href="Dish.html">
+        <div class="relative"><img class="w-[150px] h-[112px] object-cover rounded-[14px] block" src="assets/maqluba.jpg" alt="مقلوبة دجاج">
+        <span class="absolute bottom-1.5 right-1.5 bg-white rounded-[10px] py-px px-2 text-[12px] font-bold">₪65</span></div>
+        <span class="text-[14px] font-bold">مقلوبة دجاج</span>
+        <span class="text-[12px] text-muted -mt-1">أم سامر · ضل 4</span>
+      </a>
+      <div class="shrink-0 w-[150px] flex flex-col gap-1.5">
+        <div class="relative"><img class="w-[150px] h-[112px] object-cover rounded-[14px] block" src="assets/warak_enab.jpg" alt="ورق عنب">
+        <span class="absolute bottom-1.5 right-1.5 bg-white rounded-[10px] py-px px-2 text-[12px] font-bold">₪50</span></div>
+        <span class="text-[14px] font-bold">ورق عنب</span>
+        <span class="text-[12px] text-muted -mt-1">أم سامر · ضل 9</span>
+      </div>
+      <div class="shrink-0 w-[150px] flex flex-col gap-1.5">
+        <div class="relative"><img class="w-[150px] h-[112px] object-cover rounded-[14px] block" src="assets/fatayer.jpg" alt="فطاير سبانخ">
+        <span class="absolute bottom-1.5 right-1.5 bg-white rounded-[10px] py-px px-2 text-[12px] font-bold">₪30</span></div>
+        <span class="text-[14px] font-bold">فطاير سبانخ</span>
+        <span class="text-[12px] text-muted -mt-1">معجنات حنان</span>
+      </div>
+    </div>
+    <div class="flex items-baseline justify-between pt-1 pb-0 px-5">
+      <h2 class="m-0 text-[17px] font-bold">مطابخ فاتحة قريبة منك</h2>
+      <span class="text-[12px] text-muted">ضمن 10 كم</span>
+    </div>
+    <a class="my-0 mx-5 flex items-center gap-3 no-underline" href="Kitchen.html">
+      <img class="w-16 h-16 rounded-[16px] object-cover shrink-0" src="assets/musakhan.jpg" alt="">
+      <div class="grow flex flex-col gap-0.5">
+        <span class="text-[15px] font-bold">مطبخ أم سامر</span>
+        <span class="text-[12px] text-muted">1.2 كم · 6 أطباق اليوم · لحد 20:00</span>
+      </div>
+      <span class="text-[13px] font-bold bg-panel rounded-[10px] py-[3px] px-2">★ 4.8</span>
+    </a>
+    <div class="my-0 mx-5 flex items-center gap-3">
+      <img class="w-16 h-16 rounded-[16px] object-cover shrink-0" src="assets/mujaddara.jpg" alt="">
+      <div class="grow flex flex-col gap-0.5">
+        <span class="text-[15px] font-bold">طبخات رينا</span>
+        <span class="text-[12px] text-muted">2.5 كم · 4 أطباق اليوم · لحد 19:30</span>
+      </div>
+      <span class="text-[13px] font-bold bg-panel rounded-[10px] py-[3px] px-2">★ 4.6</span>
+    </div>
+  </div>
+  <nav class="h-18 border-t border-t-divider flex items-center justify-around text-[12px] shrink-0">
+    <span class="flex flex-col items-center gap-1 text-accent-deep font-bold"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>الرئيسية</span>
+    <a class="flex flex-col items-center gap-1 text-muted no-underline" href="Search.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>اسأل AI</a>
+    <a class="flex flex-col items-center gap-1 text-muted no-underline" href="Tracking.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/></svg>طلباتي</a>
+    <span class="flex flex-col items-center gap-1 text-muted"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>حسابي</span>
+  </nav>
+</div>
+</body>
+</html>

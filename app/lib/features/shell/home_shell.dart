@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/avoid.dart';
 import '../../core/errors.dart';
+import '../../core/format.dart';
 import '../../core/providers.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
@@ -15,6 +16,7 @@ import '../ai/ai_search_screen.dart';
 import '../ai/for_you.dart';
 import '../customer/cart_provider.dart';
 import '../customer/customer_providers.dart';
+import '../customer/kitchens_section.dart';
 import '../customer/menu_section.dart';
 import '../customer/order_screens.dart';
 import '../kitchen/kitchen_providers.dart';
@@ -140,9 +142,9 @@ class _HomeTab extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final profile = ref.watch(myProfileProvider).value;
     final avoid = ref.watch(avoidProvider);
     final tag = ref.watch(homeTagProvider);
+    final cheap = ref.watch(homeCheapProvider);
     final signedIn = ref.watch(sessionProvider) != null;
     final hasKitchen = ref.watch(myKitchenProvider).value != null;
     return RefreshIndicator(
@@ -160,27 +162,12 @@ class _HomeTab extends ConsumerWidget {
               const CartButton(),
             ],
           ),
-          if ((profile?.town ?? '').isNotEmpty) ...[
-            const SizedBox(height: 6),
-            Row(
-              children: [
-                const Icon(
-                  Icons.location_on_outlined,
-                  size: 18,
-                  color: LokmaColors.accent,
-                ),
-                const SizedBox(width: 4),
-                Text(
-                  profile!.town!,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ],
-            ),
-          ],
-          const SizedBox(height: 14),
+          const SizedBox(height: 4),
+          const Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TownButton(),
+          ),
+          const SizedBox(height: 10),
           ScreenTitle(l.homeAskTitle),
           const SizedBox(height: 12),
           Material(
@@ -289,12 +276,23 @@ class _HomeTab extends ConsumerWidget {
                           ref.read(homeTagProvider.notifier).set(t),
                     ),
                   ),
+                FilterChip(
+                  key: const Key('cheapChip'),
+                  label: ChipText(l.upToPrice(formatShekels(cheapLimitAgorot))),
+                  selected: cheap,
+                  onSelected: (_) =>
+                      ref.read(homeCheapProvider.notifier).toggle(),
+                ),
               ],
             ),
           ),
           const SizedBox(height: 20),
           const AiPicksSection(),
           const SizedBox(height: 24),
+          const DayChips(),
+          const SizedBox(height: 16),
+          const NearbyKitchensSection(),
+          const SizedBox(height: 16),
           SectionTitle(l.cooksMenuToday),
           const SizedBox(height: 10),
           const MenuSection(),

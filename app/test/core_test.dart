@@ -7,6 +7,20 @@ import 'package:lokma/l10n/app_localizations.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 void main() {
+  group('normalizeEmail', () {
+    test('accepts and lower-cases real addresses', () {
+      expect(normalizeEmail('  Sami@Gmail.com '), 'sami@gmail.com');
+      expect(normalizeEmail('a.b+c@walla.co.il'), 'a.b+c@walla.co.il');
+    });
+    test('rejects what is not an email', () {
+      expect(normalizeEmail(''), isNull);
+      expect(normalizeEmail('sami'), isNull);
+      expect(normalizeEmail('sami@gmail'), isNull);
+      expect(normalizeEmail('sa mi@gmail.com'), isNull);
+      expect(normalizeEmail('050-1234567'), isNull);
+    });
+  });
+
   group('normalizeIsraeliMobile', () {
     test('accepts common local formats', () {
       expect(normalizeIsraeliMobile('050-1234567'), '+972501234567');

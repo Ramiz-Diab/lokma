@@ -18,6 +18,14 @@ String asciiDigits(String s) {
   return b.toString();
 }
 
+/// Trims and lower-cases an email address, or null if it doesn't look like one.
+String? normalizeEmail(String input) {
+  final e = input.trim().toLowerCase();
+  if (e.length > 254) return null;
+  if (!RegExp(r'^[^\s@]+@[^\s@]+\.[a-z]{2,}$').hasMatch(e)) return null;
+  return e;
+}
+
 /// Normalises an Israeli mobile number to E.164 (+9725XXXXXXXX), or null if invalid.
 String? normalizeIsraeliMobile(String input) {
   var d = asciiDigits(input).replaceAll(RegExp(r'[\s\-().]'), '');

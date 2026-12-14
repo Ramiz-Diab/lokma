@@ -33,6 +33,7 @@
 - 2026-11-30: Pickup, or the kitchen delivers. No couriers in the beta.
 - 2026-11-30: Allergens: AI suggests them, the kitchen must confirm, and the customer sees a warning.
 - 2026-11-30: Chat inside the app; phone numbers stay hidden.
+- 2026-12-13: Sign-in is free: a 6-digit email code or Google, no SMS provider (CEO). Local test accounts keep fixed phone codes. Setup: docs/auth.md.
 - 2026-11-30: Three languages (Arabic, Hebrew, English), with right-to-left and left-to-right layouts.
 - 2026-11-30: Home-food licensing is researched in stage 0 with a lawyer. This blocks stage 7.
 - 2026-11-30: Mobile framework: **Flutter** (CEO's choice; Flutter 3.47 is installed). It replaces the Expo assumption in the brief; confirm in stage 2.

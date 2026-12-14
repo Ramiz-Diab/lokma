@@ -22,6 +22,7 @@ class CartController extends Notifier<Cart> {
   void setQty(String dishId, int qty) => state = state.setQty(dishId, qty);
   void removeWhere(bool Function(Dish) test) => state = state.removeWhere(test);
   void clear() => state = Cart.empty;
+  void replace(Cart cart) => state = cart;
 }
 
 final cartProvider = NotifierProvider<CartController, Cart>(CartController.new);

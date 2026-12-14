@@ -157,26 +157,44 @@ abstract class AppLocalizations {
   /// No description provided for @loginSubtitle.
   ///
   /// In ar, this message translates to:
-  /// **'رح نبعتلك كود برسالة SMS'**
+  /// **'رح نبعتلك كود على الإيميل'**
   String get loginSubtitle;
 
-  /// No description provided for @phoneLabel.
+  /// No description provided for @emailLabel.
   ///
   /// In ar, this message translates to:
-  /// **'رقم التلفون'**
-  String get phoneLabel;
+  /// **'الإيميل'**
+  String get emailLabel;
 
-  /// No description provided for @phoneHint.
+  /// No description provided for @emailHint.
   ///
   /// In ar, this message translates to:
-  /// **'050-1234567'**
-  String get phoneHint;
+  /// **'name@gmail.com'**
+  String get emailHint;
 
-  /// No description provided for @phoneInvalid.
+  /// No description provided for @emailInvalid.
   ///
   /// In ar, this message translates to:
-  /// **'الرقم مش صحيح. اكتب رقم إسرائيلي زي 050-1234567'**
-  String get phoneInvalid;
+  /// **'الإيميل مش صحيح. اكتب إيميل زي name@gmail.com'**
+  String get emailInvalid;
+
+  /// No description provided for @orWord.
+  ///
+  /// In ar, this message translates to:
+  /// **'أو'**
+  String get orWord;
+
+  /// No description provided for @continueWithGoogle.
+  ///
+  /// In ar, this message translates to:
+  /// **'كمّل مع Google'**
+  String get continueWithGoogle;
+
+  /// No description provided for @changeEmail.
+  ///
+  /// In ar, this message translates to:
+  /// **'غيّر الإيميل'**
+  String get changeEmail;
 
   /// No description provided for @sendCode.
   ///
@@ -193,8 +211,8 @@ abstract class AppLocalizations {
   /// No description provided for @otpSubtitle.
   ///
   /// In ar, this message translates to:
-  /// **'بعتنا كود من 6 أرقام على {phone}'**
-  String otpSubtitle(String phone);
+  /// **'بعتنا كود من 6 أرقام على {email}. إذا مش لاقيه، شوف بالـ Spam.'**
+  String otpSubtitle(String email);
 
   /// No description provided for @otpLabel.
   ///
@@ -219,12 +237,6 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'ابعت الكود من جديد'**
   String get resendCode;
-
-  /// No description provided for @changeNumber.
-  ///
-  /// In ar, this message translates to:
-  /// **'غيّر الرقم'**
-  String get changeNumber;
 
   /// No description provided for @onboardingTitle.
   ///
@@ -2115,6 +2127,156 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'بدون صورة: زيدي صورة'**
   String get noPhotoYet;
+
+  /// No description provided for @nearbyKitchens.
+  ///
+  /// In ar, this message translates to:
+  /// **'مطابخ قريبة منك'**
+  String get nearbyKitchens;
+
+  /// No description provided for @kmAway.
+  ///
+  /// In ar, this message translates to:
+  /// **'{km} كم'**
+  String kmAway(String km);
+
+  /// No description provided for @noKitchensInRadius.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما في مطابخ فاتحة هلأ ضمن {km} كم.'**
+  String noKitchensInRadius(String km);
+
+  /// No description provided for @widenRadius.
+  ///
+  /// In ar, this message translates to:
+  /// **'وسّع البحث لـ{km} كم'**
+  String widenRadius(String km);
+
+  /// No description provided for @chooseTown.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار بلدك'**
+  String get chooseTown;
+
+  /// No description provided for @townUnknownHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار بلدك لنرتّب المطابخ حسب المسافة.'**
+  String get townUnknownHint;
+
+  /// No description provided for @dishesCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{طبق واحد} =2{طبقين} other{{count} أطباق}}'**
+  String dishesCount(int count);
+
+  /// No description provided for @upToPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'لحد {price}'**
+  String upToPrice(String price);
+
+  /// No description provided for @kitchenNotTakingOrders.
+  ///
+  /// In ar, this message translates to:
+  /// **'المطبخ مش مستقبل طلبات هلأ.'**
+  String get kitchenNotTakingOrders;
+
+  /// No description provided for @kitchenUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'المطبخ مش موجود أو مش متاح.'**
+  String get kitchenUnavailable;
+
+  /// No description provided for @menuTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المنيو'**
+  String get menuTitle;
+
+  /// No description provided for @noDishesThisDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما في أطباق بهاليوم.'**
+  String get noDishesThisDay;
+
+  /// No description provided for @reviewsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقييمات'**
+  String get reviewsTitle;
+
+  /// No description provided for @noReviewsYet.
+  ///
+  /// In ar, this message translates to:
+  /// **'لسا ما في تقييمات.'**
+  String get noReviewsYet;
+
+  /// No description provided for @orderAgain.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطلب مرة ثانية'**
+  String get orderAgain;
+
+  /// No description provided for @reorderUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'مش متوفر اليوم: {names}'**
+  String reorderUnavailable(String names);
+
+  /// No description provided for @reorderNothing.
+  ///
+  /// In ar, this message translates to:
+  /// **'ولا طبق من هالطلب متوفر اليوم.'**
+  String get reorderNothing;
+
+  /// No description provided for @smartSearchFallback.
+  ///
+  /// In ar, this message translates to:
+  /// **'البحث الذكي مش متاح هلأ، هاي نتايج بحث عادي.'**
+  String get smartSearchFallback;
+
+  /// No description provided for @continueAsGuest.
+  ///
+  /// In ar, this message translates to:
+  /// **'كمّل كضيف'**
+  String get continueAsGuest;
+
+  /// No description provided for @otpWrongLeft.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{الكود غلط، ضلّت محاولة وحدة} other{الكود غلط، ضلّ {count} محاولات}}'**
+  String otpWrongLeft(int count);
+
+  /// No description provided for @otpLocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'محاولات كتير. جرّب كمان ساعة.'**
+  String get otpLocked;
+
+  /// No description provided for @resendIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة الإرسال بعد {seconds} ث'**
+  String resendIn(int seconds);
+
+  /// No description provided for @devAccountsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حسابات للتجربة (بس على الجهاز المحلي)'**
+  String get devAccountsTitle;
+
+  /// No description provided for @loginAsSeller.
+  ///
+  /// In ar, this message translates to:
+  /// **'دخول كبائع'**
+  String get loginAsSeller;
+
+  /// No description provided for @loginAsShopper.
+  ///
+  /// In ar, this message translates to:
+  /// **'دخول كمتسوق'**
+  String get loginAsShopper;
 }
 
 class _AppLocalizationsDelegate

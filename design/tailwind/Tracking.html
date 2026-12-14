@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order tracking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="tailwind.css">
+</head>
+<body class="m-0 bg-panel">
+<div class="w-[390px] h-[844px] box-border bg-white font-sans text-ink p-5 flex flex-col gap-4 overflow-hidden" dir="rtl">
+  <span class="text-[18px] font-bold">طلب رقم 1042</span>
+  <div class="bg-ai-soft rounded-[18px] p-[18px] flex flex-col gap-1">
+    <span class="text-[13px] text-ai-ink">الحالة هلأ</span>
+    <span class="text-[22px] font-bold text-accent-deep">عم بنحضّر طلبك</span>
+    <span class="text-[14px] text-ai-ink">استلام اليوم بين 18:00 و19:00</span>
+  </div>
+  <div class="flex flex-col pt-1 pb-0 px-1">
+    <div class="flex gap-3 items-start">
+      <div class="flex flex-col items-center"><span class="w-[22px] h-[22px] rounded-[11px] bg-safe text-white text-[13px] flex items-center justify-center">✓</span><span class="w-0.5 h-[34px] bg-safe"></span></div>
+      <div class="flex flex-col"><span class="text-[15px] font-semibold">انبعت الطلب</span><span class="text-[12px] text-muted">16:02</span></div>
+    </div>
+    <div class="flex gap-3 items-start">
+      <div class="flex flex-col items-center"><span class="w-[22px] h-[22px] rounded-[11px] bg-safe text-white text-[13px] flex items-center justify-center">✓</span><span class="w-0.5 h-[34px] bg-safe"></span></div>
+      <div class="flex flex-col"><span class="text-[15px] font-semibold">المطبخ وافق</span><span class="text-[12px] text-muted">16:06</span></div>
+    </div>
+    <div class="flex gap-3 items-start">
+      <div class="flex flex-col items-center"><span class="w-[22px] h-[22px] rounded-[11px] bg-accent shadow-[0_0_0_5px_#FFE8D4]"></span><span class="w-0.5 h-[34px] bg-line"></span></div>
+      <div class="flex flex-col"><span class="text-[15px] font-bold text-accent-deep">عم بتحضّر</span><span class="text-[12px] text-muted">17:10</span></div>
+    </div>
+    <div class="flex gap-3 items-start">
+      <div class="flex flex-col items-center"><span class="w-[22px] h-[22px] rounded-[11px] border-2 border-line box-border"></span><span class="w-0.5 h-[34px] bg-line"></span></div>
+      <div class="flex flex-col"><span class="text-[15px] text-subtle">جاهز للاستلام</span></div>
+    </div>
+    <div class="flex gap-3 items-start">
+      <div class="flex flex-col items-center"><span class="w-[22px] h-[22px] rounded-[11px] border-2 border-line box-border"></span></div>
+      <div class="flex flex-col"><span class="text-[15px] text-subtle">تم الاستلام</span></div>
+    </div>
+  </div>
+  <div class="border border-line rounded-[14px] p-3.5 flex flex-col gap-1.5 text-[14px]">
+    <span class="font-bold">مطبخ أم سامر · الناصرة</span>
+    <div class="flex justify-between items-center"><span class="flex items-center gap-2"><img class="w-9 h-9 rounded-[8px] object-cover shrink-0 block" src="assets/maqluba.jpg" alt="">1 × مقلوبة دجاج</span><span>₪65</span></div>
+    <div class="flex justify-between items-center"><span class="flex items-center gap-2"><img class="w-9 h-9 rounded-[8px] object-cover shrink-0 block" src="assets/warak_enab.jpg" alt="">1 × ورق عنب</span><span>₪50</span></div>
+    <div class="flex justify-between font-bold pt-1 border-t border-t-divider"><span>كاش عند الاستلام</span><span>₪115</span></div>
+  </div>
+  <div class="grow"></div>
+  <div class="flex gap-2.5">
+    <span class="flex-1 h-[50px] rounded-[25px] bg-ink text-white flex items-center justify-center text-[15px] font-semibold">اتصل بالمطبخ</span>
+    <span class="flex-1 h-[50px] rounded-[25px] border border-line flex items-center justify-center text-[15px] font-semibold text-warn">الغي الطلب</span>
+  </div>
+</div>
+</body>
+</html>

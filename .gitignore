@@ -16,3 +16,6 @@ Thumbs.db
 
 # local app config
 app/env.json
+
+# generated submission files
+docs/prd/out/

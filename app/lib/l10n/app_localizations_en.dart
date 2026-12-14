@@ -37,17 +37,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginTitle => 'Sign in';
 
   @override
-  String get loginSubtitle => 'We\'ll text you a code';
+  String get loginSubtitle => 'We\'ll email you a code';
 
   @override
-  String get phoneLabel => 'Phone number';
+  String get emailLabel => 'Email';
 
   @override
-  String get phoneHint => '050-1234567';
+  String get emailHint => 'name@gmail.com';
 
   @override
-  String get phoneInvalid =>
-      'That number doesn\'t look right. Use an Israeli number like 050-1234567';
+  String get emailInvalid =>
+      'That email doesn\'t look right. Use one like name@gmail.com';
+
+  @override
+  String get orWord => 'or';
+
+  @override
+  String get continueWithGoogle => 'Continue with Google';
+
+  @override
+  String get changeEmail => 'Change email';
 
   @override
   String get sendCode => 'Send me the code';
@@ -56,8 +65,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get otpTitle => 'Enter the code';
 
   @override
-  String otpSubtitle(String phone) {
-    return 'We sent a 6-digit code to $phone';
+  String otpSubtitle(String email) {
+    return 'We sent a 6-digit code to $email. Can\'t find it? Check spam.';
   }
 
   @override
@@ -71,9 +80,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resendCode => 'Resend code';
-
-  @override
-  String get changeNumber => 'Change number';
 
   @override
   String get onboardingTitle => 'Welcome to Lokma';
@@ -1137,4 +1143,110 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noPhotoYet => 'No photo yet: add one';
+
+  @override
+  String get nearbyKitchens => 'Kitchens near you';
+
+  @override
+  String kmAway(String km) {
+    return '$km km';
+  }
+
+  @override
+  String noKitchensInRadius(String km) {
+    return 'No open kitchens within $km km right now.';
+  }
+
+  @override
+  String widenRadius(String km) {
+    return 'Widen to $km km';
+  }
+
+  @override
+  String get chooseTown => 'Choose your town';
+
+  @override
+  String get townUnknownHint =>
+      'Choose your town to sort kitchens by distance.';
+
+  @override
+  String dishesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dishes',
+      one: '1 dish',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String upToPrice(String price) {
+    return 'Up to $price';
+  }
+
+  @override
+  String get kitchenNotTakingOrders =>
+      'This kitchen isn\'t taking orders right now.';
+
+  @override
+  String get kitchenUnavailable => 'This kitchen isn\'t available.';
+
+  @override
+  String get menuTitle => 'Menu';
+
+  @override
+  String get noDishesThisDay => 'No dishes on this day.';
+
+  @override
+  String get reviewsTitle => 'Reviews';
+
+  @override
+  String get noReviewsYet => 'No reviews yet.';
+
+  @override
+  String get orderAgain => 'Order again';
+
+  @override
+  String reorderUnavailable(String names) {
+    return 'Not available today: $names';
+  }
+
+  @override
+  String get reorderNothing => 'None of these dishes are available today.';
+
+  @override
+  String get smartSearchFallback =>
+      'Smart search isn\'t available right now, showing regular results.';
+
+  @override
+  String get continueAsGuest => 'Continue as guest';
+
+  @override
+  String otpWrongLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Wrong code, $count tries left',
+      one: 'Wrong code, 1 try left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get otpLocked => 'Too many tries. Try again in an hour.';
+
+  @override
+  String resendIn(int seconds) {
+    return 'Resend in ${seconds}s';
+  }
+
+  @override
+  String get devAccountsTitle => 'Test accounts (local only)';
+
+  @override
+  String get loginAsSeller => 'Log in as seller';
+
+  @override
+  String get loginAsShopper => 'Log in as shopper';
 }

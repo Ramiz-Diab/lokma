@@ -1,0 +1,39 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "lokma-web",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": [
+        "-NoProfile",
+        "-Command",
+        "cd app; flutter run -d web-server --release --web-port 8097 --dart-define-from-file=env.json"
+      ],
+      "port": 8097
+    },
+    {
+      "name": "lokma-tailwind",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8098",
+        "--directory",
+        "design/tailwind"
+      ],
+      "port": 8098
+    },
+    {
+      "name": "plugin-lab",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8099",
+        "--directory",
+        "C:/Users/Ramiz/OneDrive/Desktop/flutter_plugin_lab/build/web"
+      ],
+      "port": 8099
+    }
+  ]
+}

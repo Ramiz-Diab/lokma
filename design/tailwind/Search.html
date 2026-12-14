@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI search</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="tailwind.css">
+</head>
+<body class="m-0 bg-panel">
+<div class="w-[390px] h-[844px] box-border bg-white font-sans text-ink p-5 flex flex-col gap-3.5 overflow-hidden" dir="rtl">
+  <div class="flex items-center gap-2.5">
+    <a class="w-10 h-10 rounded-[20px] bg-chip-soft flex items-center justify-center no-underline text-[18px]" href="Home.html" aria-label="رجوع">→</a>
+    <span class="text-[18px] font-bold">اسأل AI</span>
+  </div>
+  <div class="flex items-center gap-2.5 min-h-[52px] border-2 border-accent-deep rounded-[26px] py-0 pr-2 pl-4">
+    <span class="grow text-[15px]">إشي بيتي وحار لشخصين لحد ₪80، بدون مكسرات</span>
+    <span class="w-[38px] h-[38px] rounded-[19px] bg-ink text-white flex items-center justify-center text-[16px]">↑</span>
+  </div>
+  <div class="flex gap-1.5 flex-wrap text-[12px] font-semibold text-ai-ink">
+    <span class="bg-ai-soft rounded-[12px] py-1 px-2.5">حار</span>
+    <span class="bg-ai-soft rounded-[12px] py-1 px-2.5">لشخصين</span>
+    <span class="bg-ai-soft rounded-[12px] py-1 px-2.5">≤ ₪80</span>
+    <span class="bg-ai-soft rounded-[12px] py-1 px-2.5">بدون مكسرات</span>
+  </div>
+  <span class="text-[13px] text-muted">لقينا 3 أطباق بتناسبك اليوم</span>
+  <a class="flex flex-col gap-2 p-3 rounded-[16px] border border-line no-underline" href="Dish.html">
+    <div class="flex gap-3">
+      <img class="w-18 h-18 rounded-[14px] object-cover shrink-0 block" src="assets/maqluba.jpg" alt="مقلوبة">
+      <div class="grow flex flex-col gap-0.5">
+        <span class="text-[15px] font-bold">مقلوبة دجاج حارة</span>
+        <span class="text-[12px] text-muted">مطبخ أم سامر · 1.2 كم</span>
+        <span class="text-[15px] font-bold">₪65</span>
+      </div>
+    </div>
+    <div class="bg-ai-soft rounded-[10px] py-2 px-2.5 text-[13px] text-ai-ink leading-[1.5]">✦ ليش بتناسبك: حصّة لشخصين، حارة، وما فيها مكسرات</div>
+  </a>
+  <div class="flex flex-col gap-2 p-3 rounded-[16px] border border-line">
+    <div class="flex gap-3">
+      <img class="w-18 h-18 rounded-[14px] object-cover shrink-0 block" src="assets/lentil_soup.jpg" alt="شوربة عدس">
+      <div class="grow flex flex-col gap-0.5">
+        <span class="text-[15px] font-bold">شوربة عدس بالشطّة</span>
+        <span class="text-[12px] text-muted">طبخات رينا · 2.5 كم</span>
+        <span class="text-[15px] font-bold">₪32</span>
+      </div>
+    </div>
+    <div class="bg-ai-soft rounded-[10px] py-2 px-2.5 text-[13px] text-ai-ink leading-[1.5]">✦ ليش بتناسبك: نباتية، حارة، وبتكفي اثنين بأقل من ميزانيتك</div>
+  </div>
+  <div class="flex flex-col gap-2 p-3 rounded-[16px] border border-line">
+    <div class="flex gap-3">
+      <img class="w-18 h-18 rounded-[14px] object-cover shrink-0 block" src="assets/kubbeh.jpg" alt="كبة">
+      <div class="grow flex flex-col gap-0.5">
+        <span class="text-[15px] font-bold">كبة مقلية مع صلصة طحينة</span>
+        <span class="text-[12px] text-muted">مطبخ أبو نزار · 4.0 كم</span>
+        <span class="text-[15px] font-bold">₪70</span>
+      </div>
+    </div>
+    <div class="bg-warn-soft rounded-[10px] py-2 px-2.5 text-[13px] text-warn leading-[1.5]">⚠ فيها سمسم (طحينة). تأكد من المطبخ إذا عندك حساسية</div>
+  </div>
+  <div class="grow"></div>
+  <p class="m-0 text-[12px] text-subtle text-center leading-[1.5]">الاقتراحات من AI حسب معلومات المطبخ. معلومات الحساسية من المطبخ نفسه.</p>
+</div>
+</body>
+</html>

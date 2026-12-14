@@ -12,7 +12,40 @@ import 'cart_screen.dart';
 import 'customer_providers.dart';
 import 'menu_widgets.dart';
 
-/// Day picker + the list of dishes published for that day.
+/// Today, tomorrow and the next 5 days; the choice is shared by the home
+/// screen and kitchen pages.
+class DayChips extends ConsumerWidget {
+  const DayChips({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final offset = ref.watch(menuDayProvider);
+    return SizedBox(
+      height: 40,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        itemCount: 7,
+        separatorBuilder: (_, _) => const SizedBox(width: 6),
+        itemBuilder: (context, i) => ChoiceChip(
+          label: ChipText(
+            i == 0
+                ? l.today
+                : i == 1
+                ? l.tomorrow
+                : DateFormat.E(l.localeName)
+                      .add_d()
+                      .format(todayLocal().add(Duration(days: i))),
+          ),
+          selected: offset == i,
+          onSelected: (_) => ref.read(menuDayProvider.notifier).set(i),
+        ),
+      ),
+    );
+  }
+}
+
+/// The list of dishes published for the chosen day, after the home filters.
 class MenuSection extends ConsumerWidget {
   const MenuSection({super.key});
 
@@ -23,31 +56,10 @@ class MenuSection extends ConsumerWidget {
     final day = todayLocal().add(Duration(days: offset));
     final menu = ref.watch(menuProvider);
     final tag = ref.watch(homeTagProvider);
+    final cheap = ref.watch(homeCheapProvider);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SizedBox(
-          height: 40,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            itemCount: 7,
-            separatorBuilder: (_, _) => const SizedBox(width: 6),
-            itemBuilder: (context, i) => ChoiceChip(
-              label: ChipText(
-                i == 0
-                    ? l.today
-                    : i == 1
-                    ? l.tomorrow
-                    : DateFormat.E(l.localeName)
-                          .add_d()
-                          .format(todayLocal().add(Duration(days: i))),
-              ),
-              selected: offset == i,
-              onSelected: (_) => ref.read(menuDayProvider.notifier).set(i),
-            ),
-          ),
-        ),
-        const SizedBox(height: 8),
         ...menu.when(
           loading: () => [
             const Padding(
@@ -70,9 +82,9 @@ class MenuSection extends ConsumerWidget {
             ),
           ],
           data: (all) {
-            final items = tag == null
-                ? all
-                : all.where((m) => m.dish.tags.contains(tag)).toList();
+            final items = all
+                .where((m) => passesHomeFilters(m, tag: tag, cheap: cheap))
+                .toList();
             return items.isEmpty
                 ? [
                     Padding(

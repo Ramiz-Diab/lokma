@@ -11,7 +11,9 @@
 - [ ] 🧑‍💼 افتح حساب Supabase ومشروع جديد، بمنطقة **eu-central-1 (Frankfurt)**.
 - [ ] ⏳ أنا بربط المشروع وبرفع الـmigrations والـfunctions (`supabase link` و`db push` و`functions deploy`).
 - [ ] 🧑‍💼 حطّ مفتاح Gemini كـsecret بالسيرفر: `npx supabase secrets set GEMINI_API_KEY=...`
-- [ ] 🧑‍💼 **SMS:** حساب Twilio (أو Vonage) وربطه من Supabase Dashboard ← Auth ← Phone. وحطّ حد للصرف.
+- [ ] 🧑‍💼 **إيميل الكود:** الصق `supabase/templates/login_code.html` بقالبَي Magic Link و Confirm signup، وركّب مرسل مجاني (Resend) من Supabase Dashboard ← Auth ← Emails ← SMTP.
+- [ ] 🧑‍💼 **Google:** OAuth Client بـ Google Cloud، وفعّل Google بـ Supabase Dashboard ← Auth ← Providers، وزيد `com.lokma.lokma://login-callback` للـ Redirect URLs، وحط `GOOGLE_SIGN_IN=true` بإعدادات التطبيق. الخطوات: `docs/auth.md`.
+- [ ] 🧑‍💼 **أطفي دخول التلفون** بالمشروع المستضاف (Auth ← Providers ← Phone)، لأنه ما في مزوّد SMS.
 - [ ] 🧑‍💼 أول حساب أدمن: سجّل دخول بالتطبيق برقمك، وبعدين من SQL Editor:
       `update profiles set is_admin = true where id = '<your user id>';`
 - [ ] ✅ الحماية جوّا قاعدة البيانات (RLS) مفحوصة. ✅ الإلغاء التلقائي للطلبات اللي ما حدا ردّ عليها (pg_cron) شغّال.

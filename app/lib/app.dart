@@ -10,6 +10,7 @@ import 'features/ai/ai_search_screen.dart';
 import 'features/auth/login_screens.dart';
 import 'features/customer/cart_screen.dart';
 import 'features/customer/dish_screen.dart';
+import 'features/customer/kitchen_screen.dart';
 import 'features/customer/order_screens.dart';
 import 'features/kitchen/dish_edit_screen.dart';
 import 'features/orders/chat_screen.dart';
@@ -21,6 +22,7 @@ import 'l10n/app_localizations.dart';
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<int>(0);
   ref.listen(authStateProvider, (_, _) => refresh.value++);
+  ref.listen(myProfileProvider, (_, _) => refresh.value++);
   ref.onDispose(refresh.dispose);
 
   return GoRouter(
@@ -29,16 +31,26 @@ final routerProvider = Provider<GoRouter>((ref) {
     redirect: (context, state) {
       final signedIn = ref.read(sessionProvider) != null;
       final loc = state.matchedLocation;
-      if (signedIn && loc.startsWith('/login')) return '/';
       if (!signedIn && loc == '/onboarding') return '/login';
+      if (signedIn) {
+        // A new account (e.g. back from Google) has no name yet: onboarding
+        // first. Skipped while the profile is (re)loading.
+        final profile = ref.read(myProfileProvider);
+        final needsOnboarding =
+            !profile.isLoading &&
+            profile.hasValue &&
+            (profile.value == null || profile.value!.needsOnboarding);
+        if (needsOnboarding && loc != '/onboarding') return '/onboarding';
+        if (loc.startsWith('/login')) return '/';
+      }
       return null;
     },
     routes: [
       GoRoute(path: '/', builder: (_, _) => const HomeShell()),
-      GoRoute(path: '/login', builder: (_, _) => const PhoneScreen()),
+      GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
       GoRoute(
         path: '/login/otp',
-        builder: (_, state) => OtpScreen(phone: state.extra as String? ?? ''),
+        builder: (_, state) => OtpScreen(email: state.extra as String? ?? ''),
       ),
       GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
       GoRoute(
@@ -52,6 +64,11 @@ final routerProvider = Provider<GoRouter>((ref) {
           initialDayOffset:
               int.tryParse(state.uri.queryParameters['day'] ?? '') ?? 0,
         ),
+      ),
+      GoRoute(
+        path: '/kitchens/:id',
+        builder: (_, state) =>
+            KitchenScreen(kitchenId: state.pathParameters['id']!),
       ),
       GoRoute(path: '/admin', builder: (_, _) => const AdminScreen()),
       GoRoute(path: '/cart', builder: (_, _) => const CartScreen()),

@@ -54,6 +54,10 @@ class Kitchen {
   final int ratingCount;
   final String? photoPath;
 
+  /// Approximate point (about 100 m), used only for distance sorting.
+  final double? approxLat;
+  final double? approxLng;
+
   const Kitchen({
     required this.id,
     required this.ownerId,
@@ -66,6 +70,8 @@ class Kitchen {
     required this.ratingAvg,
     required this.ratingCount,
     this.photoPath,
+    this.approxLat,
+    this.approxLng,
   });
 
   factory Kitchen.fromJson(Map<String, dynamic> j) => Kitchen(
@@ -80,6 +86,8 @@ class Kitchen {
     ratingAvg: (j['rating_avg'] as num).toDouble(),
     ratingCount: j['rating_count'] as int,
     photoPath: j['photo_path'] as String?,
+    approxLat: (j['approx_lat'] as num?)?.toDouble(),
+    approxLng: (j['approx_lng'] as num?)?.toDouble(),
   );
 }
 

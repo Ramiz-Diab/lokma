@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/avoid.dart';
 import '../../core/errors.dart';
 import '../../core/format.dart';
+import '../../core/search.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../data/ai.dart';
@@ -57,7 +58,7 @@ class _AiSearchScreenState extends ConsumerState<AiSearchScreen> {
 
   Future<void> _run() async {
     final q = _c.text.trim();
-    if (q.isEmpty || _busy) return;
+    if (q.length < minSearchChars || _busy) return;
     final l = AppLocalizations.of(context);
     FocusScope.of(context).unfocus();
     setState(() {
@@ -67,10 +68,18 @@ class _AiSearchScreenState extends ConsumerState<AiSearchScreen> {
     });
     try {
       final day = todayLocal().add(Duration(days: ref.read(menuDayProvider)));
-      final (res, menu) = await (
-        ref.read(aiRepositoryProvider).search(q, day),
+      // If the AI service fails, fall back to a keyword search (US-2).
+      final ai = ref
+          .read(aiRepositoryProvider)
+          .search(q, day)
+          .then<AiSearchResult?>((r) => r, onError: (_) => null);
+      final (aiRes, menu) = await (
+        ai,
         ref.read(catalogRepositoryProvider).menuFor(day),
       ).wait;
+      final res =
+          aiRes ??
+          AiSearchResult(false, const AiIntent(), keywordSearch(menu, q));
       final byId = {for (final m in menu) m.dish.id: m};
       setState(() {
         _result = res;
@@ -182,15 +191,21 @@ class _AiSearchScreenState extends ConsumerState<AiSearchScreen> {
                 ),
               ),
               const SizedBox(width: 8),
-              IconButton.filled(
-                tooltip: l.tabAsk,
-                style: IconButton.styleFrom(
-                  backgroundColor: LokmaColors.ink,
-                  foregroundColor: Colors.white,
-                  minimumSize: const Size(48, 48),
+              ValueListenableBuilder<TextEditingValue>(
+                valueListenable: _c,
+                builder: (context, v, _) => IconButton.filled(
+                  key: const Key('aiSearchSend'),
+                  tooltip: l.tabAsk,
+                  style: IconButton.styleFrom(
+                    backgroundColor: LokmaColors.ink,
+                    foregroundColor: Colors.white,
+                    minimumSize: const Size(48, 48),
+                  ),
+                  onPressed: _busy || v.text.trim().length < minSearchChars
+                      ? null
+                      : _run,
+                  icon: const Icon(Icons.send_rounded, size: 20),
                 ),
-                onPressed: _busy ? null : _run,
-                icon: const Icon(Icons.send_rounded, size: 20),
               ),
             ],
           ),
@@ -322,6 +337,14 @@ class _AiSearchScreenState extends ConsumerState<AiSearchScreen> {
               ),
       ),
       const SizedBox(height: 6),
+      if (!res.usedModel) ...[
+        AiNote(
+          key: const Key('smartSearchFallback'),
+          text: l.smartSearchFallback,
+          warn: false,
+        ),
+        const SizedBox(height: 10),
+      ],
       if (hidden > 0) ...[
         AiNote(text: l.askHidden(hidden, joinAllergens(avoid, l)), warn: false),
         const SizedBox(height: 10),

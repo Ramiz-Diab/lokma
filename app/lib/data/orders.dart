@@ -129,7 +129,7 @@ class MenuItem {
 }
 
 const _kitchenCols =
-    'id,owner_id,name,bio,town,delivers,delivery_fee_agorot,status,rating_avg,rating_count,photo_path';
+    'id,owner_id,name,bio,town,delivers,delivery_fee_agorot,status,rating_avg,rating_count,photo_path,approx_lat,approx_lng';
 
 class CatalogRepository {
   final SupabaseClient _db;
@@ -160,6 +160,16 @@ class CatalogRepository {
       return b.kitchen.ratingAvg.compareTo(a.kitchen.ratingAvg);
     });
     return items;
+  }
+
+  /// One kitchen's public details (null if it isn't visible to this user).
+  Future<Kitchen?> kitchen(String id) async {
+    final row = await _db
+        .from('kitchens')
+        .select(_kitchenCols)
+        .eq('id', id)
+        .maybeSingle();
+    return row == null ? null : Kitchen.fromJson(row);
   }
 
   /// One dish with its kitchen and the next 7 days of portions.

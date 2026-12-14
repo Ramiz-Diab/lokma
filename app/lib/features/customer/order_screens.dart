@@ -5,12 +5,16 @@ import 'package:intl/intl.dart';
 
 import '../../core/errors.dart';
 import '../../core/format.dart';
+import '../../core/providers.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
+import '../../data/cart.dart';
+import '../../data/models.dart';
 import '../../data/orders.dart';
 import '../../l10n/app_localizations.dart';
 import '../admin/report_sheet.dart';
 import '../orders/review_card.dart';
+import 'cart_provider.dart';
 import 'customer_providers.dart';
 import 'menu_widgets.dart';
 
@@ -363,6 +367,10 @@ class OrderScreen extends ConsumerWidget {
                   const SizedBox(height: 12),
                   ReviewCard(orderId: orderId),
                 ],
+                if (status.isFinal) ...[
+                  const SizedBox(height: 12),
+                  _OrderAgain(order: o),
+                ],
                 if (status == OrderStatus.sent) ...[
                   const SizedBox(height: 20),
                   OutlinedButton.icon(
@@ -412,6 +420,104 @@ class _AddressCard extends ConsumerWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// "Order again" (FR-21, US-10): fills the cart with today's available dishes
+/// from this order. Disabled, with the reason, when the kitchen isn't open.
+class _OrderAgain extends ConsumerStatefulWidget {
+  final LokmaOrder order;
+  const _OrderAgain({required this.order});
+
+  @override
+  ConsumerState<_OrderAgain> createState() => _OrderAgainState();
+}
+
+class _OrderAgainState extends ConsumerState<_OrderAgain> {
+  bool _busy = false;
+
+  Future<void> _run() async {
+    final l = AppLocalizations.of(context);
+    setState(() => _busy = true);
+    try {
+      final catalog = ref.read(catalogRepositoryProvider);
+      final found = await Future.wait(
+        widget.order.items.map((i) => catalog.dish(i.dishId)),
+      );
+      final plan = planReorder(widget.order.items, {
+        for (final m in found.nonNulls) m.dish.id: m,
+      }, todayLocal());
+      if (!mounted) return;
+      if (plan.cart.isEmpty) {
+        showSnack(context, l.reorderNothing);
+        return;
+      }
+      final cart = ref.read(cartProvider);
+      if (!cart.isEmpty) {
+        final yes = await showDialog<bool>(
+          context: context,
+          builder: (c) => AlertDialog(
+            title: Text(l.newCartTitle),
+            content: Text(l.newCartBody(cart.kitchen!.name)),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(c, false),
+                child: Text(l.cancel),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(c, true),
+                child: Text(l.newCartYes),
+              ),
+            ],
+          ),
+        );
+        if (yes != true || !mounted) return;
+      }
+      ref.read(cartProvider.notifier).replace(plan.cart);
+      if (plan.unavailable.isNotEmpty) {
+        showSnack(context, l.reorderUnavailable(plan.unavailable.join('، ')));
+      }
+      context.push('/cart');
+    } catch (e) {
+      if (mounted) showSnack(context, friendlyError(e, l));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final kitchen = ref.watch(kitchenProvider(widget.order.kitchenId));
+    final open = kitchen.value?.status == KitchenStatus.approved;
+    final uid = ref.watch(sessionProvider)?.user.id;
+    final own = uid != null && uid == kitchen.value?.ownerId;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        OutlinedButton.icon(
+          key: const Key('orderAgain'),
+          icon: _busy
+              ? const SizedBox(
+                  width: 18,
+                  height: 18,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : const Icon(Icons.replay),
+          label: Text(l.orderAgain),
+          onPressed: open && !own && !_busy ? _run : null,
+        ),
+        if (kitchen.hasValue && !open)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(
+              l.kitchenNotTakingOrders,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 12, color: LokmaColors.muted),
+            ),
+          ),
+      ],
     );
   }
 }

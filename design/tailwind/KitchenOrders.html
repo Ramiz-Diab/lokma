@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitchen orders board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="tailwind.css">
+</head>
+<body class="m-0 bg-panel">
+<div class="w-[390px] h-[844px] box-border bg-panel font-sans text-ink flex flex-col overflow-hidden" dir="rtl">
+  <div class="grow p-5 flex flex-col gap-3.5">
+    <div class="flex justify-between items-center">
+      <span class="text-[22px] font-bold">الطلبات</span>
+      <span class="flex items-center gap-2 text-[13px] font-semibold text-safe">فاتح
+        <span class="w-11 h-[26px] rounded-[13px] bg-safe relative inline-block"><span class="absolute top-[3px] left-[3px] w-5 h-5 rounded-[10px] bg-white"></span></span>
+      </span>
+    </div>
+    <div class="flex gap-2 text-[13px] font-semibold">
+      <span class="bg-ink text-white rounded-[16px] py-1.5 px-3">جديدة 2</span>
+      <span class="bg-white rounded-[16px] py-1.5 px-3">بالتحضير 3</span>
+      <span class="bg-white rounded-[16px] py-1.5 px-3">جاهزة 1</span>
+    </div>
+    <div class="bg-white rounded-[16px] p-3.5 flex flex-col gap-2 border-r-4 border-r-accent">
+      <div class="flex justify-between text-[13px]"><span class="font-bold">#1043 · سامي ع.</span><span class="text-warn font-semibold">رد خلال 11 د</span></div>
+      <div class="flex gap-1.5 items-center"><img class="w-11 h-11 rounded-[10px] object-cover shrink-0 block" src="assets/maqluba.jpg" alt=""><img class="w-11 h-11 rounded-[10px] object-cover shrink-0 block" src="assets/warak_enab.jpg" alt=""><span class="text-[14px]">2 × مقلوبة دجاج · 1 × ورق عنب</span></div>
+      <span class="text-[13px] text-muted">استلام 18:00–19:00 · كاش · ₪180</span>
+      <span class="text-[13px] bg-panel rounded-[8px] py-1.5 px-2">ملاحظة: بدون بصل</span>
+      <div class="flex gap-2">
+        <span class="flex-[2] h-11 rounded-[22px] bg-ink text-white flex items-center justify-center text-[15px] font-semibold">قبول</span>
+        <span class="flex-1 h-11 rounded-[22px] border border-line flex items-center justify-center text-[15px] font-semibold text-warn">رفض</span>
+      </div>
+    </div>
+    <div class="bg-white rounded-[16px] p-3.5 flex flex-col gap-2 border-r-4 border-r-accent">
+      <div class="flex justify-between text-[13px]"><span class="font-bold">#1044 · ليلى ح.</span><span class="text-muted">رد خلال 14 د</span></div>
+      <div class="flex items-center gap-2.5"><img class="w-11 h-11 rounded-[10px] object-cover shrink-0 block" src="assets/kubbeh.jpg" alt=""><span class="text-[14px]">1 × كبة مقلية</span></div>
+      <span class="text-[13px] text-muted">استلام 13:00–14:00 · Bit · ₪35</span>
+      <div class="flex gap-2">
+        <span class="flex-[2] h-11 rounded-[22px] bg-ink text-white flex items-center justify-center text-[15px] font-semibold">قبول</span>
+        <span class="flex-1 h-11 rounded-[22px] border border-line flex items-center justify-center text-[15px] font-semibold text-warn">رفض</span>
+      </div>
+    </div>
+    <div class="bg-white rounded-[14px] p-3 flex flex-col gap-1.5">
+      <span class="text-[13px] font-bold">سبب الرفض (بيوصل للزبون)</span>
+      <div class="flex gap-1.5 flex-wrap text-[12px] font-semibold">
+        <span class="bg-chip rounded-[12px] py-1 px-2.5">خلص الطبق</span>
+        <span class="bg-chip rounded-[12px] py-1 px-2.5">الوقت مش مناسب</span>
+        <span class="bg-chip rounded-[12px] py-1 px-2.5">سبب تاني</span>
+      </div>
+    </div>
+  </div>
+  <nav class="h-18 bg-white border-t border-t-divider flex items-center justify-around text-[12px] shrink-0">
+    <span class="text-accent-deep font-bold">الطلبات</span>
+    <a class="text-muted no-underline" href="KitchenMenu.html">المنيو</a>
+    <a class="text-muted no-underline" href="Insights.html">رؤى ✦</a>
+    <span class="text-muted">حسابي</span>
+  </nav>
+</div>
+</body>
+</html>

@@ -9,7 +9,7 @@ import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../data/kitchen_repository.dart';
 import '../../l10n/app_localizations.dart';
-import '../profile/onboarding_screen.dart' show launchTowns;
+import '../../core/geo.dart' show launchTowns;
 import 'kitchen_providers.dart';
 
 /// Create (first time) or edit the cook's kitchen.

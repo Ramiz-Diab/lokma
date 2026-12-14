@@ -1,0 +1,18 @@
+{
+  "date": "דצמבר 2026",
+  "github": "https://github.com/<user>/lokma",
+  "student_a": "[שם מלא – סטודנט/ית א']",
+  "student_b": "[שם מלא – סטודנט/ית ב']",
+  "members": [
+    {"name": "[שם מלא – סטודנט/ית א']", "role": "צד הלקוח: חיפוש חכם, סל והזמנה, מטבחים קרובים"},
+    {"name": "[שם מלא – סטודנט/ית ב']", "role": "צד הטבחית: טופס מנה עם AI, ניהול הזמנות, תחזית מנות"}
+  ],
+  "features": [
+    {"id": "1", "name": "חיפוש חכם בשפה חופשית (שאל AI)", "owner": "סטודנט/ית א'", "area": "לקוח · AI", "doc": "docs/prd/F1-ai-search.md"},
+    {"id": "2", "name": "סל קניות והזמנה עם בדיקת אלרגנים", "owner": "סטודנט/ית א'", "area": "לקוח · הזמנות", "doc": "docs/prd/F2-cart-checkout.md"},
+    {"id": "3", "name": "מטבחים קרובים ודף מטבח", "owner": "סטודנט/ית א'", "area": "לקוח · גילוי", "doc": "docs/prd/F3-nearby-kitchens.md"},
+    {"id": "4", "name": "הוספת מנה עם עזרת AI ואישור אלרגנים", "owner": "סטודנט/ית ב'", "area": "טבחית · AI", "doc": "docs/prd/F4-dish-editor-ai.md"},
+    {"id": "5", "name": "ניהול הזמנות נכנסות במטבח", "owner": "סטודנט/ית ב'", "area": "טבחית · הזמנות", "doc": "docs/prd/F5-kitchen-orders.md"},
+    {"id": "6", "name": "תחזית מנות למחר", "owner": "סטודנט/ית ב'", "area": "טבחית · AI", "doc": "docs/prd/F6-portion-forecast.md"}
+  ]
+}

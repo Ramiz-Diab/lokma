@@ -3,22 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/errors.dart';
+import '../../core/geo.dart';
 import '../../core/providers.dart';
 import '../../core/widgets.dart';
 import '../../l10n/app_localizations.dart';
-
-/// Launch area towns (Nazareth and surroundings).
-const launchTowns = [
-  'الناصرة',
-  'نوف هجليل',
-  'الرينة',
-  'كفر كنا',
-  'يافة الناصرة',
-  'إكسال',
-  'المشهد',
-  'عين ماهل',
-  'دبورية',
-];
 
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});

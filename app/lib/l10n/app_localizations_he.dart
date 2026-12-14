@@ -37,16 +37,25 @@ class AppLocalizationsHe extends AppLocalizations {
   String get loginTitle => 'כניסה';
 
   @override
-  String get loginSubtitle => 'נשלח לך קוד ב-SMS';
+  String get loginSubtitle => 'נשלח לך קוד במייל';
 
   @override
-  String get phoneLabel => 'מספר טלפון';
+  String get emailLabel => 'אימייל';
 
   @override
-  String get phoneHint => '050-1234567';
+  String get emailHint => 'name@gmail.com';
 
   @override
-  String get phoneInvalid => 'המספר לא תקין. הקלד מספר ישראלי כמו 050-1234567';
+  String get emailInvalid => 'האימייל לא תקין. הקלד אימייל כמו name@gmail.com';
+
+  @override
+  String get orWord => 'או';
+
+  @override
+  String get continueWithGoogle => 'המשך עם Google';
+
+  @override
+  String get changeEmail => 'שינוי אימייל';
 
   @override
   String get sendCode => 'שלחו לי קוד';
@@ -55,8 +64,8 @@ class AppLocalizationsHe extends AppLocalizations {
   String get otpTitle => 'הקלד את הקוד';
 
   @override
-  String otpSubtitle(String phone) {
-    return 'שלחנו קוד בן 6 ספרות אל $phone';
+  String otpSubtitle(String email) {
+    return 'שלחנו קוד בן 6 ספרות אל $email. לא מוצא? בדוק בספאם.';
   }
 
   @override
@@ -70,9 +79,6 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get resendCode => 'שלחו קוד חדש';
-
-  @override
-  String get changeNumber => 'שינוי מספר';
 
   @override
   String get onboardingTitle => 'ברוכים הבאים ללוקמה';
@@ -1122,4 +1128,108 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get noPhotoYet => 'אין תמונה: הוסיפי תמונה';
+
+  @override
+  String get nearbyKitchens => 'מטבחים קרובים אליך';
+
+  @override
+  String kmAway(String km) {
+    return '$km ק״מ';
+  }
+
+  @override
+  String noKitchensInRadius(String km) {
+    return 'אין מטבחים פתוחים כרגע ברדיוס $km ק״מ.';
+  }
+
+  @override
+  String widenRadius(String km) {
+    return 'הרחבה ל־$km ק״מ';
+  }
+
+  @override
+  String get chooseTown => 'בחירת יישוב';
+
+  @override
+  String get townUnknownHint => 'בחרו יישוב כדי למיין מטבחים לפי מרחק.';
+
+  @override
+  String dishesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count מנות',
+      one: 'מנה אחת',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String upToPrice(String price) {
+    return 'עד $price';
+  }
+
+  @override
+  String get kitchenNotTakingOrders => 'המטבח לא מקבל הזמנות כרגע.';
+
+  @override
+  String get kitchenUnavailable => 'המטבח לא קיים או לא זמין.';
+
+  @override
+  String get menuTitle => 'תפריט';
+
+  @override
+  String get noDishesThisDay => 'אין מנות ביום הזה.';
+
+  @override
+  String get reviewsTitle => 'ביקורות';
+
+  @override
+  String get noReviewsYet => 'אין עדיין ביקורות.';
+
+  @override
+  String get orderAgain => 'הזמנה חוזרת';
+
+  @override
+  String reorderUnavailable(String names) {
+    return 'לא זמין היום: $names';
+  }
+
+  @override
+  String get reorderNothing => 'אף מנה מההזמנה הזו לא זמינה היום.';
+
+  @override
+  String get smartSearchFallback =>
+      'חיפוש חכם לא זמין כרגע, מוצגות תוצאות רגילות.';
+
+  @override
+  String get continueAsGuest => 'המשך כאורח';
+
+  @override
+  String otpWrongLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'הקוד שגוי, נותרו $count ניסיונות',
+      one: 'הקוד שגוי, נותר ניסיון אחד',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get otpLocked => 'יותר מדי ניסיונות. נסו שוב בעוד שעה.';
+
+  @override
+  String resendIn(int seconds) {
+    return 'שליחה חוזרת בעוד $seconds שנ׳';
+  }
+
+  @override
+  String get devAccountsTitle => 'חשבונות לבדיקה (רק בסביבה מקומית)';
+
+  @override
+  String get loginAsSeller => 'כניסה כמוכר';
+
+  @override
+  String get loginAsShopper => 'כניסה כקונה';
 }

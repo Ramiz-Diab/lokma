@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>لُقمة: وثيقة متطلبات المنتج (PRD)</title>
+<style>
+  @font-face { font-family: Plex; src: url("../../app/assets/fonts/IBMPlexSansArabic-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: Plex; src: url("../../app/assets/fonts/IBMPlexSansArabic-Medium.ttf"); font-weight: 500; }
+  @font-face { font-family: Plex; src: url("../../app/assets/fonts/IBMPlexSansArabic-SemiBold.ttf"); font-weight: 600; }
+  @font-face { font-family: Plex; src: url("../../app/assets/fonts/IBMPlexSansArabic-Bold.ttf"); font-weight: 700; }
+  @page { size: A4; margin: 16mm 15mm 18mm; }
+  :root { --ink:#141414; --muted:#5f5f5f; --accent:#EA580C; --deep:#C2410C; --tint:#FFF1E6; --line:#e7e2dc; --safe:#067647; --safeT:#ECFDF3; --warn:#B42318; --warnT:#FEF0EF; }
+  * { box-sizing: border-box; }
+  body { font-family: Plex, "Segoe UI", Tahoma, sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.65; margin: 0; }
+  h1 { font-size: 24pt; margin: 0 0 2mm; line-height: 1.25; }
+  h2 { font-size: 14pt; margin: 8mm 0 3mm; padding-bottom: 1.5mm; border-bottom: 2px solid var(--accent); break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 5mm 0 2mm; color: var(--deep); break-after: avoid; }
+  p { margin: 0 0 2.5mm; }
+  ul { margin: 0 0 3mm; padding-inline-start: 5mm; }
+  li { margin-bottom: 1mm; }
+  .cover { border-radius: 4mm; background: var(--tint); padding: 8mm 9mm; margin-bottom: 6mm; }
+  .brand { color: var(--accent); font-weight: 700; font-size: 12pt; letter-spacing: .5px; }
+  .meta { color: var(--muted); font-size: 9.5pt; margin-top: 3mm; }
+  .meta b { color: var(--ink); font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.5pt; }
+  th, td { border: 1px solid var(--line); padding: 1.8mm 2.4mm; text-align: start; vertical-align: top; }
+  th { background: #f6f3ef; font-weight: 600; }
+  tr { break-inside: avoid; }
+  table, .kpis { break-inside: avoid; }
+  .id { font-weight: 600; color: var(--deep); white-space: nowrap; }
+  .s { display: inline-block; border-radius: 10px; padding: 0 2.2mm; font-size: 8.5pt; font-weight: 600; white-space: nowrap; }
+  .done { background: var(--safeT); color: var(--safe); }
+  .wait { background: #FFF4D6; color: #8a5a00; }
+  .open { background: var(--warnT); color: var(--warn); }
+  .kpis { display: flex; gap: 3mm; margin: 3mm 0 4mm; }
+  .kpi { flex: 1; border: 1px solid var(--line); border-radius: 3mm; padding: 3mm; }
+  .kpi .n { font-size: 17pt; font-weight: 700; color: var(--accent); line-height: 1.2; }
+  .kpi .t { font-size: 9pt; color: var(--muted); }
+  .note { border-inline-start: 3px solid var(--accent); background: var(--tint); padding: 2.5mm 3.5mm; border-radius: 2mm; margin: 2mm 0 4mm; }
+  .alert { border-inline-start: 3px solid var(--warn); background: var(--warnT); padding: 2.5mm 3.5mm; border-radius: 2mm; margin: 2mm 0 4mm; }
+  .ltr { direction: ltr; unicode-bidi: embed; }
+  .small { font-size: 9pt; color: var(--muted); }
+  .avoid-break { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="brand">لُقمة · Lokma</div>
+  <h1>وثيقة متطلبات المنتج (PRD): النسخة التجريبية (بيتا)</h1>
+  <p>سوق أكل بيتي بالناصرة والمنطقة: بيربط مطابخ بيتية بزباين قريبين، والذكاء الاصطناعي بيساعد الطرفين.</p>
+  <div class="meta">
+    <b>النسخة:</b> 1.0 · <b>التاريخ:</b> 3 كانون الأول 2026 · <b>صاحب المنتج:</b> المدير التنفيذي ·
+    <b>المصادر:</b> الـBrief المعتمد (30.11.2026)، وتقرير التقييم (المرحلة 0)، وخطة البناء، والكود على فرع <span class="ltr">feat/cart</span>
+  </div>
+</div>
+
+<h2>1. الملخّص</h2>
+<p>في ناس موهوبين بالطبخ بالبلدات العربية حوالين الناصرة، وأغلبهم ستات، بيبيعوا اليوم أكلهم بشكل عشوائي على واتساب وفيسبوك. وبالمقابل في زباين بدهم أكل بيتي حقيقي بدل الوجبات السريعة، وما عندهم طريقة سهلة يلاقوه. لُقمة تطبيق للموبايل (أندرويد وآيفون) مع لوحة إدارة على الويب:</p>
+<ul>
+  <li><b>الزبون</b> بيشوف منيو اليوم من مطابخ قريبة، وبيعبّي سلة، وبيطلب لنفس اليوم أو بيحجز لأيام جاية، وبيدفع كاش أو Bit وقت الاستلام.</li>
+  <li><b>صاحب/ة المطبخ</b> بينزّل أطباقه والكميات لكل يوم، وبيستقبل الطلبات وبيجهّزها. والـAI بيكتبله الوصف وبيقترح السعر ومسببات الحساسية وبيتوقّع الكميات.</li>
+  <li><b>الإدارة</b> بتوافق على المطابخ، وبتطلّع كشف شهري لكل مطبخ، وبتتابع البلاغات.</li>
+</ul>
+
+<h2>2. الأهداف ومقاييس النجاح</h2>
+<div class="kpis">
+  <div class="kpi"><div class="n">20</div><div class="t">مطبخ فعّال بعد 3 شهور من الإطلاق</div></div>
+  <div class="kpi"><div class="n">200</div><div class="t">طلب بالشهر بعد 3 شهور</div></div>
+  <div class="kpi"><div class="n">&lt; 100$</div><div class="t">تكلفة التشغيل بالشهر</div></div>
+  <div class="kpi"><div class="n">شباط 2027</div><div class="t">موعد البيتا (آخر الشهر)</div></div>
+</div>
+<p><b>الفشل معناه:</b> أقل من 5 مطابخ فعّالة أو أقل من 50 طلب بالشهر بعد 3 شهور.</p>
+<h3>مقاييس منتابعها</h3>
+<ul>
+  <li><b>مطبخ فعّال:</b> نزّل منيو واستقبل طلب واحد على الأقل كل أسبوع.</li>
+  <li><b>نسبة الطلبات اللي بتتسلّم</b> من كل الطلبات اللي انبعتت (الرفض والإلغاء مش محسوبين).</li>
+  <li><b>الزباين اللي بيرجعوا يطلبوا</b> عن طريق التطبيق خلال 30 يوم. الهدف من تقرير التقييم: 30% أو أكتر.</li>
+  <li><b>متوسط التقييم</b> للمطابخ، و<b>عدد البلاغات</b> لكل 100 طلب.</li>
+</ul>
+<h3>أشياء ممنوع تصير أبداً (قواعد ما بتنكسر)</h3>
+<table>
+  <tr><th style="width:30%">القاعدة</th><th>كيف بتنضمن</th></tr>
+  <tr><td>طلب يضيع</td><td>كل طلب وكل تغيير بحالته بيتسجّل بالسيرفر (سجل أحداث)، وفي مفتاح بيمنع الطلب المكرّر لو الشبكة قطعت.</td></tr>
+  <tr><td>يتباع أكتر من الكمية</td><td>الطلب بيقفل صف الكمية بقاعدة البيانات قبل ما ينقص منه. ولو المطبخ رفض أو الطلب انلغى قبل التجهيز، الكمية بترجع.</td></tr>
+  <tr><td>معلومة حساسية غلط</td><td>الطبق ما بيبين للزباين قبل ما صاحب المطبخ يأكّد مسببات الحساسية بنفسه. الـAI بيقترح بس، وأي تغيير بالمكوّنات بيلغي التأكيد. وما منكتب أبداً "خالي من مسببات الحساسية".</td></tr>
+  <tr><td>عنوان أو رقم تلفون يتسرّب</td><td>العنوان الدقيق بجدول منفصل، وما بيبين إلا لزبون طلبه انقبل. الشات جوّا التطبيق، وما حدا بيشوف رقم الطرف التاني.</td></tr>
+</table>
+
+<h2>3. المستخدمين</h2>
+<table>
+  <tr><th style="width:18%">الدور</th><th>مين</th><th style="width:42%">شو بدّه</th></tr>
+  <tr><td><b>زبون</b></td><td>موظفين وعائلات شغّيلة وطلاب بالناصرة والبلدات حواليها (حوالي 200–220 ألف نسمة)</td><td>أكل بيتي طازة قريب، بسعر معقول (35–60 ₪ للصحن)، وثقة بالمكوّنات والحساسية</td></tr>
+  <tr><td><b>صاحب/ة مطبخ</b></td><td>أغلبهم ستات بيطبخوا بالبيت وبدهم دخل من البيت</td><td>زباين جداد بدون فوضى واتساب، ومساعدة بالوصف والتسعير، وما يضيع أكل</td></tr>
+  <tr><td><b>إدارة</b></td><td>فريق لُقمة</td><td>جودة المطابخ، وكشوفات شهرية، ومتابعة المشاكل</td></tr>
+</table>
+
+<h2>4. المتطلبات الوظيفية</h2>
+<p class="small">الحالة حسب الكود اليوم: <span class="s done">مبني</span> شغّال ومفحوص على السيرفر المحلي · <span class="s wait">بانتظار</span> الكود جاهز وناقصه حساب أو خدمة من المدير · <span class="s open">مفتوح</span> لسا ما انبنى أو بدّه قرار.</p>
+
+<h3>4.1 الحساب والدخول</h3>
+<table>
+  <tr><th style="width:9%">رقم</th><th>المتطلب</th><th style="width:36%">شرط القبول</th><th style="width:11%">الحالة</th></tr>
+  <tr><td class="id">A-1</td><td>دخول برقم تلفون إسرائيلي وكود SMS، بدون كلمة سر</td><td>الرقم بيتحوّل لصيغة دولية، والكود من 6 أرقام بيقبل أرقام عربية وغربية</td><td><span class="s done">مبني</span><br><span class="s wait">SMS حقيقي</span></td></tr>
+  <tr><td class="id">A-2</td><td>دورين بنفس الحساب: زبون، وصاحب مطبخ (بعد ما يفتح مطبخ)</td><td>تبويب المطبخ بيبين بس لمين عنده مطبخ</td><td><span class="s done">مبني</span></td></tr>
+  <tr><td class="id">A-3</td><td>حذف الحساب من جوّا التطبيق (شرط المتاجر)</td><td>الحساب والبيانات الشخصية بينحذفوا. والطلبات بتضل كسجل تجاري</td><td><span class="s done">مبني</span></td></tr>
+  <tr><td class="id">A-4</td><td>3 لغات: عربي (الافتراضي) وعبري وإنجليزي، مع اتجاه الكتابة الصح</td><td>كل نصوص الواجهة مترجمة، والأرقام كلها غربية</td><td><span class="s done">مبني</span></td></tr>
+</table>
+
+<h3>4.2 المطبخ</h3>
+<table>
+  <tr><th style="width:9%">رقم</th><th>المتطلب</th><th style="width:36%">شرط القبول</th><th style="width:11%">الحالة</th></tr>
+  <tr><td class="id">K-1</td><td>فتح مطبخ: اسم، ونبذة، وبلدة، وتوصيل أو لا مع سعر التوصيل، وعنوان، وملاحظات استلام</td><td>المطبخ بيبلّش "بانتظار موافقة" وما بيبين للزباين قبل ما الإدارة توافق</td><td><span class="s done">مبني</span></td></tr>
+  <tr><td class="id">K-2</td><td>إضافة طبق: اسم، ووصف، ومكوّنات، وسعر، وتصنيفات، ومسببات حساسية، وصورة</td><td>الطبق ما بيبين قبل تأكيد الحساسية. السعر بين 1 و1,000 ₪</td><td><span class="s done">مبني</span></td></tr>
+  <tr><td class="id">K-3</td><td>منيو اليوم: كمية لكل طبق لكل يوم، من اليوم ولـ6 أيام لقدّام</td><td>الكمية بين 0 و500. الزبون بيشوف "ضل 2 بس" لما تقلّ</td><td><span class="s done">مبني</span></td></tr>
+  <tr><td class="id">K-4</td><td>تشجيع على الصور: نصيحة بشاشة الطبق، وتذكير على الأطباق اللي بدون صورة</td><td>الطبق بدون صورة بيبين عليه "بدون صورة: زيدي صورة"</td><td><span class="s done">مبني</span></td></tr>
+  <tr><td class="id">K-5</td><td>استقبال الطلبات: قبول أو رفض، وبعدين "جاهز"، وبعدين "تسلّم"</td><td>القائمة بتتحدّث لحظياً بدون ما تعمل تحديث</td><td><span class="s done">مبني</span></td></tr>
+</table>
+
+<h3>4.3 الزبون والطلب</h3>
+<table>
+  <tr><th style="width:9%">رقم</th><th>المتطلب</th><th style="width:36%">شرط القبول</th><th style="width:11%">الحالة</th></tr>
+  <tr><td class="id">C-1</td><td>الرئيسية: منيو اليوم من المطابخ اللي بالبلدة، مع اختيار اليوم (اليوم ولـ6 أيام) وتصنيفات (خفيف، مشبع، أكلة بلدية، نباتي، حلو)</td><td>بيبين بس الأطباق المؤكّدة من مطابخ موافق عليها</td><td><span class="s done">مبني</span></td></tr>
+  <tr><td class="id">C-2</td><td>صفحة الطبق: صورة، ووصف، ومكوّنات، وحساسية، والمطبخ وتقييمه، واختيار اليوم والكمية</td><td>بتبين الكمية الباقية لكل يوم</td><td><span class="s done">مبني</span></td></tr>
+  <tr><td class="id">C-3</td><td>سلة الشراء: كذا طبق بطلب واحد</td><td>السلة من مطبخ واحد وليوم واحد، ولحد 20 طبق. ولو بدّك تزيد من مطبخ تاني بيسألك قبل ما يفضّيها</td><td><span class="s done">مبني</span></td></tr>
+  <tr><td class="id">C-4</td><td>إرسال الطلب: استلام أو توصيل (لو المطبخ بيوصّل) مع عنوان وملاحظة</td><td>المجموع بيشمل سعر التوصيل. والدفع كاش أو Bit وقت الاستلام</td><td><span class="s done">مبني</span></td></tr>
+  <tr><td class="id">C-5</td><td>متابعة الطلب لحظياً، وإلغاء من الزبون قبل ما المطبخ يقبل</td><td>بعد القبول، الإلغاء بيصير بس من المطبخ</td><td><span class="s done">مبني</span></td></tr>
+  <tr><td class="id">C-6</td><td>إشعارات على الموبايل بكل تغيير بالحالة</td><td>جوّا التطبيق شغّال. والإشعارات خارج التطبيق بدها Firebase</td><td><span class="s wait">Firebase</span></td></tr>
+  <tr><td class="id">C-7</td><td>شات بين الزبون والمطبخ على كل طلب</td><td>ما حدا بيشوف رقم الطرف التاني</td><td><span class="s done">مبني</span></td></tr>
+  <tr><td class="id">C-8</td><td>تقييم بالنجوم وتعليق بعد الاستلام، وبلاغ عن مشكلة</td><td>تقييم واحد لكل طلب، وبس بعد "تسلّم"</td><td><span class="s done">مبني</span></td></tr>
+</table>
+
+<h3>4.4 الذكاء الاصطناعي (Gemini)</h3>
+<table>
+  <tr><th style="width:9%">رقم</th><th>المتطلب</th><th style="width:36%">شرط القبول</th><th style="width:11%">الحالة</th></tr>
+  <tr><td class="id">AI-1</td><td>"اسأل الـAI": بحث بالكلام العادي، مثلاً "خفيف وصحي بأقل من 40 ₪"</td><td>لو الـAI مش متوفّر، في بحث عادي بديل وبيتوضّح إنه "بحث بسيط"</td><td><span class="s done">مبني</span></td></tr>
+  <tr><td class="id">AI-2</td><td>مسودة طبق للطبّاخ: وصف، واقتراح سعر، واقتراح مسببات الحساسية</td><td>كل اشي اقتراح، والطبّاخ لازم يأكّد الحساسية بنفسه</td><td><span class="s done">مبني</span></td></tr>
+  <tr><td class="id">AI-3</td><td>"اشرحلي هالطبق" للزبون</td><td>الشرح ما بيضيف معلومات حساسية مش موجودة</td><td><span class="s done">مبني</span></td></tr>
+  <tr><td class="id">AI-4</td><td>"الـAI اختارلك هدول": توصيات حسب الطلبات والذوق</td><td>بالبداية قواعد بسيطة، وبتصير أذكى مع البيانات</td><td><span class="s done">مبني</span></td></tr>
+  <tr><td class="id">AI-5</td><td>توقّع الأطباق والكميات للطبّاخ</td><td>بيعتمد على الطلبات السابقة، وبيوضّح إنه تقدير</td><td><span class="s done">مبني</span></td></tr>
+  <tr><td class="id">AI-6</td><td>"شو بتتجنّب": الزبون بيختار مسببات حساسية يتجنّبها، والتطبيق بيعلّم الأطباق وبيفحص السلة قبل الطلب</td><td>بيعتمد على الحساسية اللي أكّدها المطبخ بس. وانظر القرار المفتوح 3 بالقسم 8</td><td><span class="s done">مبني</span></td></tr>
+  <tr><td class="id">AI-7</td><td>المفتاح بالسيرفر بس، وسقف استخدام</td><td>60 طلب AI باليوم للمستخدم، و300 باليوم لكل الزوار مع بعض</td><td><span class="s done">مبني</span><br><span class="s wait">مفتاح Gemini</span></td></tr>
+</table>
+
+<h3>4.5 لوحة الإدارة (ويب)</h3>
+<table>
+  <tr><th style="width:9%">رقم</th><th>المتطلب</th><th style="width:36%">شرط القبول</th><th style="width:11%">الحالة</th></tr>
+  <tr><td class="id">M-1</td><td>موافقة على المطابخ وتعليقها</td><td>المطبخ المعلّق بيختفي من المنيو فوراً</td><td><span class="s done">مبني</span></td></tr>
+  <tr><td class="id">M-2</td><td>كشف شهري لكل مطبخ: عدد الطلبات والمبيعات والعمولة حسب نسبة بتدخلها الإدارة</td><td>بيحسب بس الطلبات اللي تسلّمت</td><td><span class="s done">مبني</span></td></tr>
+  <tr><td class="id">M-3</td><td>متابعة البلاغات وإغلاقها</td><td>كل بلاغ مربوط بطلب</td><td><span class="s done">مبني</span></td></tr>
+</table>
+
+<h2>5. متطلبات غير وظيفية</h2>
+<ul>
+  <li><b>الخصوصية:</b> لازم نلتزم بقانون حماية الخصوصية الإسرائيلي (تعديل 13): سياسة خصوصية بالعربي والعبري، وأقل بيانات ممكنة، وأمان حسب أنظمة 2017.</li>
+  <li><b>الأمان:</b> الحماية جوّا قاعدة البيانات (RLS)، يعني كل مستخدم بيوصل بس لبياناته. والمفاتيح السرية ما بتوصل للتطبيق.</li>
+  <li><b>المصاري:</b> كل المبالغ محفوظة بالأغورات (أرقام صحيحة)، منشان ما يصير أخطاء كسور.</li>
+  <li><b>التكلفة:</b> أقل من 100$ بالشهر: باقة Supabase، وGemini مع سقف استخدام، وSMS.</li>
+  <li><b>المنصّات:</b> أندرويد وآيفون من كود واحد (Flutter)، والإدارة على الويب. والسيرفر بمنطقة Frankfurt.</li>
+  <li><b>سهولة الاستعمال:</b> واجهة من اليمين لليسار، وخط واضح بالعربي، وأزرار كبيرة، وأرقام غربية بكل التطبيق.</li>
+</ul>
+
+<h2>6. برّا النطاق بالبيتا</h2>
+<ul>
+  <li>الدفع جوّا التطبيق. بيجي بعدين عن طريق مزوّد إسرائيلي، متل Grow أو PayPlus أو CardCom.</li>
+  <li>سائقين وتتبّع التوصيل على الخريطة.</li>
+  <li>اشتراكات ووجبات أسبوعية وكوبونات.</li>
+  <li>محفظة أو سحب رصيد للطبّاخ: الدفع مباشرة من الزبون للمطبخ.</li>
+</ul>
+
+<h2>7. نموذج الربح</h2>
+<p>الـBrief بيقول عمولة 10–15% على كل طلب، وأول شهرين بدون عمولة. تقرير التقييم (المرحلة 0) اقترح تعديل:</p>
+<ul>
+  <li>البيتا: 0% عمولة.</li>
+  <li>بعدها: اشتراك شهري ثابت للمطبخ، 29–49 ₪.</li>
+  <li>وبعد ما يصير في دفع إلكتروني: رسوم صغيرة على الزبون.</li>
+</ul>
+<p>السبب: العمولة مع دفع كاش صعب تنجمع، وبتشجّع إنه الطلبات تطلع برّا التطبيق. الكود اليوم بيدعم كشف شهري بنسبة عمولة بتحددها الإدارة، وبيصلح للخيارين. <b>القرار لسا مفتوح</b> (القسم 8).</p>
+
+<h2>8. قرارات وأسئلة مفتوحة</h2>
+<table>
+  <tr><th style="width:5%">#</th><th style="width:30%">السؤال</th><th>ليش مهم</th><th style="width:16%">مين ومتى</th></tr>
+  <tr><td>1</td><td>الترخيص القانوني لبيع أكل البيت</td><td>بيع أكل مطبوخ بالبيت بدون ترخيص مش قانوني على الورق. شكوى وحدة ممكن توقّف المطابخ. ولازم نعرف كمان هل لُقمة بتتحمّل مسؤولية</td><td>المدير مع محامي، <b>قبل الإطلاق</b></td></tr>
+  <tr><td>2</td><td>عمولة ولا اشتراك ثابت</td><td>بيأثّر على انضمام المطابخ وعلى إنه الطلبات تضل جوّا التطبيق</td><td>المدير، قبل نهاية البيتا</td></tr>
+  <tr><td>3</td><td><b>قائمة "شو بتتجنّب"</b> (AI-6)</td><td>تقرير التقييم نصح إنه "ما نحفظ ملفات صحية للزباين". والقائمة اليوم بتنحفظ بحساب الزبون على السيرفر، ويمكن تنحسب معلومة صحية. البديل: نحفظها على الجهاز بس</td><td>المدير مع المحامي</td></tr>
+  <tr><td>4</td><td>نتائج المقابلات (5 ستات و10 زباين)</td><td>هي اللي بتأكّد إنه في طلب حقيقي. ولهلّق ما في مقابلات</td><td>المدير، لحد 14.12.2026</td></tr>
+  <tr><td>5</td><td>سياسة الخصوصية وشروط الاستخدام</td><td>شرط للمتاجر وللقانون</td><td>المدير مع المحامي</td></tr>
+</table>
+
+<h2 class="avoid-break">9. شو ناقص للإطلاق، ومين بيعمله</h2>
+<table>
+  <tr><th>البند</th><th style="width:22%">مين</th><th style="width:14%">الحالة</th></tr>
+  <tr><td>حساب Supabase للإنتاج (Frankfurt)</td><td>المدير</td><td><span class="s wait">بانتظار</span></td></tr>
+  <tr><td>مفتاح Gemini API (بينحط بالسيرفر بس، مش بالشات)</td><td>المدير</td><td><span class="s wait">بانتظار</span></td></tr>
+  <tr><td>مزوّد SMS (Twilio أو Vonage)</td><td>المدير</td><td><span class="s wait">بانتظار</span></td></tr>
+  <tr><td>Firebase للإشعارات</td><td>المدير، والمهندس بيربطه</td><td><span class="s wait">بانتظار</span></td></tr>
+  <tr><td>حسابات Google Play وApple</td><td>المدير</td><td><span class="s wait">بانتظار</span></td></tr>
+  <tr><td>استشارة محامي وسياسة خصوصية</td><td>المدير</td><td><span class="s open">مفتوح</span></td></tr>
+  <tr><td>دمج فروع الكود بالفرع الرئيسي</td><td>المهندس، بعد موافقة المدير</td><td><span class="s wait">بانتظار</span></td></tr>
+  <tr><td>صور الأطباق الحقيقية: الصور الحالية للتجربة بس (من Wikimedia)</td><td>المطابخ</td><td><span class="s open">مفتوح</span></td></tr>
+</table>
+
+<h2>10. أكبر المخاطر</h2>
+<table>
+  <tr><th style="width:24%">الخطر</th><th>شو ممكن يصير</th><th style="width:38%">كيف منخفّفه</th></tr>
+  <tr><td>القانون</td><td>شكوى أو حالة تسمّم بتوقّف المطابخ، متل ما صار مع Josephine بأمريكا</td><td>محامي قبل الإطلاق، والطبّاخة هي البايعة الرسمية، وما منمسك مصاري الزباين</td></tr>
+  <tr><td>واتساب أسهل ومجاني</td><td>الزبون بيكمّل مع الست على واتساب بعد أول طلب</td><td>قيمة حقيقية جوّا التطبيق: حجز مسبق، وحساسية مؤكّدة، وتقييمات، وأدوات AI للطبّاخ</td></tr>
+  <tr><td>المطابخ بتترك</td><td>الطلب مش ثابت، فالطبّاخات بيوقفوا</td><td>حجز مسبق لأيام جاية، وتوقّع كميات، وبدون عمولة بالبيتا</td></tr>
+  <tr><td>بداية بدون بيانات</td><td>التوصيات والتوقّعات بتكون ضعيفة بأول الأسابيع</td><td>قواعد بسيطة بالبداية، وبيتوضّح للمستخدم إنها تقدير</td></tr>
+</table>
+
+<h2>11. شروط إطلاق البيتا</h2>
+<ul>
+  <li>كل فحوصات قاعدة البيانات والسيرفر والتطبيق ناجحة على نسخة محدّدة.</li>
+  <li>القواعد الأربعة بالقسم 2 مفحوصة بفحوصات أوتوماتيكية.</li>
+  <li>تمّت استشارة المحامي، والسياسات منشورة بالعربي والعبري.</li>
+  <li>SMS حقيقي، وإشعارات، ومفتاح Gemini شغّالين على سيرفر الإنتاج.</li>
+  <li>10 مطابخ على الأقل موافق عليها، ومعها صور حقيقية.</li>
+</ul>
+
+</body>
+</html>
