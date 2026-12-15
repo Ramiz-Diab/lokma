@@ -18,6 +18,9 @@ HERE = Path(__file__).parent
 OUT = HERE / "out"
 FEATURES = sorted(HERE.glob("F*.md"))
 team = json.loads((HERE / "team.json").read_text(encoding="utf-8"))
+# Optional and git-ignored: student ID numbers, {"ids": {"<name>": "<id>"}}
+LOCAL = HERE / "team.local.json"
+ids = json.loads(LOCAL.read_text(encoding="utf-8"))["ids"] if LOCAL.exists() else {}
 FONTS = HERE.parents[1] / "app" / "assets" / "fonts"
 CREDITS = HERE.parents[1] / "scripts" / "demo-photos" / "credits.json"
 
@@ -130,7 +133,7 @@ def cover() -> str:
         for r in team["features"]
     )
     members = "".join(
-        f"<tr><td>{html.escape(m['name'])}</td><td>{html.escape(m['role'])}</td></tr>" for m in team["members"]
+        f"<tr><td>{html.escape(m['name'])}</td><td>{html.escape(ids.get(m['name'], ''))}</td><td>{html.escape(m['role'])}</td></tr>" for m in team["members"]
     )
     return f"""
 <section class="cover">
@@ -141,7 +144,7 @@ def cover() -> str:
 </section>
 <section class="box">
   <h2>1. שם הפרויקט וחברי הצוות</h2>
-  <table><thead><tr><th>חבר/ת צוות</th><th>תחום אחריות</th></tr></thead><tbody>{members}</tbody></table>
+  <table><thead><tr><th>חבר/ת צוות</th><th>ת"ז</th><th>תחום אחריות</th></tr></thead><tbody>{members}</tbody></table>
   <h2>2. קישור למאגר GitHub (ציבורי)</h2>
   <p><code>{html.escape(team['github'])}</code></p>
   <p>הוראות הרצה: בקובץ README.md בשורש המאגר.</p>

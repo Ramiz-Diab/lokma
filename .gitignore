@@ -28,3 +28,6 @@ firebase/functions/node_modules/
 
 # Vercel CLI link (firebase/functions)
 .vercel
+
+# Student ID numbers: only for the Moodle PDF, never in the public repo
+docs/prd/team.local.json
