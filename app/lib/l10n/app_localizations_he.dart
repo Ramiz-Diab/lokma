@@ -654,7 +654,13 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String foundN(int n) {
-    return 'מצאתי $n מנות';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'מצאתי $n מנות',
+      one: 'מצאתי מנה אחת',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1002,6 +1008,15 @@ class AppLocalizationsHe extends AppLocalizations {
   String flagHas(String list) {
     return 'AI: יש בו $list, שאתה נמנע ממנו';
   }
+
+  @override
+  String get avoidNuts => 'אגוזים ובוטנים';
+
+  @override
+  String get avoidMore => 'אלרגיות פחות נפוצות';
+
+  @override
+  String get avoidLess => 'להסתיר את הפחות נפוצות';
 
   @override
   String get avoidTitle => 'ממה ה-AI נמנע בשבילך';

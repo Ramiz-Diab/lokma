@@ -42,18 +42,6 @@
       "port": 8096
     },
     {
-      "name": "lokma-tailwind",
-      "runtimeExecutable": "python",
-      "runtimeArgs": [
-        "-m",
-        "http.server",
-        "8098",
-        "--directory",
-        "design/tailwind"
-      ],
-      "port": 8098
-    },
-    {
       "name": "plugin-lab",
       "runtimeExecutable": "python",
       "runtimeArgs": [

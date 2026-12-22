@@ -15,20 +15,28 @@ async function call(
 ): Promise<string | null> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) return null;
-  const model = process.env.GEMINI_MODEL ?? "gemini-2.5-flash";
+  const model = process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite";
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  const started = Date.now();
+  const send = () => fetch(`${ENDPOINT}/${model}:generateContent`, {
+    method: "POST",
+    signal: ctrl.signal,
+    headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: system }] },
+      contents: [{ role: "user", parts: [{ text: user }] }],
+      generationConfig,
+    }),
+  });
   try {
-    const res = await fetch(`${ENDPOINT}/${model}:generateContent`, {
-      method: "POST",
-      signal: ctrl.signal,
-      headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: system }] },
-        contents: [{ role: "user", parts: [{ text: user }] }],
-        generationConfig,
-      }),
-    });
+    let res = await send();
+    // "Busy" answers (503 high demand, 429 rate limit) often pass in a moment: one retry,
+    // only while there is still time left before the caller's timeout.
+    if ((res.status === 503 || res.status === 429) && Date.now() - started < timeoutMs / 2) {
+      await new Promise((r) => setTimeout(r, 700));
+      res = await send();
+    }
     if (!res.ok) {
       console.error("gemini http", res.status, (await res.text()).slice(0, 300));
       return null;

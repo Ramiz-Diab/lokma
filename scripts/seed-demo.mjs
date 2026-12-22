@@ -69,6 +69,22 @@ async function savePhoto(uid, name) {
 }
 const photos = join(here, 'demo-photos');
 
+// Four weeks of past sales, so the cook's "forecast" tab has something to work with (PRD F6).
+// Fixed numbers (no randomness): busier at the weekend, a few portions left over some days.
+function pastSales(portions) {
+  const base = Math.max(...portions, 4);
+  const out = {};
+  for (let i = 28; i >= 1; i--) {
+    const day = ilDay(-i);
+    const weekday = new Date(`${day}T12:00:00Z`).getUTCDay(); // 0 = Sunday
+    if ((i + base) % 7 === 3) continue; // one day a week without this dish
+    const total = base + (weekday === 5 || weekday === 6 ? 2 : 0);
+    const left = (i * 3 + base) % 4 === 0 ? 2 : (i % 5 === 0 ? 1 : 0);
+    out[day] = { total, left };
+  }
+  return out;
+}
+
 // Days in Israel time, like the server's ilToday().
 const ilDay = (offset) => {
   const d = new Date(Date.now() + offset * 86400000);
@@ -81,6 +97,8 @@ const demo = [
     cook: 'أم جريس',
     kitchen: {
       name: 'مطبخ أم جريس',
+      // A rough point (never the address), so the home list shows real distances (PRD F3: old city).
+      approx_lat: 32.7046, approx_lng: 35.2985,
       bio: 'أكل بيتي فلسطيني من مطبخ ستّي، كل يوم طبخة طازة.',
       delivers: true,
       delivery_fee_agorot: 1500,
@@ -120,6 +138,8 @@ const demo = [
     cook: 'هالة',
     kitchen: {
       name: 'بيت الستّ هالة',
+      // A rough point (never the address), so the home list shows real distances (PRD F3: east).
+      approx_lat: 32.7138, approx_lng: 35.3236,
       bio: 'طبخ صحي وبيتي، بزيت زيتون من أرضنا.',
       delivers: false,
       delivery_fee_agorot: 0,
@@ -159,6 +179,8 @@ const demo = [
     cook: 'سما',
     kitchen: {
       name: 'حلويات ومعجنات سما',
+      // A rough point (never the address), so the home list shows real distances (PRD F3: south).
+      approx_lat: 32.6862, approx_lng: 35.2905,
       bio: 'معجنات وحلو بيتي، بنخبز الصبح بكير.',
       delivers: true,
       delivery_fee_agorot: 1000,
@@ -212,7 +234,7 @@ for (const [i, cook] of demo.entries()) {
   for (const d of cook.dishes) {
     const path = await savePhoto(uid, d.photo);
     if (path) photoCount++;
-    const days = Object.fromEntries(d.portions.map((n, i) => [ilDay(i), { total: n, left: n }]));
+    const days = { ...pastSales(d.portions), ...Object.fromEntries(d.portions.map((n, i) => [ilDay(i), { total: n, left: n }])) };
     await db.collection('dishes').add({
       kitchen_id: uid, name: d.name, description: d.description, ingredients: d.ingredients,
       price_agorot: d.price, tags: d.tags, allergens: d.allergens, photo_path: path, is_active: true,

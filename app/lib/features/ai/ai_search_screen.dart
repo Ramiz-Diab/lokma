@@ -300,6 +300,14 @@ class _AiSearchScreenState extends ConsumerState<AiSearchScreen> {
                 !it.excludeAllergens.contains(Allergen.treeNuts),
           )
           .map((a) => l.rWithout(a.label(l))),
+      // Fish is also an allergen: don't show "without fish" twice.
+      ...it.excludeTags
+          .where(
+            (t) =>
+                t != DishTag.fish ||
+                !it.excludeAllergens.contains(Allergen.fish),
+          )
+          .map((t) => l.rWithout(t.label(l))),
       ...it.keywords,
     ];
     final shown = _items.where((e) => isSafeFor(e.$1.dish, avoid)).toList();

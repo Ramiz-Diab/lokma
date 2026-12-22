@@ -1,5 +1,6 @@
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart';
 
 import '../l10n/app_localizations.dart';
 
@@ -42,6 +43,8 @@ bool isNetworkError(Object e) {
 
 /// Turns any error into a short, translated message for the user.
 String friendlyError(Object e, AppLocalizations l) {
+  // The user sees a short message; the real cause goes to the debug console.
+  if (kDebugMode) debugPrint('Lokma error: $e');
   if (isNetworkError(e)) return l.errNetwork;
   final err = LokmaError.parse(_rawMessage(e));
   if (err == null) return l.errGeneric;

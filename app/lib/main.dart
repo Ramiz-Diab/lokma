@@ -8,7 +8,6 @@ import 'core/env.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // Western digits everywhere (prices and portions already use them): no "الجمعة ٤".
   for (final locale in const ['ar', 'he', 'en']) {
     DateFormat.useNativeDigitsByDefaultFor(locale, false);
   }

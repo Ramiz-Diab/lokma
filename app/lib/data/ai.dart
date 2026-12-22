@@ -32,11 +32,15 @@ class AiIntent {
   final int? maxPriceAgorot;
   final Set<DishTag> tags;
   final Set<Allergen> excludeAllergens;
+
+  /// Kinds of dish the customer asked not to get ("no chicken").
+  final Set<DishTag> excludeTags;
   final List<String> keywords;
   const AiIntent({
     this.maxPriceAgorot,
     this.tags = const {},
     this.excludeAllergens = const {},
+    this.excludeTags = const {},
     this.keywords = const [],
   });
 
@@ -44,6 +48,7 @@ class AiIntent {
       maxPriceAgorot == null &&
       tags.isEmpty &&
       excludeAllergens.isEmpty &&
+      excludeTags.isEmpty &&
       keywords.isEmpty;
 
   factory AiIntent.fromJson(Map<String, dynamic> j) => AiIntent(
@@ -57,6 +62,11 @@ class AiIntent {
         .whereType<String>()
         .where(_isAllergen)
         .map(Allergen.fromDb)
+        .toSet(),
+    excludeTags: ((j['excludeTags'] as List?) ?? const [])
+        .whereType<String>()
+        .where(_isTag)
+        .map(DishTag.fromDb)
         .toSet(),
     keywords: ((j['keywords'] as List?) ?? const [])
         .whereType<String>()

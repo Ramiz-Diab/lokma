@@ -47,8 +47,6 @@ Flutter / Dart (Riverpod, go_router) · Firebase (Firestore, Authentication, Clo
 | `app/` | אפליקציית Flutter |
 | `firebase/` | חוקי אבטחה (`firestore.rules`, `storage.rules`), אינדקסים, Cloud Functions (`functions/`) |
 | `docs/prd/` | מסמכי ה-PRD לפי פיצ'ר, Wireframes |
-| `server/` | גרסת שרת Express + MongoDB (כניסה בקוד במייל; לא מחוברת לאפליקציה) |
-| `prototype/` | אב טיפוס לתצוגה בלבד |
 
 אין במאגר סיסמאות או מפתחות: קבצי `.env` ו-`app/env.json` מוחרגים ב-`.gitignore`.
 
@@ -64,7 +62,6 @@ Flutter / Dart (Riverpod, go_router) · Firebase (Firestore, Authentication, Clo
 |---|---|
 | `app/` | التطبيق الحقيقي (Android وiOS وويب للإدارة) |
 | `firebase/` | قواعد الحماية (`firestore.rules` و`storage.rules`)، والفهارس، والـCloud Functions مع فحوصاتها |
-| `prototype/` | نموذج أولي للعرض بس، **مش للبناء عليه** |
 | `docs/company/` | الـBrief، وبحث المرحلة 0، وخطة البناء |
 
 ## التشغيل محلياً (بدون أي حساب)

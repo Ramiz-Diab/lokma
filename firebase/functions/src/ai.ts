@@ -13,7 +13,7 @@ import { FieldValue } from "firebase-admin/firestore";
 import { db, fail, ilToday, addDays, isoWeekday, isAdmin } from "./common.js";
 import { geminiJson, geminiText } from "./gemini.js";
 import {
-  ALLERGENS, type Allergen, clampRange, draftRules, forecast, type Intent, isAllergen, isTag, mergeIntents,
+  ALLERGENS, type Allergen, clampRange, draftRules, dropUnknownWords, forecast, type Intent, isAllergen, isTag, mergeIntents,
   type MenuRow, parseQueryRules, rankMenu, recommend, type StatRow, type Tag, TAGS,
 } from "./rules.js";
 
@@ -84,8 +84,9 @@ async function search(uid: string | undefined, body: Body) {
   if (query.trim() && await takeQuota(uid)) {
     aiIntent = await geminiJson<Partial<Intent>>(SEARCH_SYSTEM, query, INTENT_SCHEMA);
   }
-  const intent = mergeIntents(aiIntent, rules);
-  const results = rankMenu(intent, await menuRows(day));
+  const rows = await menuRows(day);
+  const intent = aiIntent ? mergeIntents(aiIntent, rules) : dropUnknownWords(rules, rows);
+  const results = rankMenu(intent, rows);
   return { ai: aiIntent !== null, intent, results };
 }
 
@@ -123,6 +124,13 @@ const DRAFT_SCHEMA = {
 };
 
 const LANG = { ar: "Palestinian Arabic (as spoken in Nazareth)", he: "Hebrew", en: "English" } as Record<string, string>;
+// Said last, in the reply's own language: small models otherwise answer in the language of
+// the facts (dish names are mostly Arabic), even when the instructions ask for Hebrew.
+const REPLY_IN = {
+  ar: "اكتب الرد كله بالعربي الفلسطيني.",
+  he: "כתוב את כל התשובה בעברית בלבד. שמות המנה והמטבח יכולים להישאר כמו שהם.",
+  en: "Write the whole reply in English only. Dish and kitchen names may stay as written.",
+} as Record<string, string>;
 
 async function draft(uid: string | undefined, body: Body) {
   const name = String(body.name ?? "").trim().slice(0, 80);
@@ -190,14 +198,15 @@ async function explain(uid: string | undefined, body: Body) {
     `Cook's description: ${d.get("description") || "(none)"}`,
     `Ingredients (from the cook): ${d.get("ingredients") || "(not listed)"}`,
     `Tags: ${(d.get("tags") ?? []).join(", ") || "(none)"}`,
-    `Allergens confirmed by the cook: ${(d.get("allergens") ?? []).join(", ") || "none declared"}`,
+    `Allergens confirmed by the cook: ${(d.get("allergens") ?? []).join(", ") || "(none — the cook declared no allergens; say this in the reply's language, never in English)"}`,
   ].join("\n");
   let text: string | null = null;
   if (await takeQuota(uid)) {
     text = await geminiText(
       `Explain a home-cooked dish to a customer in ${LANG[locale]}, in 3-5 short friendly sentences: what it is, what's in it, and who it suits (e.g. light lunch, hearty meal).
-Use ONLY the facts given. Do not add ingredients. About allergens, state only the confirmed list exactly as given and add that people with severe allergies should message the kitchen first. Never say a dish is allergen-free or safe for allergies.`,
-      facts,
+Use ONLY the facts given. Do not add ingredients. About allergens, state only the confirmed list exactly as given and add that people with severe allergies should message the kitchen first. Never say a dish is allergen-free or safe for allergies.
+Write the WHOLE reply in ${LANG[locale]} only, even when the facts below are in another language: translate them, and keep only the dish and kitchen names as written. Speak to the customer without assuming their gender.`,
+      `${facts}\n\n${REPLY_IN[locale]}`,
     );
   }
   return { ai: text !== null, text: text ?? null };
@@ -238,7 +247,7 @@ async function forecastFor(uid: string | undefined, body: Body) {
   if (rows.length > 0 && await takeQuota(uid)) {
     tip = await geminiText(
       `You coach a home cook in ${LANG[locale]}. Give ONE short practical sentence (max 160 characters) to reduce food waste or sell out, based only on these numbers.`,
-      JSON.stringify(rows.slice(0, 8)),
+      `${JSON.stringify(rows.slice(0, 8))}\n\n${REPLY_IN[locale]}`,
       { maxOutputTokens: 120 },
     );
   }
