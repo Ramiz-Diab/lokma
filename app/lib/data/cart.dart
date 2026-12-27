@@ -1,5 +1,5 @@
-import 'models.dart';
-import 'orders.dart';
+import 'package:lokma/data/models.dart';
+import 'package:lokma/data/orders.dart';
 
 /// One dish in the cart. [maxQty] is the portions left when it was added;
 /// the server re-checks at checkout, so this only stops obvious overselling.

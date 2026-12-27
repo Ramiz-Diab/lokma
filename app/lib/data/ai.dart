@@ -1,8 +1,4 @@
-import 'package:cloud_functions/cloud_functions.dart';
-
-import '../core/backend.dart';
-
-import 'models.dart';
+import 'package:lokma/data/models.dart';
 
 /// Why a dish was suggested. Codes come from the server; the app translates them.
 class AiReason {
@@ -55,17 +51,17 @@ class AiIntent {
     maxPriceAgorot: (j['maxPriceAgorot'] as num?)?.toInt(),
     tags: ((j['tags'] as List?) ?? const [])
         .whereType<String>()
-        .where(_isTag)
+        .where(isTag)
         .map(DishTag.fromDb)
         .toSet(),
     excludeAllergens: ((j['excludeAllergens'] as List?) ?? const [])
         .whereType<String>()
-        .where(_isAllergen)
+        .where(isAllergen)
         .map(Allergen.fromDb)
         .toSet(),
     excludeTags: ((j['excludeTags'] as List?) ?? const [])
         .whereType<String>()
-        .where(_isTag)
+        .where(isTag)
         .map(DishTag.fromDb)
         .toSet(),
     keywords: ((j['keywords'] as List?) ?? const [])
@@ -74,8 +70,9 @@ class AiIntent {
   );
 }
 
-bool _isTag(String s) => DishTag.values.any((t) => t.name == s);
-bool _isAllergen(String s) => Allergen.values.any((a) => a.db == s);
+bool isTag(String s) => DishTag.values.any((t) => t.name == s);
+
+bool isAllergen(String s) => Allergen.values.any((a) => a.db == s);
 
 class AiSearchResult {
   final bool usedModel;
@@ -138,104 +135,4 @@ class AiException implements Exception {
   AiException(this.code);
   @override
   String toString() => code; // contains LOKMA_* so friendlyError() can translate it
-}
-
-/// Client for the `ai` Cloud Function. The Gemini key lives only on the server.
-class AiRepository {
-  final Backend _b;
-  AiRepository(this._b);
-
-  Future<Map<String, dynamic>> _call(Map<String, dynamic> body) async {
-    try {
-      final data = await _b.call('ai', body);
-      if (data is Map<String, dynamic>) return data;
-      throw AiException('LOKMA_INTERNAL');
-    } on FirebaseFunctionsException catch (e) {
-      final m = e.message ?? '';
-      throw AiException(m.startsWith('LOKMA_') ? m : 'LOKMA_INTERNAL');
-    }
-  }
-
-  Future<AiSearchResult> search(String query, DateTime day) async {
-    final j = await _call({
-      'action': 'search',
-      'query': query,
-      'day': dbDate(day),
-    });
-    return AiSearchResult(
-      j['ai'] == true,
-      AiIntent.fromJson(j['intent'] as Map<String, dynamic>),
-      (j['results'] as List)
-          .map((e) => AiRanked.fromJson(e as Map<String, dynamic>))
-          .toList(),
-    );
-  }
-
-  Future<List<AiRanked>> recommend(DateTime day) async {
-    final j = await _call({'action': 'recommend', 'day': dbDate(day)});
-    return (j['results'] as List)
-        .map((e) => AiRanked.fromJson(e as Map<String, dynamic>))
-        .toList();
-  }
-
-  Future<AiDraft> draft(String name, String notes, String locale) async {
-    final j = await _call({
-      'action': 'draft',
-      'name': name,
-      'notes': notes,
-      'locale': locale,
-    });
-    return AiDraft(
-      usedModel: j['ai'] == true,
-      description: j['description'] as String,
-      tags: (j['tags'] as List)
-          .whereType<String>()
-          .where(_isTag)
-          .map(DishTag.fromDb)
-          .toSet(),
-      allergens: (j['allergens'] as List)
-          .whereType<String>()
-          .where(_isAllergen)
-          .map(Allergen.fromDb)
-          .toSet(),
-      priceLowAgorot: (j['priceLowAgorot'] as num).toInt(),
-      priceHighAgorot: (j['priceHighAgorot'] as num).toInt(),
-      marketMedianAgorot: (j['marketMedianAgorot'] as num?)?.toInt(),
-    );
-  }
-
-  /// Returns the model's explanation, or null when the model is unavailable.
-  Future<String?> explain(String dishId, String locale) async {
-    final j = await _call({
-      'action': 'explain',
-      'dish_id': dishId,
-      'locale': locale,
-    });
-    return j['text'] as String?;
-  }
-
-  Future<AiForecast> forecast(String locale, {int daysAhead = 1}) async {
-    final j = await _call({
-      'action': 'forecast',
-      'locale': locale,
-      'days_ahead': daysAhead,
-    });
-    return AiForecast(
-      DateTime.parse(j['day'] as String),
-      (j['rows'] as List)
-          .map(
-            (e) => ForecastRow(
-              dishId: e['dish_id'] as String,
-              dishName: e['dish_name'] as String,
-              suggested: (e['suggested'] as num).toInt(),
-              byWeekday: e['basis'] == 'weekday',
-              avgSold: (e['avg_sold'] as num).toDouble(),
-              avgLeftover: (e['avg_leftover'] as num).toDouble(),
-              confidence: e['confidence'] as String,
-            ),
-          )
-          .toList(),
-      j['tip'] as String?,
-    );
-  }
 }

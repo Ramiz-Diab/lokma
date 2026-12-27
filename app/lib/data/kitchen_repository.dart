@@ -4,8 +4,8 @@ import 'package:firebase_storage/firebase_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:uuid/uuid.dart';
 
-import '../core/backend.dart';
-import 'models.dart';
+import 'package:lokma/core/backend.dart';
+import 'package:lokma/data/models.dart';
 
 class KitchenInput {
   final String name;

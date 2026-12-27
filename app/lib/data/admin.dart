@@ -1,6 +1,6 @@
-import '../core/backend.dart';
+import 'package:lokma/core/backend.dart';
 
-import 'models.dart';
+import 'package:lokma/data/models.dart';
 
 enum ReportReason {
   foodQuality('food_quality'),

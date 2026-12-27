@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../data/labels.dart';
-import '../data/models.dart';
-import '../l10n/app_localizations.dart';
-import 'providers.dart';
+import 'package:lokma/data/labels.dart';
+import 'package:lokma/data/models.dart';
+import 'package:lokma/l10n/app_localizations.dart';
+import 'package:lokma/core/providers.dart';
 
 /// The signed-in customer's "what AI avoids for me" list (empty for guests).
 final avoidProvider = Provider<Set<Allergen>>(

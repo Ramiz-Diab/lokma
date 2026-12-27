@@ -63,6 +63,7 @@ Flutter / Dart (Riverpod, go_router) · Firebase (Firestore, Authentication, Clo
 | `app/` | التطبيق الحقيقي (Android وiOS وويب للإدارة) |
 | `firebase/` | قواعد الحماية (`firestore.rules` و`storage.rules`)، والفهارس، والـCloud Functions مع فحوصاتها |
 | `docs/company/` | الـBrief، وبحث المرحلة 0، وخطة البناء |
+| `docs/CODE-MAP.md` | **خريطة الكود**: وين كل فيتشر (F1–F6) بالتطبيق والسيرفر |
 
 ## التشغيل محلياً (بدون أي حساب)
 المتطلبات: Flutter، وNode.js 22، وJava 21+ (الـJava تبع Android Studio بتزبط)، وFirebase CLI (`npm i -g firebase-tools`).

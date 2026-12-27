@@ -49,7 +49,7 @@
         "http.server",
         "8099",
         "--directory",
-        "C:/Users/Ramiz/OneDrive/Desktop/flutter_plugin_lab/build/web"
+        "C:/Users/Ramiz/Downloads/test/flutter_plugin_lab/build/web"
       ],
       "port": 8099
     }

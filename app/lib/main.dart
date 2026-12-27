@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
-import 'app.dart';
-import 'core/backend.dart';
-import 'core/env.dart';
+import 'package:lokma/app.dart';
+import 'package:lokma/core/backend.dart';
+import 'package:lokma/core/env.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

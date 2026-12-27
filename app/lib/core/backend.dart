@@ -5,7 +5,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:http/http.dart' as http;
 
-import 'env.dart';
+import 'package:lokma/core/env.dart';
 
 /// Not a real key. The Android SDK refuses to call anything unless the key looks
 /// like one ("A" and 38 more characters), even on the emulators.

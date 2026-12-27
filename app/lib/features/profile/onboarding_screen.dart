@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../core/errors.dart';
-import '../../core/geo.dart';
-import '../../core/providers.dart';
-import '../../core/widgets.dart';
-import '../../l10n/app_localizations.dart';
+import 'package:lokma/core/errors.dart';
+import 'package:lokma/core/geo.dart';
+import 'package:lokma/core/providers.dart';
+import 'package:lokma/core/widgets.dart';
+import 'package:lokma/l10n/app_localizations.dart';
 
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});

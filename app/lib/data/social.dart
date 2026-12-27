@@ -1,6 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-import '../core/backend.dart';
+import 'package:lokma/core/backend.dart';
 
 class ChatMessage {
   final String id;

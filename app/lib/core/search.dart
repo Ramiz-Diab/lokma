@@ -1,5 +1,5 @@
-import '../data/ai.dart';
-import '../data/orders.dart';
+import 'package:lokma/data/ai.dart';
+import 'package:lokma/data/orders.dart';
 
 /// Shortest query the smart search accepts (US-2: shorter never sends).
 const minSearchChars = 2;

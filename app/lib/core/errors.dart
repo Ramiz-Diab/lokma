@@ -2,7 +2,7 @@ import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 
-import '../l10n/app_localizations.dart';
+import 'package:lokma/l10n/app_localizations.dart';
 
 /// Server errors are raised as `LOKMA_<CODE>[:detail...]` by the Cloud Functions.
 class LokmaError {

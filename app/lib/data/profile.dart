@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-import '../core/backend.dart';
-import 'models.dart';
+import 'package:lokma/core/backend.dart';
+import 'package:lokma/data/models.dart';
 
 class Profile {
   final String id;
