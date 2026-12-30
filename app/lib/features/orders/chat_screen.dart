@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
-import '../../core/errors.dart';
-import '../../core/providers.dart';
-import '../../core/theme.dart';
-import '../../core/widgets.dart';
-import '../../data/social.dart';
-import '../../l10n/app_localizations.dart';
+import 'package:lokma/core/errors.dart';
+import 'package:lokma/core/providers.dart';
+import 'package:lokma/core/theme.dart';
+import 'package:lokma/core/widgets.dart';
+import 'package:lokma/data/social.dart';
+import 'package:lokma/l10n/app_localizations.dart';
 
 final socialRepositoryProvider = Provider<SocialRepository>(
   (ref) => SocialRepository(ref.watch(backendProvider)),

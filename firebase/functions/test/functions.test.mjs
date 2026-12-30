@@ -4,6 +4,12 @@
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
 import { call, ok, login, db, ilDay, key, clearFirestore } from "./helpers.mjs";
+import { existsSync, readFileSync } from "node:fs";
+
+// The emulator gives the functions the key in .secret.local, if there is one. Without it every
+// AI answer comes from the rules (ai: false); with it, it may come from Gemini (ai: true).
+const SECRETS = new URL("../.secret.local", import.meta.url);
+const HAS_GEMINI = existsSync(SECRETS) && /^GEMINI_API_KEY=\S+/m.test(readFileSync(SECRETS, "utf8"));
 
 let cook, shopper, shopper2, admin, dishId;
 const today = ilDay(0);
@@ -168,16 +174,18 @@ test("stale 'sent' orders from past days are cancelled automatically", async () 
   assert.deepEqual([o.get("status"), o.get("cancelled_from")], ["cancelled", "sent"]);
 });
 
-test("AI works without Gemini (rules fallback) and respects ownership", async () => {
+test("AI answers (from Gemini or the rules) and respects ownership", async () => {
   const s = await ok("ai", { action: "search", query: "بدي مقلوبة بأقل من 50 شيكل", day: today });
-  assert.equal(s.ai, false);
+  if (!HAS_GEMINI) assert.equal(s.ai, false);
   assert.ok(s.results.some((r) => r.dish_id === dishId));
   const f = await ok("ai", { action: "forecast", locale: "ar" }, cook.token);
   assert.ok(Array.isArray(f.rows));
   assert.equal((await call("ai", { action: "forecast" }, shopper.token)).error, "LOKMA_FORBIDDEN");
   const d = await ok("ai", { action: "draft", name: "كنافة", notes: "جبنة", locale: "ar" }, cook.token);
   assert.ok(d.allergens.includes("dairy"));
-  assert.equal((await ok("ai", { action: "explain", dish_id: dishId, locale: "ar" })).ai, false);
+  const e = await ok("ai", { action: "explain", dish_id: dishId, locale: "ar" });
+  if (!HAS_GEMINI) assert.equal(e.ai, false);
+  else assert.equal(typeof e.ai, "boolean");
 });
 
 test("account deletion: refused with open orders, then erases personal data", async () => {

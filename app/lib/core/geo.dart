@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import '../data/models.dart';
-import '../data/orders.dart';
+import 'package:lokma/data/models.dart';
+import 'package:lokma/data/orders.dart';
 
 /// Launch-area towns with an approximate centre point (lat, lng).
 /// The customer's town stands in for their location (PRD FR-7: without a

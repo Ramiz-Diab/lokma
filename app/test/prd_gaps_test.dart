@@ -195,6 +195,11 @@ void main() {
       expect(r.first.reasons.map((x) => x.code), everyElement('keyword'));
     });
 
+    test('Arabic spelling variants match', () {
+      final m = [_m(k, _d('1', 'a', name: 'مجدّرة مع بصل'))];
+      expect(keywordSearch(m, 'مجدره').map((x) => x.dishId), ['1']);
+    });
+
     test('too short or no match gives nothing', () {
       expect(keywordSearch(menu, 'x'), isEmpty);
       expect(keywordSearch(menu, 'سمك'), isEmpty);

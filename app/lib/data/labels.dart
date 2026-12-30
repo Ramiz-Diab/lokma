@@ -1,5 +1,5 @@
-import '../l10n/app_localizations.dart';
-import 'models.dart';
+import 'package:lokma/l10n/app_localizations.dart';
+import 'package:lokma/data/models.dart';
 
 extension AllergenLabel on Allergen {
   String label(AppLocalizations l) => switch (this) {

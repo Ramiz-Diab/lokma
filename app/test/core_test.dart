@@ -7,7 +7,7 @@ import 'package:lokma/l10n/app_localizations.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:lokma/data/models.dart';
 import 'package:lokma/data/orders.dart';
-import 'package:lokma/features/auth/login_screens.dart';
+import 'package:lokma/features/auth/auth_actions.dart';
 
 void main() {
   group('normalizeEmail', () {

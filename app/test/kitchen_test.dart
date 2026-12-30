@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lokma/data/kitchen_repository.dart';
 import 'package:lokma/data/models.dart';
-import 'package:lokma/features/kitchen/dish_edit_screen.dart';
+import 'package:lokma/features/f4_dish_editor/dish_edit_screen.dart';
 
 void main() {
   test('parsePriceAgorot', () {

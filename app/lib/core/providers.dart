@@ -2,8 +2,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../data/profile.dart';
-import 'backend.dart';
+import 'package:lokma/data/profile.dart';
+import 'package:lokma/core/backend.dart';
 
 final backendProvider = Provider<Backend>((ref) => Backend.instance());
 

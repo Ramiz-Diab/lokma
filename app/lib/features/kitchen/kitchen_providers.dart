@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/providers.dart';
-import '../../data/kitchen_repository.dart';
-import '../../data/models.dart';
-import '../../data/orders.dart';
-import '../customer/customer_providers.dart';
+import 'package:lokma/core/providers.dart';
+import 'package:lokma/data/kitchen_repository.dart';
+import 'package:lokma/data/models.dart';
+import 'package:lokma/data/orders.dart';
+import 'package:lokma/features/menu/menu_providers.dart';
 
 final kitchenRepositoryProvider = Provider<KitchenRepository>(
   (ref) => KitchenRepository(ref.watch(backendProvider)),

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lokma/data/orders.dart';
-import 'package:lokma/features/kitchen/kitchen_orders_view.dart';
+import 'package:lokma/features/f5_kitchen_orders/kitchen_orders_view.dart';
 import 'package:lokma/features/orders/order_alerts.dart';
 
 LokmaOrder _o(String id, OrderStatus s, {int day = 0, int createdMin = 0}) =>

@@ -3,14 +3,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../core/errors.dart';
-import '../../core/format.dart';
-import '../../core/theme.dart';
-import '../../core/widgets.dart';
-import '../../data/kitchen_repository.dart';
-import '../../l10n/app_localizations.dart';
-import '../../core/geo.dart' show launchTowns;
-import 'kitchen_providers.dart';
+import 'package:lokma/core/errors.dart';
+import 'package:lokma/core/format.dart';
+import 'package:lokma/core/theme.dart';
+import 'package:lokma/core/widgets.dart';
+import 'package:lokma/data/kitchen_repository.dart';
+import 'package:lokma/l10n/app_localizations.dart';
+import 'package:lokma/core/geo.dart' show launchTowns;
+import 'package:lokma/features/kitchen/kitchen_providers.dart';
 
 /// Create (first time) or edit the cook's kitchen.
 class KitchenSetupScreen extends ConsumerStatefulWidget {

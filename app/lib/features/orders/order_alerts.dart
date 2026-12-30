@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/providers.dart';
-import '../../core/widgets.dart';
-import '../../data/orders.dart';
-import '../../l10n/app_localizations.dart';
-import '../customer/customer_providers.dart';
-import '../customer/menu_widgets.dart';
-import '../kitchen/kitchen_providers.dart';
+import 'package:lokma/core/providers.dart';
+import 'package:lokma/core/widgets.dart';
+import 'package:lokma/data/orders.dart';
+import 'package:lokma/l10n/app_localizations.dart';
+import 'package:lokma/features/menu/menu_providers.dart';
+import 'package:lokma/features/menu/widgets/order_status_label.dart';
+import 'package:lokma/features/kitchen/kitchen_providers.dart';
 
 final _customerStatusesProvider = StreamProvider<Map<String, OrderStatus>>((
   ref,

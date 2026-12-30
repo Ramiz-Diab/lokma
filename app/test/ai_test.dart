@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lokma/data/ai.dart';
 import 'package:lokma/data/models.dart';
-import 'package:lokma/features/ai/ai_widgets.dart';
+import 'package:lokma/features/f1_ai_search/widgets/ai_panel.dart';
 import 'package:lokma/l10n/app_localizations.dart';
 
 void main() {

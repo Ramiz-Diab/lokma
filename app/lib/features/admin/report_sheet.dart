@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/errors.dart';
-import '../../core/providers.dart';
-import '../../core/widgets.dart';
-import '../../data/admin.dart';
-import '../../l10n/app_localizations.dart';
+import 'package:lokma/core/errors.dart';
+import 'package:lokma/core/providers.dart';
+import 'package:lokma/core/widgets.dart';
+import 'package:lokma/data/admin.dart';
+import 'package:lokma/l10n/app_localizations.dart';
 
 final adminRepositoryProvider = Provider<AdminRepository>(
   (ref) => AdminRepository(ref.watch(backendProvider)),

@@ -1321,7 +1321,7 @@ abstract class AppLocalizations {
   /// No description provided for @foundN.
   ///
   /// In ar, this message translates to:
-  /// **'لقيتلك {n} أطباق'**
+  /// **'{n, plural, =1{لقيتلك طبق واحد} =2{لقيتلك طبقين} few{لقيتلك {n} أطباق} other{لقيتلك {n} طبق}}'**
   String foundN(int n);
 
   /// No description provided for @noResults.
@@ -1935,6 +1935,24 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'AI: فيه {list}، وإنت بتتجنّبه'**
   String flagHas(String list);
+
+  /// No description provided for @avoidNuts.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكسرات وفول سوداني'**
+  String get avoidNuts;
+
+  /// No description provided for @avoidMore.
+  ///
+  /// In ar, this message translates to:
+  /// **'حساسيات أقل شيوعاً'**
+  String get avoidMore;
+
+  /// No description provided for @avoidLess.
+  ///
+  /// In ar, this message translates to:
+  /// **'خبّي الأقل شيوعاً'**
+  String get avoidLess;
 
   /// No description provided for @avoidTitle.
   ///

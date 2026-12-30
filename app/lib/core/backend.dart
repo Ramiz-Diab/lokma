@@ -5,7 +5,11 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:http/http.dart' as http;
 
-import 'env.dart';
+import 'package:lokma/core/env.dart';
+
+/// Not a real key. The Android SDK refuses to call anything unless the key looks
+/// like one ("A" and 38 more characters), even on the emulators.
+const _localApiKey = 'A-demo-key-for-the-local-emulators-only';
 
 /// Starts Firebase: the local emulators when FIREBASE_EMULATOR_HOST is set,
 /// otherwise the hosted project from env.json.
@@ -13,7 +17,7 @@ Future<void> initFirebase() async {
   final local = Env.isLocal;
   await Firebase.initializeApp(
     options: FirebaseOptions(
-      apiKey: local ? 'demo-key' : Env.apiKey,
+      apiKey: local ? _localApiKey : Env.apiKey,
       appId: local ? '1:0:web:0' : Env.appId,
       messagingSenderId: local ? '0' : Env.messagingSenderId,
       projectId: local ? Env.demoProjectId : Env.projectId,
@@ -30,9 +34,8 @@ Future<void> initFirebase() async {
     // With API_BASE_URL set, calls go to that server (the local Vercel
     // stand-in) instead: an emulator origin would override the URL on web.
     if (Env.apiBaseUrl.isEmpty) {
-      FirebaseFunctions.instanceFor(
-        region: Env.functionsRegion,
-      ).useFunctionsEmulator(h, 5001);
+      FirebaseFunctions.instanceFor(region: Env.functionsRegion)
+          .useFunctionsEmulator(h, 5001);
     }
     await FirebaseStorage.instance.useStorageEmulator(h, 9199);
   }

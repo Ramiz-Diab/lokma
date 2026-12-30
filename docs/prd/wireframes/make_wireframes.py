@@ -300,9 +300,9 @@ def node(x, y, label, kind="step"):
                  f"{FONT} font-weight='700'>{escape(label)}</text>")
 
 
-def arrow(x1, y1, x2, y2, label="", lx=None, ly=None):
+def arrow(x1, y1, x2, y2, label="", lx=None, ly=None, uid="f5-order-states"):
     parts.append(f"<line x1='{x1}' y1='{y1}' x2='{x2}' y2='{y2}' stroke='{MUTED}' stroke-width='1.5' "
-                 f"marker-end='url(#ar-f5-order-states)'/>")
+                 f"marker-end='url(#ar-{uid})'/>")
     if label:
         parts.append(f"<text x='{lx if lx is not None else (x1 + x2) / 2}' y='{ly if ly is not None else (y1 + y2) / 2 - 6}' "
                      f"font-size='11' fill='{MUTED}' text-anchor='middle' direction='rtl' {FONT}>{escape(label)}</text>")
@@ -376,5 +376,111 @@ p.text(272, 394, "✦ טיפ מה-AI", size=12, bold=True, color=AI_INK)
 p.text(272, 420, "בשלישי נשארו 2 פתוש: נסי 10 במקום 12.", size=11, color=AI_INK)
 p.text(150, 472, "התחזית משתפרת ככל שיש יותר הזמנות.", size=11, color=MUTED, anchor="middle")
 save("f6-forecast.svg", [p])
+
+# F9: Admin panel (overview, kitchens, reports) --------------------------------
+def admin_phone(x, active):
+    ph = Phone(x=x, title="ניהול", back=True)
+    for i, label in enumerate(["סקירה", "מטבחים", "דיווחים", "דוח חודשי"]):
+        cx = W - 40 - i * 73
+        on = i == active
+        ph.text(cx, 68, label, size=12, bold=on, color=INK if on else MUTED, anchor="middle")
+        if on:
+            ph.rect(cx - 28, 77, 56, 3, r=1.5, fill=ACCENT, stroke=ACCENT)
+    ph.line(0, 80, W, 80)
+    return ph
+
+
+a = admin_phone(640, 0)
+stats = [("ממתינים לאישור", "1", ACCENT_DEEP), ("מטבחים פעילים", "3", SAFE),
+         ("הזמנות היום", "12", INK), ("הזמנות פתוחות", "7", INK),
+         ("דיווחים פתוחים", "2", ACCENT_DEEP), ("לקוחות שהזמינו", "46", INK)]
+for i, (lab, val, color) in enumerate(stats):
+    x, y = 154 - (i % 2) * 138, 96 + (i // 2) * 94
+    a.card(x, y, 130, 84)
+    a.text(x + 65, y + 42, val, size=24, bold=True, color=color, anchor="middle")
+    a.text(x + 65, y + 66, lab, size=11, color=MUTED, anchor="middle")
+a.text(150, 404, "מספר כתום = יש משהו שמחכה לטיפול", size=11, color=ACCENT_DEEP, anchor="middle")
+
+b = admin_phone(320, 1)
+kitchens = [("מטבח נור · שפרעם", "ממתין", "אוכל ביתי של סבתא", "רחוב 12 · המנות שלי: 3", True, True),
+            ("מטבח אום ג'ריס · נצרת", "פעיל", "כל יום משהו אחר", "רחוב 4 · המנות שלי: 6 · ★ 4.8 (37)", False, True),
+            ("מטבח אלבלד · יפיע", "מושעה", "מאפים ומתוקים", "רחוב 9 · המנות שלי: 5 · ★ 3.1 (8)", True, False)]
+for i, (name, state, bio, info, can_open, can_stop) in enumerate(kitchens):
+    y = 94 + i * 136
+    b.card(16, y, 268, 126, stroke=ACCENT if i == 0 else LINE, sw=1.5 if i == 0 else 1)
+    b.text(272, y + 24, name, bold=True)
+    fill, color = [(AI_SOFT, ACCENT_DEEP), (SAFE_TINT, SAFE_INK), (WARN_TINT, WARN_INK)][i]
+    b.rect(24, y + 10, 54, 22, r=11, fill=fill, stroke=fill)
+    b.text(51, y + 25, state, size=11, weight="600", color=color, anchor="middle")
+    b.text(272, y + 46, bio, size=11)
+    b.text(272, y + 66, "כתובת (פרטי): " + info, size=9.5, color=MUTED)
+    if can_open:
+        b.button(162, y + 82, 110, 30, "אישור" if i == 0 else "הפעלה מחדש")
+    if can_stop:
+        b.button(44 if can_open else 162, y + 82, 110, 30, "השעיה", kind="outline")
+
+c = admin_phone(0, 2)
+c.text(284, 108, "להציג גם שטופלו")
+c.rect(16, 94, 38, 20, r=10, fill=INK, stroke=INK)
+c.rect(18, 96, 16, 16, r=8, fill="#fff", stroke="#fff")
+reports = [("אלרגיה או רכיב שלא צוין", "מטבח אלבלד", "1051", "היו אגוזים ולא כתבו", False),
+           ("איחור", "מטבח אום ג'ריס", "1047", "חיכיתי חצי שעה", False),
+           ("איכות האוכל", "מטבח אום ג'ריס", "1032", "✓ דיברנו עם המטבח", True)]
+for i, (why, kit, num, body, done) in enumerate(reports):
+    y = 128 + i * 118
+    c.card(16, y, 268, 108, stroke=WARN_LINE if i == 0 else LINE)
+    c.text(272, y + 24, ("⚠ " if i == 0 else "") + why, bold=True, color=WARN_INK if i == 0 else INK)
+    c.text(272, y + 44, kit, size=11)
+    c.text(272, y + 64, f"הזמנה #{num}", size=11, color=MUTED)
+    c.text(272, y + 86, body, size=11, color=SAFE if done else INK)
+    if done:
+        c.text(56, y + 60, "טופל", size=12, bold=True, color=SAFE, anchor="middle")
+    else:
+        c.button(24, y + 40, 64, 30, "טופל", kind="outline")
+save("f9-admin.svg", [a, b, c])
+
+# F9: Monthly statement (wide web screen) --------------------------------------
+TW, TH = 700, 330
+p = Phone.__new__(Phone)
+p.x, p.parts = 0, []
+p.rect(0, 0, TW, TH, r=16, stroke="#D4D4D4", sw=1.5)
+p.text(TW - 20, 32, "ניהול · דוח חודשי", size=16, bold=True)
+p.line(0, 46, TW, 46)
+p.field(530, 60, 150, 40, "חודש", "דצמבר 2026")
+p.field(400, 60, 120, 40, "שיעור עמלה %", "10")
+p.button(350, 64, 40, 32, "↻", kind="outline")
+cols = [680, 440, 340, 245, 155, 85]
+for x, t in zip(cols, ["מטבחים", "הזמנות שהושלמו", "מכירות", "עמלה", "נדחו", "לא הגיעו"]):
+    p.text(x, 134, t, size=11, bold=True, color=MUTED)
+p.line(20, 146, TW - 20, 146)
+rows = [("מטבח אום ג'ריס · נצרת", "24", "₪1680", "₪168", "1", "2"),
+        ("בית הסת' האלה · נצרת", "15", "₪930", "₪93", "0", "1"),
+        ("חלוויאת סמא · יפיע", "9", "₪410", "₪41", "2", "0"),
+        ("סה\"כ", "48", "₪3020", "₪302", "", "")]
+for i, row in enumerate(rows):
+    y = 172 + i * 40
+    for x, t in zip(cols, row):
+        p.text(x, y, t, size=13, bold=(i == 3))
+    if i < 3:
+        p.line(20, y + 14, TW - 20, y + 14)
+(OUT / "f9-statement.svg").write_text(
+    f"<svg xmlns='http://www.w3.org/2000/svg' width='{TW + 10}' height='{TH + 10}' viewBox='-5 -5 {TW + 10} {TH + 10}'>"
+    + defs("f9-statement") + p.svg() + "</svg>", encoding="utf-8")
+
+# F9: Kitchen states diagram ----------------------------------------------------
+parts = []
+uid = "f9-kitchen-states"
+node(520, 40, "ממתין", "start")
+node(290, 40, "פעיל", "done")
+node(290, 180, "מושעה", "stop")
+arrow(518, 60, 412, 60, "הנהלה: אישור", uid=uid)
+arrow(330, 80, 330, 178, "הנהלה: השעיה", 280, 134, uid=uid)
+arrow(370, 180, 370, 82, "הנהלה: הפעלה מחדש", 436, 134, uid=uid)
+arrow(580, 80, 412, 200, "הנהלה: השעיה", 552, 160, uid=uid)
+parts.append(f"<text x='410' y='262' font-size='11' fill='{MUTED}' text-anchor='middle' direction='rtl' {FONT}>"
+             "רק מטבח \"פעיל\" מופיע ללקוחות ומקבל הזמנות חדשות.</text>")
+(OUT / f"{uid}.svg").write_text(
+    "<svg xmlns='http://www.w3.org/2000/svg' width='520' height='280' viewBox='0 0 520 280'>"
+    + defs(uid) + "<g transform='translate(-160,0)'>" + "".join(parts) + "</g></svg>", encoding="utf-8")
 
 print("wireframes written to", OUT)

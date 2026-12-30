@@ -152,8 +152,15 @@ ThemeData buildTheme() {
       checkmarkColor: Colors.white,
       side: BorderSide.none,
       shape: _pill,
-      labelStyle: const TextStyle(
-        color: LokmaColors.ink,
+      // One style for every chip kind: white on the dark selected chip.
+      // (FilterChip ignores secondaryLabelStyle, so a plain colour left its
+      // selected label black on black.)
+      labelStyle: TextStyle(
+        color: WidgetStateColor.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? Colors.white
+              : LokmaColors.ink,
+        ),
         fontSize: 14,
         height: 1.2,
         fontWeight: FontWeight.w600,

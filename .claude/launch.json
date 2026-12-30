@@ -42,18 +42,6 @@
       "port": 8096
     },
     {
-      "name": "lokma-tailwind",
-      "runtimeExecutable": "python",
-      "runtimeArgs": [
-        "-m",
-        "http.server",
-        "8098",
-        "--directory",
-        "design/tailwind"
-      ],
-      "port": 8098
-    },
-    {
       "name": "plugin-lab",
       "runtimeExecutable": "python",
       "runtimeArgs": [
@@ -61,7 +49,7 @@
         "http.server",
         "8099",
         "--directory",
-        "C:/Users/Ramiz/OneDrive/Desktop/flutter_plugin_lab/build/web"
+        "C:/Users/Ramiz/Downloads/test/flutter_plugin_lab/build/web"
       ],
       "port": 8099
     }
