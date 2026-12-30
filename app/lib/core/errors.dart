@@ -35,6 +35,13 @@ bool isNetworkError(Object e) {
       (e.code == 'unavailable' || e.code == 'network-request-failed')) {
     return true;
   }
+  // On the web a lost connection is reported as code and message "internal"
+  // (a server crash says "INTERNAL"), and a timeout as "deadline-exceeded".
+  if (e is FirebaseFunctionsException &&
+      (e.code == 'deadline-exceeded' ||
+          (e.code == 'internal' && e.message?.trim() == 'internal'))) {
+    return true;
+  }
   return s.contains('SocketException') ||
       s.contains('ClientException') ||
       s.contains('Failed host lookup') ||

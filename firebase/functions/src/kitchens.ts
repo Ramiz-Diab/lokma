@@ -138,14 +138,25 @@ export const setDishActive = onCall(async (req) => {
   return { ok: true };
 });
 
+/**
+ * Deletes a dish nobody ever ordered. One that was ordered is only hidden, so open and
+ * past orders stay whole. Returns which of the two happened.
+ */
 export const deleteDish = onCall(async (req) => {
   const uid = requireAuth(req);
   const ref = db.doc(`dishes/${id(req.data?.dish_id)}`);
-  const cur = await ref.get();
-  if (!cur.exists || cur.get("kitchen_id") !== uid) fail("FORBIDDEN");
-  // Orders keep their own copy of the dish name and price, so history survives.
-  await ref.delete();
-  return { ok: true };
+  // Placing an order updates the dish too, so an order arriving meanwhile restarts this.
+  const hidden = await db.runTransaction(async (tx) => {
+    const cur = await tx.get(ref);
+    if (!cur.exists || cur.get("kitchen_id") !== uid) fail("FORBIDDEN");
+    const orders = await tx.get(db.collection("orders").where("kitchen_id", "==", uid).select("items"));
+    const ordered = orders.docs.some((o) =>
+      ((o.get("items") ?? []) as { dish_id: string }[]).some((i) => i.dish_id === ref.id));
+    if (ordered) tx.update(ref, { is_active: false, is_public: false, updated_at: FieldValue.serverTimestamp() });
+    else tx.delete(ref);
+    return ordered;
+  });
+  return { ok: true, hidden };
 });
 
 /**

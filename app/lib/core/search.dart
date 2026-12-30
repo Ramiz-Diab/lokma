@@ -1,4 +1,6 @@
+import 'package:lokma/core/refusals.dart';
 import 'package:lokma/data/ai.dart';
+import 'package:lokma/data/models.dart';
 import 'package:lokma/data/orders.dart';
 
 /// Shortest query the smart search accepts (US-2: shorter never sends).
@@ -17,28 +19,45 @@ String normalizeText(String s) => s
 /// Plain keyword search over the menu, used when the AI service fails
 /// (PRD US-2: "smart search isn't available, showing regular results").
 /// Dishes matching more words come first; at most [limit] (FR-8: up to 10).
-List<AiRanked> keywordSearch(
+/// Dishes with something the request refuses are never returned (FR-103).
+AiSearchResult fallbackSearch(
   List<MenuItem> menu,
   String query, {
   int limit = 10,
 }) {
-  final words = normalizeText(query)
-      .split(RegExp(r'[\s,،.!?؟]+'))
-      .where((w) => w.length >= minSearchChars)
-      .toSet();
-  if (words.isEmpty) return const [];
+  final text = normalizeText(query);
+  final no = Refusals.parse(text);
+  final words = no.isEmpty
+      ? text
+            .split(RegExp(r'[\s,،.!?؟]+'))
+            .where((w) => w.length >= minSearchChars)
+            .toSet()
+      : no.wanted;
+  final intent = AiIntent(excludeAllergens: no.allergens, excludeTags: no.tags);
+  final without = [
+    for (final a in no.allergens)
+      if (a != Allergen.peanuts || !no.allergens.contains(Allergen.treeNuts))
+        AiReason('without', a.db),
+  ];
   final scored = <(MenuItem, List<String>)>[];
   for (final m in menu) {
     final d = m.dish;
-    final hay = normalizeText(
-      '${d.name} ${d.description} ${d.ingredients} ${m.kitchen.name}',
+    final dishText = normalizeText(
+      '${d.name} ${d.description} ${d.ingredients}',
     );
-    final hits = words.where(hay.contains).toList();
-    if (hits.isNotEmpty) scored.add((m, hits));
+    if (no.hits(d, dishText)) continue;
+    final hay = '$dishText ${normalizeText(m.kitchen.name)}';
+    scored.add((m, words.where(hay.contains).toList()));
   }
+  // "Without nuts" alone, or with words no dish has: every dish left fits.
+  final anyHit = scored.any((e) => e.$2.isNotEmpty);
+  if (anyHit || no.isEmpty) scored.removeWhere((e) => e.$2.isEmpty);
   scored.sort((a, b) => b.$2.length.compareTo(a.$2.length));
-  return [
+  return AiSearchResult(false, intent, [
     for (final (m, hits) in scored.take(limit))
-      AiRanked(m.dish.id, [for (final w in hits) AiReason('keyword', w)]),
-  ];
+      AiRanked(m.dish.id, [
+        for (final w in hits) AiReason('keyword', w),
+        ...without,
+      ]),
+  ]);
 }

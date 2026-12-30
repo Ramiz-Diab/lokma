@@ -77,9 +77,9 @@ class _CartScreenState extends ConsumerState<CartScreen> {
       showSnack(context, l.orderPlaced);
       context.pushReplacement('/order/${order.id}');
     } catch (e) {
-      // A definite rejection (e.g. sold out) ends this attempt; a network error
-      // keeps the key so a retry returns the same order if it went through.
-      if (!isNetworkError(e)) cartCtl.orderRejected(key);
+      // The key is kept after every error: the order may have gone through even
+      // though the reply was lost, and then a retry returns that same order
+      // (FR-208). The server saves no key for an order it refused.
       container.invalidate(menuProvider);
       if (!mounted) return;
       showSnack(context, friendlyError(e, l));

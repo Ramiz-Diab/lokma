@@ -9,5 +9,5 @@ export { parseQueryRules } from "./f1_ai_search/parse-query.js";
 export { mergeIntents, dropUnknownWords, rankMenu, recommend } from "./f1_ai_search/rank.js";
 export { suggestAllergens, draftRules, clampRange } from "./f4_dish_editor/draft-rules.js";
 export type { DraftOut } from "./f4_dish_editor/draft-rules.js";
-export { forecast } from "./f6_forecast/forecast-rules.js";
+export { forecast, cleanTip } from "./f6_forecast/forecast-rules.js";
 export type { StatRow, ForecastRow } from "./f6_forecast/forecast-rules.js";

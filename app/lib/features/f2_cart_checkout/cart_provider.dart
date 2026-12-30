@@ -57,7 +57,8 @@ class CartController extends Notifier<Cart> {
   /// cart and keeps anything added since. Safe to call twice for one key.
   void orderPlaced(String key, Cart ordered) {
     if (!_open.contains(key)) return;
-    orderRejected(key);
+    _open.remove(key);
+    if (_key == key) _key = null;
     if (state.kitchen?.id != ordered.kitchen?.id || state.day != ordered.day) {
       return;
     }
@@ -66,12 +67,6 @@ class CartController extends Notifier<Cart> {
       next = next.setQty(e.key, next.qtyOf(e.key) - e.value);
     }
     state = next;
-  }
-
-  /// The server refused the order: the next attempt needs a fresh key.
-  void orderRejected(String key) {
-    _open.remove(key);
-    if (_key == key) _key = null;
   }
 
   void replace(Cart cart) => state = cart;

@@ -2,6 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
+  cleanTip,
   clampRange,
   draftRules,
   dropUnknownWords,
@@ -137,6 +138,28 @@ test("'without X' never asks for X", () => {
   assert.deepEqual(both.excludeAllergens, ["dairy"]);
 });
 
+test("'I don't want X', 'من غير' and 'nut free' refuse X too (FR-103)", () => {
+  const menu = [
+    row({ dish_id: "nuts", name: "كنافة", tags: ["sweet"], allergens: ["tree_nuts"] }),
+    row({ dish_id: "peanut", name: "حلو", tags: ["sweet"], allergens: ["peanuts"] }),
+    row({ dish_id: "safe", name: "رز بحليب", tags: ["sweet"], allergens: ["dairy"] }),
+  ];
+  for (const q of [
+    "ما بدي مكسرات", "مش بدي مكسرات", "حلو من غير مكسرات", "حلو من دون مكسرات", "حلو ما بدي أي مكسرات",
+    "לא רוצה אגוזים", "אני לא אוכל אגוזים", "I don't want nuts", "i don’t want any nuts", "dont want nuts", "nut free", "nut-free dessert",
+  ]) {
+    const i = parseQueryRules(q);
+    assert.ok(i.excludeAllergens.includes("tree_nuts") && i.excludeAllergens.includes("peanuts"), q);
+    assert.ok(!i.keywords.some((k) => /nut|مكسرات|אגוזים/.test(k)), q);
+    assert.deepEqual(rankMenu(dropUnknownWords(i, menu), menu).map((r) => r.dish_id), ["safe"], q);
+  }
+  // What is wanted after the refusal is still wanted.
+  const i = parseQueryRules("ما بدي سمك، بدي لحمة");
+  assert.deepEqual([i.tags, i.excludeTags], [["meat"], ["fish"]]);
+  assert.deepEqual(parseQueryRules("بدي لحمة").tags, ["meat"]);
+  assert.ok(!suggestAllergens("coconut, nutmeg").includes("tree_nuts"));
+});
+
 test("the price is the number next to the price words", () => {
   assert.equal(parseQueryRules("2 מנות עד 50 שקל").maxPriceAgorot, 5000);
   assert.equal(parseQueryRules("كبة 12 حبة").maxPriceAgorot, undefined);
@@ -235,4 +258,29 @@ test("forecast prefers same weekday and adds a 10% buffer", () => {
   const g = forecast([{ dish_id: "d", dish_name: "x", weekday: 1, days_cooked: 2, portions_sold: 8, portions_made: 10 }], 3);
   assert.deepEqual(g[0].basis, "overall");
   assert.deepEqual(g[0].confidence, "low");
+});
+
+test("forecast: a dish that never sold is left out; an unsold weekday uses the overall average", () => {
+  const r = (o) => ({ dish_id: "d", dish_name: "x", weekday: 1, days_cooked: 1, portions_sold: 0, portions_made: 5, ...o });
+  assert.deepEqual(forecast([r({}), r({ weekday: 2 })], 1), []);
+  const [f] = forecast([r({}), r({ weekday: 2, portions_sold: 10, portions_made: 10 })], 1);
+  assert.deepEqual([f.basis, f.avg_sold, f.suggested], ["overall", 5, 6]);
+});
+
+test("forecast: the 10% buffer has no rounding slip", () => {
+  for (const [sold, days, want] of [[50, 1, 55], [100, 2, 55], [6, 1, 7], [10, 1, 11], [1, 4, 1]]) {
+    const [f] = forecast([{ dish_id: "d", dish_name: "x", weekday: 1, days_cooked: days, portions_sold: sold, portions_made: sold }], 1);
+    assert.equal(f.suggested, want, `${sold}/${days}`);
+  }
+});
+
+test("the tip never brings its own numbers and fits 160 characters", () => {
+  assert.equal(cleanTip("حضّري 10 حصص اليوم", ["مقلوبة"]), null);
+  assert.equal(cleanTip("حضّري ١٠ حصص", []), null);
+  assert.equal(cleanTip("  ", []), null);
+  assert.equal(cleanTip(null, []), null);
+  assert.equal(cleanTip("اعرضي مقلوبة\n بكير ", ["مقلوبة"]), "اعرضي مقلوبة بكير");
+  assert.equal(cleanTip("Post Mix 7 early", ["Mix 7"]), "Post Mix 7 early");
+  const long = cleanTip("كلمة ".repeat(60), []);
+  assert.ok(long.length <= 160 && long.endsWith("كلمة…"), long);
 });

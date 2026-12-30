@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -42,6 +43,8 @@ Dish _dish(String id) => Dish(
 
 /// Orders stay "sending" until the test completes [reply].
 class _SlowOrders implements OrderRepository {
+  /// When set, sending fails with this error.
+  Object? error;
   final reply = Completer<LokmaOrder>();
   final keys = <String>[];
 
@@ -56,6 +59,7 @@ class _SlowOrders implements OrderRepository {
     String? deliveryAddress,
   }) {
     keys.add(idempotencyKey);
+    if (error != null) return Future.error(error!);
     return reply.future;
   }
 
@@ -166,6 +170,48 @@ void main() {
     orders.reply.complete(_order);
     await t.pumpAndSettle();
     expect(container.read(cartProvider).isEmpty, isTrue);
+  });
+
+  // The order may have gone through even though the reply was lost. The browser
+  // reports a lost connection as "internal" and a timeout as "deadline-exceeded".
+  for (final (code, message) in [
+    ('internal', 'internal'),
+    ('deadline-exceeded', 'deadline-exceeded'),
+    ('unavailable', 'unavailable'),
+    ('internal', 'INTERNAL'),
+    ('unknown', 'unknown'),
+  ]) {
+    testWidgets('a retry after "$code/$message" reuses the key (FR-208)', (
+      t,
+    ) async {
+      final (container, _, orders) = await openCart(t);
+      orders.error = FirebaseFunctionsException(code: code, message: message);
+      await tapOrder(t);
+      await t.pumpAndSettle();
+      expect(container.read(cartProvider).isEmpty, isFalse);
+      orders.error = null;
+      await tapOrder(t);
+      expect(orders.keys, hasLength(2));
+      expect(orders.keys.toSet(), hasLength(1), reason: 'one order, not two');
+      orders.reply.complete(_order);
+      await t.pumpAndSettle();
+      expect(container.read(cartProvider).isEmpty, isTrue);
+    });
+  }
+
+  testWidgets('changing the cart after an error gets a new key', (t) async {
+    final (container, _, orders) = await openCart(t);
+    orders.error = FirebaseFunctionsException(
+      code: 'failed-precondition',
+      message: 'LOKMA_SOLD_OUT:knafeh:0',
+    );
+    await tapOrder(t);
+    await t.pumpAndSettle();
+    container.read(cartProvider.notifier).setQty('knafeh', 2);
+    await t.pumpAndSettle();
+    await tapOrder(t);
+    await t.pumpAndSettle();
+    expect(orders.keys.toSet(), hasLength(2));
   });
 
   testWidgets('a dish added while sending stays in the cart', (t) async {

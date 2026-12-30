@@ -306,6 +306,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get deleteDishConfirm => 'أكيد بدك تحذفي هالطبق؟';
 
   @override
+  String get dishHiddenInstead =>
+      'الطبق انطلب قبل، فخفيناه من المنيو بدل ما ينحذف.';
+
+  @override
   String get delete => 'حذف';
 
   @override
@@ -587,6 +591,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get declineConfirm => 'أكيد بدك تعتذري عن الطلب؟ الكمية بترجع للمنيو.';
+
+  @override
+  String get cancelAcceptedConfirm =>
+      'أكيد بدك تلغي هالطلب؟ الزبون رح يشوف إنه انلغى، والكمية بترجع للمنيو.';
 
   @override
   String get noShowConfirm => 'تسجيل إنه الزبون ما إجا؟ الطلب بينلغى.';

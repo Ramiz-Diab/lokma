@@ -18,7 +18,7 @@ const DRAFT_SCHEMA = {
 
 export async function draft(uid: string | undefined, body: Body) {
   const name = String(body.name ?? "").trim().slice(0, 80);
-  const notes = String(body.notes ?? "").trim().slice(0, 400);
+  const notes = String(body.notes ?? "").trim().slice(0, 500); // the form's ingredients limit
   const locale = localeOf(body.locale);
   if (name.length < 2) fail("BAD_INPUT");
   if (!uid) fail("AUTH_REQUIRED");
