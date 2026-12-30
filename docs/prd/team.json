@@ -13,6 +13,8 @@
     {"id": "3", "name": "מטבחים קרובים ודף מטבח", "owner": "ראמז דיאב", "area": "לקוח · גילוי", "doc": "docs/prd/F3-nearby-kitchens.md"},
     {"id": "4", "name": "הוספת מנה עם עזרת AI ואישור אלרגנים", "owner": "מוראד מחול", "area": "טבחית · AI", "doc": "docs/prd/F4-dish-editor-ai.md"},
     {"id": "5", "name": "ניהול הזמנות נכנסות במטבח", "owner": "מוראד מחול", "area": "טבחית · הזמנות", "doc": "docs/prd/F5-kitchen-orders.md"},
-    {"id": "6", "name": "תחזית מנות למחר", "owner": "מוראד מחול", "area": "טבחית · AI", "doc": "docs/prd/F6-portion-forecast.md"}
+    {"id": "6", "name": "תחזית מנות למחר", "owner": "מוראד מחול", "area": "טבחית · AI", "doc": "docs/prd/F6-portion-forecast.md"},
+    {"id": "7", "name": "צ'אט בין הלקוח למטבח", "owner": "מוראד מחול", "area": "לקוח וטבחית · תקשורת", "doc": "docs/prd/F7-order-chat.md"},
+    {"id": "8", "name": "דירוג אחרי האיסוף ודיווח על בעיה", "owner": "מוראד מחול", "area": "לקוח וטבחית · אמון", "doc": "docs/prd/F8-reviews-reports.md"}
   ]
 }
