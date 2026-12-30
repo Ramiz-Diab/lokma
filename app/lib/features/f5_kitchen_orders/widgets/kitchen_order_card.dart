@@ -89,12 +89,29 @@ class _KitchenOrderCardState extends ConsumerState<KitchenOrderCard> {
           ),
         ],
       ),
-      OrderStatus.accepted => SizedBox(
-        width: double.infinity,
-        child: FilledButton(
-          onPressed: _busy ? null : () => _move(OrderStatus.ready),
-          child: Text(l.markReady),
-        ),
+      OrderStatus.accepted => Row(
+        children: [
+          Expanded(
+            child: OutlinedButton(
+              key: const Key('cancelAccepted'),
+              onPressed: _busy
+                  ? null
+                  : () => _move(
+                      OrderStatus.cancelled,
+                      confirm: l.cancelAcceptedConfirm,
+                    ),
+              child: Text(l.cancelOrder),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            flex: 2,
+            child: FilledButton(
+              onPressed: _busy ? null : () => _move(OrderStatus.ready),
+              child: Text(l.markReady),
+            ),
+          ),
+        ],
       ),
       OrderStatus.ready => Row(
         children: [

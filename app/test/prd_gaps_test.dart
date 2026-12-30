@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lokma/core/geo.dart';
 import 'package:lokma/core/search.dart';
+import 'package:lokma/data/ai.dart';
 import 'package:lokma/data/cart.dart';
 import 'package:lokma/data/models.dart';
 import 'package:lokma/data/orders.dart';
@@ -24,6 +25,9 @@ Kitchen _k(
   ratingAvg: rating,
   ratingCount: rating > 0 ? 3 : 0,
 );
+
+List<AiRanked> _search(List<MenuItem> menu, String q) =>
+    fallbackSearch(menu, q).results;
 
 Dish _d(
   String id,
@@ -190,26 +194,26 @@ void main() {
     ];
 
     test('more matching words rank first', () {
-      final r = keywordSearch(menu, 'دجاج مع رز');
+      final r = _search(menu, 'دجاج مع رز');
       expect(r.map((x) => x.dishId), ['1', '3']);
       expect(r.first.reasons.map((x) => x.code), everyElement('keyword'));
     });
 
     test('Arabic spelling variants match', () {
       final m = [_m(k, _d('1', 'a', name: 'مجدّرة مع بصل'))];
-      expect(keywordSearch(m, 'مجدره').map((x) => x.dishId), ['1']);
+      expect(_search(m, 'مجدره').map((x) => x.dishId), ['1']);
     });
 
     test('too short or no match gives nothing', () {
-      expect(keywordSearch(menu, 'x'), isEmpty);
-      expect(keywordSearch(menu, 'سمك'), isEmpty);
+      expect(_search(menu, 'x'), isEmpty);
+      expect(_search(menu, 'سمك'), isEmpty);
     });
 
     test('at most 10 results', () {
       final many = [
         for (var i = 0; i < 15; i++) _m(k, _d('$i', 'a', name: 'كبة $i')),
       ];
-      expect(keywordSearch(many, 'كبة').length, 10);
+      expect(_search(many, 'كبة').length, 10);
     });
   });
 }

@@ -1,12 +1,12 @@
 import { TAGS, type Tag, ALLERGENS, type Intent } from "../f1_ai_search/types.js";
 import { normalize, hasWord, tokensOf } from "../f1_ai_search/text.js";
-import { TAG_WORDS, ALLERGEN_WORDS, ALLERGY_CUES, AVOID_CUES, NEGATIONS, RED, RED_MEATS, STOP_WORDS } from "../f1_ai_search/words.js";
+import { TAG_WORDS, ALLERGEN_WORDS, ALLERGY_CUES, AVOID_CUES, NEGATIONS, DONT_WANT, RED, RED_MEATS, STOP_WORDS } from "../f1_ai_search/words.js";
 import { parsePrice } from "../f1_ai_search/price.js";
 import { refusedWords } from "../f1_ai_search/refusals.js";
 
 /** Rule-based understanding of a free-text food request (ar / he / en). */
 export function parseQueryRules(query: string): Intent {
-  const s = normalize(query);
+  const s = normalize(query).replace(DONT_WANT, " بدون ");
   const intent: Intent = { tags: [], excludeAllergens: [], keywords: [] };
 
   const price = parsePrice(s);

@@ -142,8 +142,10 @@ class KitchenRepository {
     await _b.call('setDishActive', {'dish_id': dishId, 'active': active});
   }
 
-  Future<void> deleteDish(String dishId) async {
-    await _b.call('deleteDish', {'dish_id': dishId});
+  /// Deletes a dish. One that was already ordered is only hidden: returns true then.
+  Future<bool> deleteDish(String dishId) async {
+    final r = await _b.call('deleteDish', {'dish_id': dishId});
+    return r is Map && r['hidden'] == true;
   }
 
   /// Sets how many portions the cook will make on [day]. Never below what's sold.

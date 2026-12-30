@@ -85,6 +85,17 @@ void main() {
     });
   });
 
+  test('a lost connection in the browser is a network error', () {
+    bool net(String code, String message) => isNetworkError(
+      FirebaseFunctionsException(code: code, message: message),
+    );
+    expect(net('internal', 'internal'), isTrue);
+    expect(net('deadline-exceeded', 'deadline-exceeded'), isTrue);
+    expect(net('unavailable', 'unavailable'), isTrue);
+    expect(net('internal', 'INTERNAL'), isFalse, reason: 'a server crash');
+    expect(net('failed-precondition', 'LOKMA_SOLD_OUT:x:0'), isFalse);
+  });
+
   test('all three languages load', () async {
     for (final code in ['ar', 'he', 'en']) {
       final l = await AppLocalizations.delegate.load(Locale(code));

@@ -12,6 +12,7 @@ const SECRETS = new URL("../.secret.local", import.meta.url);
 const HAS_GEMINI = existsSync(SECRETS) && /^GEMINI_API_KEY=\S+/m.test(readFileSync(SECRETS, "utf8"));
 
 let cook, shopper, shopper2, admin, dishId;
+let shopper2Ordered = false; // decided by the race for the last portions
 const today = ilDay(0);
 
 before(async () => {
@@ -115,6 +116,7 @@ test("concurrency: 6 customers race for 3 portions, exactly 3 win", async () => 
   }, u.token)));
   const won = results.filter((r) => r.data).length;
   assert.equal(won, 3);
+  shopper2Ordered = results.some((r, i) => r.data && users[i] === shopper2);
   assert.ok(results.filter((r) => r.error).every((r) => r.error.startsWith("LOKMA_SOLD_OUT")));
   assert.equal((await db.doc(`dishes/${dishId}`).get()).get("days")[ilDay(1)].left, 0);
 });
@@ -155,7 +157,7 @@ test("admin: overview, kitchens with address, monthly statement", async () => {
   assert.equal((await call("adminOverview", {}, shopper.token)).error, "LOKMA_FORBIDDEN");
   const ov = await ok("adminOverview", {}, admin.token);
   assert.equal(ov.approved_kitchens, 1);
-  assert.ok(ov.customers >= 2);
+  assert.equal(ov.customers, shopper2Ordered ? 2 : 1);
   const ks = await ok("adminKitchens", {}, admin.token);
   assert.equal(ks[0].address, "شارع 1، الناصرة");
   assert.ok(ks[0].dish_count >= 1);
@@ -172,6 +174,65 @@ test("stale 'sent' orders from past days are cancelled automatically", async () 
   assert.ok((await expireStale()) >= 1);
   const o = await ref.get();
   assert.deepEqual([o.get("status"), o.get("cancelled_from")], ["cancelled", "sent"]);
+});
+
+test("suspending a kitchen hides its dishes and stops orders; approving brings them back", async () => {
+  const hiddenDish = await ok("saveDish", {
+    name: "مخفي", price_agorot: 3000, allergens_confirmed: true, is_active: false,
+  }, cook.token);
+  await ok("setDishDay", { dish_id: dishId, day: ilDay(3), portions_total: 2 }, cook.token);
+  const order = () => call("placeOrder", {
+    kitchen_id: cook.uid, for_day: ilDay(3), fulfilment: "pickup", items: [{ dish_id: dishId, qty: 1 }], idempotency_key: key(),
+  }, shopper.token);
+  const isPublic = async (d) => (await db.doc(`dishes/${d}`).get()).get("is_public");
+
+  assert.equal((await call("adminSetKitchenStatus", { kitchen_id: cook.uid, status: "suspended" }, cook.token)).error, "LOKMA_FORBIDDEN");
+  await ok("adminSetKitchenStatus", { kitchen_id: cook.uid, status: "suspended" }, admin.token);
+  assert.equal(await isPublic(dishId), false);
+  assert.equal((await order()).error, "LOKMA_KITCHEN_UNAVAILABLE");
+  // Saving a dish while suspended does not bring it back.
+  await ok("setDishActive", { dish_id: dishId, active: true }, cook.token);
+  assert.equal(await isPublic(dishId), false);
+
+  await ok("adminSetKitchenStatus", { kitchen_id: cook.uid, status: "approved" }, admin.token);
+  assert.equal(await isPublic(dishId), true);
+  assert.equal(await isPublic(hiddenDish.id), false, "what the cook hid stays hidden");
+  assert.equal((await order()).data.status, "sent");
+});
+
+test("deleting a dish: never ordered goes away, ordered is only hidden", async () => {
+  const dish = async () => {
+    const d = await ok("saveDish", { name: "للحذف", price_agorot: 3000, allergens_confirmed: true }, cook.token);
+    await ok("setDishDay", { dish_id: d.id, day: ilDay(3), portions_total: 2 }, cook.token);
+    return d.id;
+  };
+  const fresh = await dish();
+  assert.equal((await call("deleteDish", { dish_id: fresh }, shopper.token)).error, "LOKMA_FORBIDDEN");
+  assert.deepEqual(await ok("deleteDish", { dish_id: fresh }, cook.token), { ok: true, hidden: false });
+  assert.equal((await db.doc(`dishes/${fresh}`).get()).exists, false);
+
+  const ordered = await dish();
+  const o = await ok("placeOrder", {
+    kitchen_id: cook.uid, for_day: ilDay(3), fulfilment: "pickup", items: [{ dish_id: ordered, qty: 1 }], idempotency_key: key(),
+  }, shopper.token);
+  assert.deepEqual(await ok("deleteDish", { dish_id: ordered }, cook.token), { ok: true, hidden: true });
+  const after = await db.doc(`dishes/${ordered}`).get();
+  assert.deepEqual([after.get("is_active"), after.get("is_public")], [false, false]);
+  // The open order still works: cancelling gives the portion back.
+  await ok("setOrderStatus", { order_id: o.id, to: "accepted" }, cook.token);
+  await ok("setOrderStatus", { order_id: o.id, to: "cancelled" }, cook.token);
+  assert.equal((await db.doc(`dishes/${ordered}`).get()).get("days")[ilDay(3)].left, 2);
+});
+
+test("sales history skips days set to 0 portions", async () => {
+  const ref = db.collection("dishes").doc();
+  await ref.set({
+    kitchen_id: "stats-cook", name: "x",
+    days: { [ilDay(-7)]: { total: 10, left: 0 }, [ilDay(-14)]: { total: 0, left: 0 } },
+  });
+  const { salesStats } = await import("../lib/f6_forecast/forecast.js");
+  const rows = await salesStats("stats-cook");
+  assert.deepEqual(rows.map((r) => [r.days_cooked, r.portions_sold]), [[1, 10]]);
 });
 
 test("AI answers (from Gemini or the rules) and respects ownership", async () => {

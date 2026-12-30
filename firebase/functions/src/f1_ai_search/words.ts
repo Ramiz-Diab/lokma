@@ -23,7 +23,7 @@ export const ALLERGEN_WORDS: Record<Allergen, string[]> = {
   fish: ["سمك", "fish", "דג"],
   shellfish: ["قريدس", "جمبري", "shellfish", "shrimp", "פירות ים", "שרימפס"],
   peanuts: ["فستق عبيد", "فول سوداني", "peanut", "בוטנים"],
-  tree_nuts: ["مكسرات", "لوز", "جوز", "صنوبر", "فستق", "كاجو", "nuts", "almond", "walnut", "pine nut", "אגוזים", "שקדים", "צנובר"],
+  tree_nuts: ["مكسرات", "لوز", "جوز", "صنوبر", "فستق", "كاجو", "nut", "nuts", "almond", "walnut", "pine nut", "אגוזים", "שקדים", "צנובר"],
   soy: ["صويا", "soy", "סויה"],
   sesame: ["سمسم", "طحينه", "sesame", "tahini", "שומשום", "טחינה"],
   celery: ["كرفس", "celery", "סלרי"],
@@ -39,7 +39,8 @@ export const INGREDIENT_ALLERGENS: Record<Allergen, string[]> = {
   fish: [...ALLERGEN_WORDS.fish, "سردين", "تونه", "tuna", "טונה"],
   shellfish: ALLERGEN_WORDS.shellfish,
   peanuts: ALLERGEN_WORDS.peanuts,
-  tree_nuts: ALLERGEN_WORDS.tree_nuts,
+  // Not the bare "nut": it is inside "coconut" and "nutmeg".
+  tree_nuts: ALLERGEN_WORDS.tree_nuts.filter((w) => w !== "nut"),
   soy: ALLERGEN_WORDS.soy,
   sesame: [...ALLERGEN_WORDS.sesame, "حمص", "hummus", "חומוס"],
   celery: ALLERGEN_WORDS.celery,
@@ -52,6 +53,11 @@ export const ALLERGY_CUES = ["حساسيه", "ما بقدر", "ممنوع", "fre
 export const AVOID_CUES = ["بدون", "بلا", "حساسيه", "ما بقدر", "ممنوع", "without", "no ", "free", "allerg", "ללא", "בלי", "אלרגי"];
 
 export const NEGATIONS = new Set(["بدون", "بلا", "without", "no", "ללא", "בלי"]);
+
+/** "I don't want", "من غير", "לא רוצה": read as "without". Keep in step with app/lib/core/refusals.dart. */
+export const DONT_WANT = new RegExp(
+  "(?<![\\p{L}\\p{N}])(?:(?:ما|مش|مو) (?:بدي|بدنا|بحب|باكل)|لا اريد|من (?:غير|دون)|" +
+  "לא (?:רוצה|רוצים|אוהב|אוהבת|אוכל|אוכלת)|(?:do not|don['’]?t) (?:want|like|eat))(?![\\p{L}\\p{N}])", "gu");
 
 export const AND_OR = new Set(["او", "و", "ولا", "or", "and", "או"]);
 

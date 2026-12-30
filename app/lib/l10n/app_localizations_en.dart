@@ -309,6 +309,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteDishConfirm => 'Delete this dish?';
 
   @override
+  String get dishHiddenInstead =>
+      'This dish was already ordered, so it was hidden instead of deleted.';
+
+  @override
   String get delete => 'Delete';
 
   @override
@@ -592,6 +596,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get declineConfirm =>
       'Decline this order? Portions go back to the menu.';
+
+  @override
+  String get cancelAcceptedConfirm =>
+      'Cancel this order? The customer will see it, and the portions go back to the menu.';
 
   @override
   String get noShowConfirm => 'Mark as no-show? The order will be cancelled.';

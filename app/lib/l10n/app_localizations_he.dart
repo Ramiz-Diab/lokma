@@ -303,6 +303,9 @@ class AppLocalizationsHe extends AppLocalizations {
   String get deleteDishConfirm => 'בטוח למחוק את המנה?';
 
   @override
+  String get dishHiddenInstead => 'המנה כבר הוזמנה, לכן היא הוסתרה ולא נמחקה.';
+
+  @override
   String get delete => 'מחיקה';
 
   @override
@@ -583,6 +586,10 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get declineConfirm => 'לדחות את ההזמנה? הכמות תחזור לתפריט.';
+
+  @override
+  String get cancelAcceptedConfirm =>
+      'לבטל את ההזמנה? הלקוח יראה את הביטול, והכמות תחזור לתפריט.';
 
   @override
   String get noShowConfirm => 'לסמן שהלקוח לא הגיע? ההזמנה תבוטל.';

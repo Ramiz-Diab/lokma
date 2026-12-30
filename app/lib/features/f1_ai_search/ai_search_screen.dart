@@ -72,13 +72,12 @@ class _AiSearchScreenState extends ConsumerState<AiSearchScreen> {
           .read(aiRepositoryProvider)
           .search(q, day)
           .then<AiSearchResult?>((r) => r, onError: (_) => null);
-      final (aiRes, menu) = await (
-        ai,
-        ref.read(catalogRepositoryProvider).menuFor(day),
-      ).wait;
-      final res =
-          aiRes ??
-          AiSearchResult(false, const AiIntent(), keywordSearch(menu, q));
+      // Both run at once. Awaited one by one, so a menu error arrives as it is
+      // (waiting on the pair would wrap it and hide "no internet").
+      final menu = await ref.read(catalogRepositoryProvider).menuFor(day);
+      final aiRes = await ai;
+      if (!mounted) return; // the customer left the screen meanwhile
+      final res = aiRes ?? fallbackSearch(menu, q);
       final byId = {for (final m in menu) m.dish.id: m};
       setState(() {
         _result = res;
@@ -89,7 +88,7 @@ class _AiSearchScreenState extends ConsumerState<AiSearchScreen> {
         _c.clear();
       });
     } catch (e) {
-      setState(() => _error = friendlyError(e, l));
+      if (mounted) setState(() => _error = friendlyError(e, l));
     } finally {
       if (mounted) setState(() => _busy = false);
     }

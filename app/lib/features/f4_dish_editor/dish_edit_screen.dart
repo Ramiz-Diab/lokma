@@ -182,16 +182,15 @@ class _DishEditScreenState extends ConsumerState<DishEditScreen> {
     );
     if (!yes || !mounted) return;
     try {
-      await ref.read(kitchenRepositoryProvider).deleteDish(widget.dish!.id);
-      ref.invalidate(myDishesProvider);
-      if (mounted) context.pop();
-    } catch (e) {
-      // Dishes that already have orders can't be deleted: hide them instead.
-      await ref
+      final hidden = await ref
           .read(kitchenRepositoryProvider)
-          .setActive(widget.dish!.id, false);
+          .deleteDish(widget.dish!.id);
+      if (!mounted) return;
       ref.invalidate(myDishesProvider);
-      if (mounted) context.pop();
+      if (hidden) showSnack(context, l.dishHiddenInstead);
+      context.pop();
+    } catch (e) {
+      if (mounted) showSnack(context, friendlyError(e, l));
     }
   }
 

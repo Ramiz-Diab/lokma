@@ -670,6 +670,12 @@ abstract class AppLocalizations {
   /// **'أكيد بدك تحذفي هالطبق؟'**
   String get deleteDishConfirm;
 
+  /// No description provided for @dishHiddenInstead.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطبق انطلب قبل، فخفيناه من المنيو بدل ما ينحذف.'**
+  String get dishHiddenInstead;
+
   /// No description provided for @delete.
   ///
   /// In ar, this message translates to:
@@ -1185,6 +1191,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أكيد بدك تعتذري عن الطلب؟ الكمية بترجع للمنيو.'**
   String get declineConfirm;
+
+  /// No description provided for @cancelAcceptedConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكيد بدك تلغي هالطلب؟ الزبون رح يشوف إنه انلغى، والكمية بترجع للمنيو.'**
+  String get cancelAcceptedConfirm;
 
   /// No description provided for @noShowConfirm.
   ///
