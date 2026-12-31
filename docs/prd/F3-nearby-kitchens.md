@@ -98,9 +98,9 @@
 
 ## 10. מימוש בקוד
 - יישובים, מרחק, רדיוס ומיון (FR-302 עד FR-305, FR-308): `app/lib/core/geo.dart`
-- הרשימה בדף הבית ובחירת יישוב: `app/lib/features/customer/kitchens_section.dart`
-- דף המטבח (FR-307): `app/lib/features/customer/kitchen_screen.dart`
-- מצב היישוב והרדיוס: `app/lib/features/customer/customer_providers.dart`
+- הרשימה בדף הבית ובחירת יישוב: `app/lib/features/f3_nearby_kitchens/nearby_kitchens_section.dart`
+- דף המטבח (FR-307): `app/lib/features/f3_nearby_kitchens/kitchen_screen.dart`
+- מצב היישוב והרדיוס: `app/lib/features/menu/menu_providers.dart`
 - בדיקות: `app/test/prd_gaps_test.dart`
 
 ## 11. מקורות

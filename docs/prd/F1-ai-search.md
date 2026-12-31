@@ -106,10 +106,10 @@
 | בטיחות | מנות עם אלרגן נמנע שהוצגו | 0 | תמיד |
 
 ## 10. מימוש בקוד (התאמה בין האפיון למימוש)
-- מסך: `app/lib/features/ai/ai_search_screen.dart`
+- מסך: `app/lib/features/f1_ai_search/ai_search_screen.dart`
 - חיפוש רגיל כגיבוי (FR-106) ומינימום 2 תווים (FR-108): `app/lib/core/search.dart`
 - סינון לפי רשימת ההימנעות (FR-103): `app/lib/core/avoid.dart`
-- הבנת הבקשה, איחוד אלרגנים ודירוג (FR-102 עד FR-105): `firebase/functions/src/rules.ts` (parseQueryRules, mergeIntents, rankMenu), Cloud Function `ai` ב-`firebase/functions/src/ai.ts`
+- הבנת הבקשה, איחוד אלרגנים ודירוג (FR-102 עד FR-105): `firebase/functions/src/f1_ai_search/parse-query.ts` (parseQueryRules), `firebase/functions/src/f1_ai_search/rank.ts` (mergeIntents, rankMenu), Cloud Function `ai` ב-`firebase/functions/src/ai.ts`
 - בדיקות: `firebase/functions/test/rules.test.mjs`, `app/test/prd_gaps_test.dart`
 
 ## 11. מקורות

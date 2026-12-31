@@ -102,11 +102,11 @@
 | שימוש | אחוז הטבחיות הפעילות שמאמצות לפחות הצעה אחת בשבוע | 40% | חודשיים מההשקה |
 
 ## 10. מימוש בקוד
-- המסך, ההסבר וכפתור "לאמץ" (FR-603 עד FR-606): `app/lib/features/ai/forecast_view.dart`
+- המסך, ההסבר וכפתור "לאמץ" (FR-603 עד FR-606): `app/lib/features/f6_forecast/forecast_view.dart`
 - קריאה לשירות: `app/lib/data/ai.dart`
-- הנוסחה, הבסיס ורמת הביטחון (FR-601, FR-602, FR-605): `firebase/functions/src/rules.ts` (forecast)
-- נתוני המכירות ל-28 יום, רק למטבח של הטבחית: `salesStats` ב-`firebase/functions/src/ai.ts`
-- הטיפ (FR-607): Cloud Function `ai` ב-`firebase/functions/src/ai.ts`
+- הנוסחה, הבסיס ורמת הביטחון (FR-601, FR-602, FR-605): `firebase/functions/src/f6_forecast/forecast-rules.ts` (forecast)
+- נתוני המכירות ל-28 יום, רק למטבח של הטבחית: `salesStats` ב-`firebase/functions/src/f6_forecast/forecast.ts`
+- הטיפ (FR-607): `forecastFor` ב-`firebase/functions/src/f6_forecast/forecast.ts`, דרך Cloud Function `ai`
 - שמירת הכמות למחר (FR-604, FR-606): Cloud Function `setDishDay` ב-`firebase/functions/src/kitchens.ts`
 - בדיקות: `firebase/functions/test/rules.test.mjs`, `firebase/functions/test/functions.test.mjs`
 

@@ -110,9 +110,9 @@
 
 ## 10. מימוש בקוד
 - מודל הסל, מטבח ויום אחד, מקסימום 20 (FR-201 עד FR-204): `app/lib/data/cart.dart`
-- מצב הסל וכפתורי הסל: `app/lib/features/customer/cart_provider.dart`
-- מסך הסל, בדיקת אלרגנים, מפתח נגד כפילות (FR-205 עד FR-209): `app/lib/features/customer/cart_screen.dart`
-- הוספה מדף המנה: `app/lib/features/customer/dish_screen.dart`
+- מצב הסל וכפתורי הסל: `app/lib/features/f2_cart_checkout/cart_provider.dart`
+- מסך הסל, בדיקת אלרגנים, מפתח נגד כפילות (FR-205 עד FR-209): `app/lib/features/f2_cart_checkout/cart_screen.dart`
+- הוספה מדף המנה: `app/lib/features/menu/dish_screen.dart`, `app/lib/features/f2_cart_checkout/add_to_cart.dart`
 - נעילת מלאי ומניעת כפילות בשרת: Cloud Function `placeOrder` ב-`firebase/functions/src/orders.ts` (טרנזקציה של Firestore, אוסף `idempotency`)
 - בדיקות שרת: `firebase/functions/test/functions.test.mjs` (הזמנה כפולה, מכירת יתר, 6 לקוחות על 3 מנות)
 - בדיקות: `app/test/prd_gaps_test.dart`

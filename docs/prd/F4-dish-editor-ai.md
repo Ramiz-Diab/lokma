@@ -113,10 +113,10 @@
 | מידע אלרגנים מלא | אחוז המנות המוצגות עם אישור אלרגנים | 100% | תמיד |
 
 ## 10. מימוש בקוד
-- הטופס, כפתור ה-AI, ביטול האישור, בדיקות שדות (FR-401 עד FR-409): `app/lib/features/kitchen/dish_edit_screen.dart`
+- הטופס, כפתור ה-AI, ביטול האישור, בדיקות שדות (FR-401 עד FR-409): `app/lib/features/f4_dish_editor/dish_edit_screen.dart`
 - קריאה לשירות ה-AI: `app/lib/data/ai.dart`
 - שמירה והעלאת תמונה: `app/lib/data/kitchen_repository.dart`
-- כללי הטיוטה, איחוד אלרגנים והגבלת טווח המחיר (FR-403): `firebase/functions/src/rules.ts` (draftRules, suggestAllergens, clampRange)
+- כללי הטיוטה, איחוד אלרגנים והגבלת טווח המחיר (FR-403): `firebase/functions/src/f4_dish_editor/draft-rules.ts` (draftRules, suggestAllergens, clampRange)
 - הכלל "לא מוצג בלי אישור" בשרת: Cloud Function `saveDish` ב-`firebase/functions/src/kitchens.ts` ו-`isPublicDish` ב-`firebase/functions/src/common.ts`; הרשאות קריאה ב-`firebase/firestore.rules`
 - העלאת תמונה: Cloud Function `photoUploadTicket` ב-`firebase/functions/src/photos.ts`
 - בדיקות: `firebase/functions/test/functions.test.mjs`, `firebase/functions/test/security.test.mjs`
