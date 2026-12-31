@@ -107,7 +107,7 @@
 | אמינות | הזמנות שנמכרו מעבר לכמות | 0 | תמיד |
 
 ## 10. מימוש בקוד
-- רשימה, קבוצות, מספרים וכפתורים (FR-501, FR-502, FR-504, FR-505): `app/lib/features/kitchen/kitchen_orders_view.dart`
+- רשימה, קבוצות, מספרים וכפתורים (FR-501, FR-502, FR-504, FR-505): `app/lib/features/f5_kitchen_orders/kitchen_orders_view.dart`, `app/lib/features/f5_kitchen_orders/widgets/kitchen_order_card.dart`
 - הודעה על הזמנה חדשה ועדכון חי (FR-503): `app/lib/features/orders/order_alerts.dart`
 - שינוי מצב וקריאות לשרת: `app/lib/data/orders.dart`
 - כללי המעברים, החזרת מנות ותיעוד (FR-504, FR-506 עד FR-508): Cloud Function `setOrderStatus` ב-`firebase/functions/src/orders.ts` (טרנזקציה של Firestore, תת-אוסף `events`)

@@ -377,6 +377,139 @@ p.text(272, 420, "בשלישי נשארו 2 פתוש: נסי 10 במקום 12.",
 p.text(150, 472, "התחזית משתפרת ככל שיש יותר הזמנות.", size=11, color=MUTED, anchor="middle")
 save("f6-forecast.svg", [p])
 
+# F7 + F8: shared pieces of the order screens -----------------------------------
+def chat_icon(ph, x, y, color=INK):
+    X = ph.x + x
+    ph.parts.append(f"<path d='M{X} {y} h14 v10 h-9 l-4 4 v-4 h-1 z' fill='none' stroke='{color}' "
+                    "stroke-width='1.5' stroke-linejoin='round'/>")
+
+
+def flag_icon(ph, x, y, color=INK):
+    X = ph.x + x
+    ph.parts.append(f"<path d='M{X} {y + 14} v-14 h11 l-3 4 l3 4 h-11' fill='none' stroke='{color}' "
+                    "stroke-width='1.5' stroke-linejoin='round'/>")
+
+
+def order_top(ph, done):
+    """Top of S-08: order summary, the four steps (first `done` are ticked), chat and report."""
+    ph.card(16, 56, 268, 82)
+    ph.text(272, 78, "מטבח אום ג'ריס", size=13, bold=True)
+    ph.text(272, 98, "מקלובה עם עוף ×2", size=11)
+    ph.text(28, 98, "₪110", size=11, anchor="start")
+    ph.line(28, 107, 272, 107)
+    ph.text(272, 126, 'סה"כ', bold=True)
+    ph.text(28, 126, "₪110", bold=True, anchor="start")
+    for i, t in enumerate(["נשלחה, ממתינה למטבח", "המטבח אישר", "מוכנה לאיסוף", "נאספה"]):
+        y, on = 158 + i * 24, i < done
+        ph.parts.append(f"<circle cx='{ph.x + 274}' cy='{y}' r='8' fill='{SAFE if on else '#fff'}' "
+                        f"stroke='{SAFE if on else '#C9C9C9'}' stroke-width='1.5'/>")
+        if on:
+            ph.text(274, y + 4, "✓", size=10, bold=True, color="#fff", anchor="middle")
+        ph.text(258, y + 4, t, bold=(i == done - 1), color=INK if on else MUTED)
+
+
+def order_actions(ph, y, report_dy=58):
+    ph.button(16, y, 268, 36, "לכתוב למטבח", size=13)
+    chat_icon(ph, 204, y + 12, "#fff")
+    ph.text(142, y + report_dy, "דיווח על בעיה", bold=True, anchor="middle")
+    flag_icon(ph, 188, y + report_dy - 11)
+
+
+# F7: Order chat ----------------------------------------------------------------
+a = Phone(x=640, title="הזמנה #1042", back=True)
+order_top(a, 2)
+a.text(284, 262, "תשלום במזומן או ב-Bit באיסוף", size=11, color=SAFE_INK)
+a.rect(10, 274, 280, 48, r=24, fill="none", stroke=ACCENT, sw=1.5, dash=True)
+order_actions(a, 280, report_dy=116)
+a.text(150, 366, "לחיצה על הכפתור ← צ'אט ההזמנה", size=11, color=ACCENT_DEEP, anchor="middle")
+
+b = Phone(x=320, title="מטבח אום ג'ריס", back=True)
+b.rect(1, 47, 298, 28, r=0, fill=SAFE_TINT, stroke=SAFE_TINT)
+b.text(150, 65, "מספרי הטלפון מוסתרים, השיחה רק בתוך לוקמה", size=10.5, color=SAFE_INK, anchor="middle")
+msgs = [(True, ["שלום, אגיע ב-18:30"], "17:42"),
+        (False, ["מצוין, האוכל יהיה מוכן.", "לשים את הרוטב בצד?"], "17:44"),
+        (True, ["כן, בבקשה"], "17:45"),
+        (False, ["בשמחה, נתראה!"], "17:45")]
+y = 300
+for mine, lines, at in msgs:
+    w, h = max(len(t) for t in lines) * 6.4 + 30, 32 + len(lines) * 17
+    x = 12 if mine else W - 12 - w  # RTL: my messages are on the left
+    b.rect(x, y, w, h, r=16, fill=INK if mine else CHIP, stroke=INK if mine else CHIP)
+    for j, t in enumerate(lines):
+        b.text(x + w - 14, y + 21 + j * 17, t, color="#fff" if mine else INK)
+    b.text(x + 14, y + h - 9, at, size=9, color="#D4D4D4" if mine else MUTED, anchor="start")
+    y += h + 7
+b.rect(62, 548, 226, 40, r=20)
+b.text(274, 572, "כתבו הודעה...", color=MUTED)
+b.button(12, 548, 42, 40, "➤")
+
+c = Phone(x=0, title="המטבח שלי · הזמנות")
+c.text(284, 74, "בהכנה (2)", bold=True)
+for i, (num, who, item, price) in enumerate([("1042", "סאמי", "מקלובה עם עוף ×2", "₪110"),
+                                             ("1043", "רנא", "פתוש ×1", "₪32")]):
+    y = 84 + i * 126
+    c.card(16, y, 268, 116)
+    c.text(272, y + 26, f"#{num} · {who}", bold=True)
+    c.text(94, y + 26, price, bold=True, anchor="start")
+    chat_icon(c, 62, y + 15)
+    flag_icon(c, 32, y + 15)
+    c.text(272, y + 50, f"• {item}", size=11)
+    c.text(272, y + 68, "היום · איסוף מהמטבח", size=10, color=MUTED)
+    c.button(112, y + 78, 160, 28, "מוכן ✓")
+    c.button(28, y + 78, 78, 28, "ביטול", kind="outline")
+c.parts.append(f"<circle cx='{c.x + 69}' cy='106' r='15' fill='none' stroke='{ACCENT}' stroke-width='1.5' stroke-dasharray='5 4'/>")
+c.text(150, 352, "סמל הצ'אט ← השיחה של ההזמנה הזו בלבד", size=11, color=ACCENT_DEEP, anchor="middle")
+c.text(150, 398, "שיחה חדשה, לפני ההודעה הראשונה:", size=11, color=MUTED, anchor="middle")
+c.rect(16, 408, 268, 84, r=14, fill=PANEL, dash=True)
+c.text(150, 455, "אין עדיין הודעות. התחילו שיחה", color=MUTED, anchor="middle")
+save("f7-order-chat.svg", [a, b, c])
+
+# F8: Review after pickup + problem report ----------------------------------------
+a = Phone(x=640, title="הזמנה #1042", back=True)
+order_top(a, 4)
+order_actions(a, 252)
+a.card(16, 326, 268, 190, stroke=ACCENT, sw=1.5)
+a.text(150, 352, "איך היה האוכל?", size=14, bold=True, anchor="middle")
+for i in range(5):  # RTL: the first star is on the right
+    a.text(226 - i * 38, 390, "★" if i < 4 else "☆", size=28, color=ACCENT, anchor="middle")
+a.rect(28, 404, 244, 50, r=12)
+a.text(260, 424, "טעים מאוד")
+a.text(30, 466, "9/500", size=9, color=MUTED, anchor="start")
+a.button(28, 472, 244, 34, "שליחת דירוג")
+a.button(16, 530, 268, 36, "הזמנה חוזרת", kind="outline")
+
+b = Phone(x=320, title="הזמנה #1042", back=True)
+order_top(b, 4)
+order_actions(b, 252)
+b.card(16, 326, 268, 92)
+b.text(272, 350, "הדירוג שלך", size=13, bold=True)
+for i in range(5):
+    b.text(264 - i * 21, 376, "★" if i < 4 else "☆", size=18, color=ACCENT, anchor="middle")
+b.text(272, 402, "טעים מאוד")
+b.button(16, 432, 268, 36, "הזמנה חוזרת", kind="outline")
+b.rect(16, 542, 268, 42, r=10, fill=INK, stroke=INK)
+b.text(270, 568, "תודה על הדירוג!", color="#fff")
+
+c = Phone(x=0, title="הזמנה #1042", back=True)
+order_top(c, 4)
+c.rect(0, 0, W, H, r=30, fill="rgba(0,0,0,0.45)", stroke="#D4D4D4")
+c.rect(1, 200, 298, 399, r=28, stroke="#fff")
+c.text(280, 236, "מה הבעיה?", size=17, bold=True)
+rows = [[("איכות האוכל", 88, False), ("אלרגיה או רכיב שלא צוין", 160, True)],
+        [("מישהו לא הגיע", 100, False), ("איחור", 56, False)],
+        [("התנהגות לא הולמת", 124, False), ("ניקיון", 58, False)],
+        [("משהו אחר", 78, False)]]
+for r, row in enumerate(rows):
+    right = 280
+    for label, w, on in row:
+        c.chip(right - w, 252 + r * 36, w, label, on=on, h=28)
+        right -= w + 6
+c.rect(20, 404, 260, 84, r=12)
+c.text(268, 426, "היו אגוזים במנה ולא כתבו")
+c.text(22, 502, "24/1000", size=9, color=MUTED, anchor="start")
+c.button(20, 520, 260, 44, "שליחת דיווח", size=14)
+save("f8-reviews-reports.svg", [a, b, c])
+
 # F9: Admin panel (overview, kitchens, reports) --------------------------------
 def admin_phone(x, active):
     ph = Phone(x=x, title="ניהול", back=True)

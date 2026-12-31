@@ -15,6 +15,9 @@
 | 4 | הוספת מנה עם עזרת AI ואישור אלרגנים | [docs/prd/F4-dish-editor-ai.md](docs/prd/F4-dish-editor-ai.md) |
 | 5 | ניהול הזמנות נכנסות במטבח | [docs/prd/F5-kitchen-orders.md](docs/prd/F5-kitchen-orders.md) |
 | 6 | תחזית מנות למחר | [docs/prd/F6-portion-forecast.md](docs/prd/F6-portion-forecast.md) |
+| 7 | צ'אט בין הלקוח למטבח | [docs/prd/F7-order-chat.md](docs/prd/F7-order-chat.md) |
+| 8 | דירוג אחרי האיסוף ודיווח על בעיה | [docs/prd/F8-reviews-reports.md](docs/prd/F8-reviews-reports.md) |
+| 9 | פאנל ניהול | [docs/prd/F9-admin-panel.md](docs/prd/F9-admin-panel.md) |
 
 קובץ ההגשה המאוחד (PDF) נבנה עם `python docs/prd/build_pdf.py`.
 

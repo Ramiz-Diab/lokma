@@ -122,6 +122,10 @@ figcaption { font-size: 9pt; color: #555; }
 .cover { text-align: center; padding-top: 4mm; }
 .cover h1 { border: none; font-size: 24pt; margin-bottom: 4px; }
 .cover .sub { font-size: 13pt; color: #444; }
+.cover + .box { font-size: 9.5pt; padding: 4px 12px; margin: 8px 0; }
+.cover + .box td, .cover + .box th { padding: 2px 6px; }
+.cover + .box h2 { margin: 10px 0 4px; }
+.cover + .box code { font-size: 8pt; }
 .box { border: 1px solid #bbb; border-radius: 8px; padding: 10px 14px; margin: 14px 0; text-align: right; }
 """
 
